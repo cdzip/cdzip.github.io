@@ -631,3 +631,59 @@ html[lang="zh-Hans"] body {
     .profile-detail { font-size:12.5px; }
     .folder-icon { width:82px; height:56px; }
 }
+
+/* 25. V9：開場滿版插畫，保留自然比例 */
+.intro .window { max-width:min(680px, max(260px, calc(100svh - 185px))); }
+.intro .window-body { padding:0; }
+.intro .artwork-placeholder { display:block; aspect-ratio:auto; border-radius:0 0 10px 10px; }
+.intro .cover-image { display:block; width:100%; height:auto; object-fit:contain; }
+.intro .dog-sticker { bottom:-14px; }
+
+/* 26. 文字層級與名字微調 */
+#content { text-align:left; }
+#content .artist-credit, #content .portrait figcaption { text-align:center; }
+.folder { text-align:center; }
+.given-name { font-size:clamp(23px,5vw,42px); }
+.family-name { font-size:clamp(15px,3vw,23px); }
+.name-local { font-size:13px; }
+.profile-section summary { font-size:17px; }
+.profile-detail { font-size:12px; line-height:1.8; }
+#content .profile-detail p { font-size:12px; line-height:1.8; margin:0 0 12px; text-align:left; }
+.detail-row h4 { font-size:16px; margin:9px 0 8px; }
+.detail-subtitle { font-size:13px; font-weight:700; color:#526C82; margin:8px 0 3px; line-height:1.5; }
+#content .note-toggle { display:inline; font:inherit; font-weight:600; color:#567D98; border:0; padding:0; white-space:normal; overflow-wrap:anywhere; cursor:pointer; }
+.note-wrap { display:inline; white-space:normal; }
+.note-toggle:focus-visible { outline:1px solid #567D98; outline-offset:2px; border-radius:2px; }
+
+/* 27. 三欄色票，手機不折行 */
+.color-list { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+.color-item { display:flex; flex-direction:column; align-items:center; gap:4px; min-width:0; text-align:center; padding:0; border:0; background:transparent; }
+.color-item .swatch { display:flex; position:relative; width:100%; height:56px; flex:none; align-items:center; justify-content:center; }
+.color-label { font-size:11px; font-weight:600; line-height:1.3; }
+.color-code { font-size:11px; color:#526B80; white-space:nowrap; line-height:1.5; }
+.copy-check { display:none; background:#FFF; color:#3B3B3F; border-radius:50%; width:22px; height:22px; font-size:16px; line-height:22px; }
+.color-item.copied .copy-check { display:block; }
+.ref-colors h3 { text-align:left; }
+.opening-credits { margin-top:24px; border-top:1px solid #DDE4EB; padding-top:12px; font-size:12px; }
+#content .opening-credits .artist-credit { font-size:11px; margin:4px 0 12px; }
+
+/* 28. 人物檔案便利功能 */
+.profile-tools { display:flex; align-items:center; justify-content:flex-end; gap:9px; margin-top:14px; font-size:11px; color:#91A4B7; }
+.profile-tools button { background:none; border:0; color:#567D98; padding:5px 0; font-size:11px; }
+.profile-tools + .profile-sections { margin-top:8px; }
+.profile-footer { margin-top:24px; }
+.end-file { display:flex; justify-content:center; align-items:center; gap:8px; font-size:10px; color:#718399; text-align:center; padding:12px 0; border-top:1px solid #DDE4EB; }
+.end-file span { font-size:12px; opacity:.65; }
+.person-nav { display:flex; margin-top:8px; }
+.person-switch { background:#F2F5F9; border:1px solid #B1C7D6; border-radius:6px; padding:7px 12px; font-size:12px; font-weight:700; }
+.next-person { margin-left:auto; }
+.prev-person { margin-right:auto; }
+#profile-top-button { position:fixed; z-index:90; right:14px; bottom:max(18px,env(safe-area-inset-bottom)); width:34px; height:34px; display:grid; place-items:center; padding:0; background:#B1C7D6; border:1px solid #718399; box-shadow:2px 3px 0 #D5DFEB; border-radius:7px; font-weight:800; font-size:18px; color:#3B3B3F; }
+@media(max-width:600px) {
+    .given-name { font-size:clamp(22px,5.8vw,30px); }
+    .family-name { font-size:15px; }
+    .name-local { font-size:12px; }
+    .profile-detail { font-size:12px; }
+    .detail-row h4 { font-size:16px; }
+    .color-item .swatch { height:48px; }
+}
