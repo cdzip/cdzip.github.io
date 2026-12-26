@@ -121,8 +121,8 @@ img {
     transform-origin: center;
 
     transition:
-        transform 0.35s ease,
-        opacity 0.35s ease;
+        transform 0.85s ease,
+        opacity 0.85s ease;
 }
 
 
@@ -397,3 +397,38 @@ img {
     }
 
 }
+
+/* 16. 開場彈出動畫 */
+@keyframes windowPopIn {
+    0% { opacity: 0; transform: translateY(18px) scale(.78); }
+    70% { opacity: 1; transform: scale(1.035); }
+    100% { opacity: 1; transform: scale(1); }
+}
+.intro .window.opening:not(.is-closing) {
+    animation: windowPopIn .65s cubic-bezier(.22,1,.36,1);
+}
+.intro .window.no-transition { animation: none; }
+/* 17. 復古瀏覽器檔案館 */
+.archive { max-width: 900px; margin: auto; background: var(--white); border: 1.5px solid var(--text); border-radius: 12px; box-shadow: 6px 6px 0 var(--secondary); overflow: hidden; }
+.archive-header { background: var(--secondary); padding: 10px 14px; display: flex; align-items: center; gap: 12px; }
+.archive-header strong { flex: 1; text-align: center; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.tabs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 3px; padding: 4px 8px 0; background: var(--secondary); }
+.tabs button { position: relative; isolation: isolate; border: 0; background: transparent; padding: 10px 0; font-weight: 700; font-size: clamp(11px,3.3vw,16px); }
+.tabs button::before, .tabs button::after { content: ''; position: absolute; inset: 0; z-index: -1; clip-path: polygon(12% 0,88% 0,100% 100%,0 100%); background: var(--text); }
+.tabs button::after { inset: 1.5px 2px 0; background: var(--placeholder); }
+.tabs button[aria-pressed="true"]::after { background: var(--white); }
+.address-bar { display: flex; align-items: center; gap: 6px; padding: 10px; border-bottom: 1px solid var(--secondary); }
+.address-bar button { background: transparent; border: 0; font-size: 20px; padding: 0 4px; }
+.address-bar button:disabled { opacity: .3; cursor: default; }
+#address { flex: 1; min-width: 0; text-align: left; background: var(--background); border: 1px solid var(--secondary); border-radius: 5px; padding: 5px 9px; font-size: 12px; overflow-wrap: anywhere; }
+.archive-body { min-height: 260px; padding: 30px 16px; }
+.folders { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+[hidden] { display: none !important; }
+.folder { display: flex; flex-direction: column; align-items: center; gap: 12px; background: transparent; border: 0; padding: 12px 0; font-weight: 700; }
+.folder-icon { position: relative; width: 76px; height: 52px; background: var(--secondary); border: 1.5px solid var(--text); border-radius: 3px; }
+.folder-icon::before { content: ''; position: absolute; left: -1.5px; top: -12px; width: 34px; height: 12px; border: 1.5px solid var(--text); border-bottom: 0; border-radius: 4px 5px 0 0; background: var(--secondary); }
+.folder:hover .folder-icon { background: var(--primary); }
+button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+@media (max-width:600px) { #content { padding: 40px 16px; } .archive-body { min-height: 220px; } }
+@media (prefers-reduced-motion:reduce) { .intro .window.opening:not(.is-closing) { animation: none; } }
