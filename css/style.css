@@ -580,3 +580,54 @@ html[lang="zh-Hans"] body {
     .dog-sticker { padding:0; }
 }
 @media(max-width:350px) { .profile-hero { grid-template-columns:1fr; } .portrait { max-width:130px; } }
+
+/* 21. V8：開場返回等待狀態 */
+.intro .window.home-waiting {
+    visibility: hidden;
+    opacity: 0;
+    animation: none;
+    transition: none;
+    pointer-events: none;
+}
+.intro .window.opening:not(.is-closing) { animation-fill-mode: both; transition: none; }
+.dog-sticker { width:clamp(86px,18.4vw,140px); }
+.dog-credit { display:block; text-align:right; font-size:9px; line-height:1.2; color:#536879; padding-right:3px; }
+
+/* 22. 資料夾內的名字浮水印 */
+.folder { gap:16px; }
+.folder-icon { width:90px; height:62px; margin-top:14px; }
+.folder-icon::before { top:-14px; width:41px; height:14px; }
+.folder-mark { position:absolute; z-index:1; left:5%; top:4%; width:90%; height:92%; object-fit:contain; pointer-events:none; }
+
+/* 23. 人物姓名與基本資料 */
+.character-profile, .profile-hero, .profile-info, .profile-facts, .profile-detail { text-align:left; }
+.profile-info h2.profile-name { display:flex; flex-direction:column; align-items:flex-start; gap:0; margin:0 0 7px; line-height:1.08; }
+.given-name { font-size:clamp(21px,4.7vw,38px); font-weight:800; line-height:1.1; }
+.family-name { font-size:clamp(14px,2.8vw,21px); font-weight:500; color:#64778C; }
+.name-local { display:flex; flex-direction:column; align-items:flex-start; gap:1px; font-size:12px; line-height:1.45; color:#505C68; }
+.profile-facts { border-top:1px solid #BFCAD6; padding-top:10px; grid-template-columns:max-content minmax(0,1fr); gap:6px 10px; font-size:clamp(12px,1.9vw,14px); }
+.profile-facts dt { font-weight:700; color:#526B80; }
+.profile-facts dd { color:var(--text); font-weight:400; }
+.profile-sections { display:grid; gap:12px; }
+.profile-section { border:1px solid #BBC9D5; background:#FFFFFF; border-radius:8px; box-shadow:3px 4px 0 #B1C7D6; }
+.profile-section summary { padding:12px 14px; font-size:16px; font-weight:700; }
+.profile-section[open] summary { border-bottom:1px solid #DDE4EB; }
+.profile-detail { padding:10px 15px 6px; font-size:13px; line-height:1.82; }
+.detail-row h4 { font-size:14px; font-weight:700; color:#4E6378; border-left:3px solid #B1C7D6; padding-left:7px; line-height:1.45; margin:7px 0 5px; }
+.detail-row p { margin:0 0 13px; }
+
+/* 24. 浮動文字備註 */
+.note-toggle { font:inherit; display:inline; color:#567D98; font-weight:600; background:transparent; padding:0; border:0; text-decoration:underline dotted; text-underline-offset:3px; }
+.note-popover { position:fixed; z-index:100; width:max-content; max-width:min(330px,calc(100vw - 24px)); padding:10px 13px; background:#FFF; border:1px solid #A8BDCB; border-radius:9px; box-shadow:0 5px 16px rgba(40,58,75,.20); color:#3B3B3F; font-size:13px; line-height:1.65; text-align:left; --arrow-x:20px; }
+.note-copy { overflow-wrap:anywhere; max-height:inherit; overflow:auto; }
+.note-popover::before { content:""; position:absolute; width:10px; height:10px; transform:translateX(-50%) rotate(45deg); background:#FFF; border-left:1px solid #A8BDCB; border-top:1px solid #A8BDCB; left:var(--arrow-x); top:-6px; }
+.note-popover.above::before { top:auto; bottom:-6px; border-left:0; border-top:0; border-right:1px solid #A8BDCB; border-bottom:1px solid #A8BDCB; }
+@media(max-width:600px) {
+    .profile-info h2.profile-name { margin-bottom:7px; }
+    .given-name { font-size:clamp(20px,5.4vw,28px); }
+    .family-name { font-size:14px; }
+    .name-local { font-size:11px; }
+    .profile-facts { gap:5px 8px; font-size:12px; }
+    .profile-detail { font-size:12.5px; }
+    .folder-icon { width:82px; height:56px; }
+}
