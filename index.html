@@ -15,7 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Jua&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
 
     <!-- 網站樣式 -->
-    <link rel="stylesheet" href="css/style.css?v=6">
+    <link rel="stylesheet" href="css/style.css?v=7">
 </head>
 
 <body>
@@ -44,7 +44,7 @@
 
                 <!-- 雙人插畫 -->
                 <div class="artwork-placeholder">
-                    雙人插畫展示區
+                    <img src="images/intro/cover.JPG" alt="CAIO 與 DO HWAN 的雙人插畫" class="cover-image" data-zoom>
                 </div>
 
                 <!-- 繪師署名 -->
@@ -56,7 +56,7 @@
 
             <!-- 動物塑貼紙 -->
             <div class="dog-sticker">
-                🐶🐶
+                <img src="images/intro/dogs.PNG" alt="雙人動物塑貼紙" class="dogs-image">
             </div>
 
         </div>
@@ -105,16 +105,52 @@
                     <button class="folder" data-page="caio"><span class="folder-icon"></span>CAIO</button>
                     <button class="folder" data-page="dohwan"><span class="folder-icon"></span>DO HWAN</button>
                 </section>
-                <section data-panel="caio" hidden><h2>CAIO</h2><p>人物資料準備中...</p></section>
-                <section data-panel="dohwan" hidden><h2>DO HWAN</h2><p>人物資料準備中...</p></section>
+                <section data-panel="caio" class="character-profile profile-caio" hidden>
+                    <div class="profile-top"><button class="profile-back" data-page="files">← FILES</button><button class="for-artists" data-page="ref">For artists ↗</button></div>
+                    <div class="profile-hero">
+                        <figure class="portrait"><img src="images/caio/caio-id.JPG" alt="凱奧·恩里克證件照" data-zoom><figcaption>© 丁戰</figcaption></figure>
+                        <div class="profile-info">
+                            <h2>Caio Henrique</h2>
+                            <p class="name-local">凱奧·恩里克 / <span lang="ko">카이오 헨리케</span></p>
+                            <img class="name-mark" src="images/caio/caio-name.PNG" alt="凱奧·恩里克名字浮水印">
+                            <dl class="profile-facts">
+                                <dt>生日</dt><dd>2000.03.22</dd><dt>MBTI／星座</dt><dd>ENFP · 牡羊 ♈</dd>
+                                <dt>身高／體重</dt><dd>188 cm / 78 kg</dd><dt>國籍</dt><dd>🇧🇷 巴西</dd>
+                                <dt>職業</dt><dd>職業足球員（<span class="note-wrap"><button type="button" class="note-toggle" aria-expanded="false">前鋒</button><span class="inline-note" hidden>擅長快速突破、傳球和射門，體能充沛，能帶動整個場上的節奏。</span></span>，背號 22）</dd><dt>代表物</dt><dd><span class="note-wrap"><button type="button" class="note-toggle" aria-expanded="false">Jellycat 足球吊飾</button><span class="inline-note" hidden>朴道煥送的。</span></span></dd>
+                            </dl>
+                        </div>
+                    </div>
+                    <div class="profile-sections"><details class="profile-section"><summary>外貌特徵</summary><div class="profile-detail"><div class="detail-row"><h4>年齡段／身形</h4><p>成年成男；肩膀寬、線條結實但不誇張厚重。頭身比約 7.5–8。</p></div><div class="detail-row"><h4>膚色</h4><p>健康小麥棕，日曬感明顯；關節、頸側略深。</p></div><div class="detail-row"><h4>髮型／髮色</h4><p>深灰黑，偏厚、自然微捲，凌亂層次。覆蓋耳朵上半部。瀏海七三分，髮尾自然外翹。</p></div><div class="detail-row"><h4>眉眼</h4><p>中濃直眉，左眉斷眉（他人視角）。眼型細長略上挑，瞳色冰湖藍。</p></div><div class="detail-row"><h4>其他</h4><p>雙耳耳垂各 1 洞，日常配小圓耳釘。下顎線清晰、下巴略尖。</p></div></div></details><details class="profile-section"><summary>人格特質</summary><div class="profile-detail"><div class="detail-row"><h4>個性</h4><p>外放、直率、有領導氣場，像大狗一樣給人安全感。熱情健談，遇到新環境很快就能打成一片。<br>有點大剌剌，偶爾會忽略細節，但沒有惡意，對熟人展現調皮愛鬧的一面。</p></div><div class="detail-row"><h4>喜好／厭惡</h4><p>喜好：足球、<span class="note-wrap"><button type="button" class="note-toggle" aria-expanded="false">燒烤</button><span class="inline-note" hidden>親自動手的巴西燒烤、炭烤類。</span></span>、<span class="note-wrap"><button type="button" class="note-toggle" aria-expanded="false">音樂</button><span class="inline-note" hidden>聽節奏感強的、西洋搖滾類。</span></span>、<span class="note-wrap"><button type="button" class="note-toggle" aria-expanded="false">跳舞</button><span class="inline-note" hidden>肢體僵硬、拍子對不上、莫名對自己的舞蹈有自信，動作笨拙，但快樂比節奏多。</span></span><br>厭惡：繁瑣規矩、<span class="note-wrap"><button type="button" class="note-toggle" aria-expanded="false">下雨天</button><span class="inline-note" hidden>心情會跟著陰沉。</span></span></p></div><div class="detail-row"><h4>興趣／專長／技能</h4><p>興趣：慢跑、衝浪、跟朋友聚會。<br>專長：足球技巧一流、體能爆發力強。<br>技能：即興反應快、能帶動氣氛（天生的場子活躍者）。</p></div><div class="detail-row"><h4>弱點／害怕的事</h4><p>弱點：<span class="note-wrap"><button type="button" class="note-toggle" aria-expanded="false">韓文</button><span class="inline-note" hidden>2022 年末開始學習韓文。</span></span>爛到容易鬧笑話，偶爾因為太直接而惹人誤會。<br>害怕的事：受傷導致無法繼續踢球；被身邊重要的人冷落。</p></div></div></details><details class="profile-section"><summary>人際關係</summary><div class="profile-detail"><div class="detail-row"><h4>家庭</h4><p>父親：凱奧的足球啟蒙。關係良好，是目標與壓力並存的存在。<br>母親：情感上的支柱，比父親更細膩。對他的生活狀態很關心。</p></div><div class="detail-row"><h4>足球隊／職場</h4><p>隊友：氣氛中心人物，總能帶動大家。常被取笑韓文不好，但氣氛愉快。<br>教練：欣賞他的天賦，也因太熱血偶爾會叨念他衝動。<br>球隊工作人員：受歡迎又容易親近，大家看到他會像看到大狗一樣被逗樂。</p></div><div class="detail-row"><h4>朋友</h4><p>韓國朋友：主要是運動圈、健身房認識。喜歡與他一起聚會、吃燒烤、打電動。<br>巴西朋友：多是從小一起踢球長大的夥伴。雖距離遠，線上仍常串聯開玩笑。</p></div></div></details><details class="profile-section"><summary>背景故事</summary><div class="profile-detail"><div class="detail-row"><h4>出生地／家庭</h4><p>出生：巴西 <span class="note-wrap"><button type="button" class="note-toggle" aria-expanded="false">里約熱內盧</button><span class="inline-note" hidden>萊布隆，巴西里約熱內盧最富裕的街區，位於該市的南區。</span></span>。<br>家庭：家境非常富裕，父親是有名的職業足球員，母親是企業家，從小生活無憂。<br>家中排行：獨子，從小就被期待成為家裡的驕傲。<br>家庭氛圍：自由開放、愛玩、重視運動與團隊精神。</p></div><div class="detail-row"><h4>成長經歷</h4><p>從小在父親的影響下開始踢足球，加入當地青訓隊。因為父親是明星球員，他學會在大眾目光下保持自信，也能承受壓力。<br>韓籍俱樂部注意到凱奧在巴西的表現，發出正式邀約。開始學習韓國足球文化與基本韓語，<span class="note-wrap"><button type="button" class="note-toggle" aria-expanded="false">準備海外生活</button><span class="inline-note" hidden>凱奧喜歡冒險、嘗試新事物，所以願意離開家鄉；家人支持他走自己的路，不強迫他留在巴西。</span></span>。</p></div><div class="detail-row"><h4>人生目標／動機</h4><p>成為職業足球選手，追求自己在國際舞台的成就，不只靠家世。<br>在球場上發揮最大潛力，同時<span class="note-wrap"><button type="button" class="note-toggle" aria-expanded="false">帶給隊友正能量</button><span class="inline-note" hidden>對語言障礙不畏懼，雖然韓文不好，但會用笑容與行動表達自己。</span></span>。<br>對感情很真誠，希望找到懂他、能接受他直率個性的伴侶。</p></div></div></details><details class="profile-section"><summary>其他</summary><div class="profile-detail"><div class="detail-row"><h4>小習慣／癖好</h4><p>比賽前會自己做簡單拉伸或特定熱身動作，有小儀式感。<br>喜歡賽前偷偷露腹肌給隊友或道煥看。</p></div></div></details></div>
+                </section>
+                <section data-panel="dohwan" class="character-profile profile-dohwan" hidden>
+                    <div class="profile-top"><button class="profile-back" data-page="files">← FILES</button><button class="for-artists" data-page="ref">For artists ↗</button></div>
+                    <div class="profile-hero">
+                        <figure class="portrait"><img src="images/dohwan/dohwan-id.JPG" alt="朴道煥證件照" data-zoom><figcaption>© 丁戰</figcaption></figure>
+                        <div class="profile-info">
+                            <h2>Park DoHwan</h2>
+                            <p class="name-local">朴道煥 / <span lang="ko">박도환</span></p>
+                            <img class="name-mark" src="images/dohwan/dohwan-name.PNG" alt="朴道煥名字浮水印">
+                            <dl class="profile-facts">
+                                <dt>生日</dt><dd>2004.05.22</dd><dt>MBTI／星座</dt><dd>ISFP · 雙子 ♊</dd>
+                                <dt>身高／體重</dt><dd>174 cm / 56 kg</dd><dt>國籍</dt><dd>🇰🇷 南韓</dd>
+                                <dt>職業</dt><dd>大學生</dd><dt>代表物</dt><dd>水蜜桃軟糖</dd>
+                            </dl>
+                        </div>
+                    </div>
+                    <div class="profile-sections"><details class="profile-section"><summary>外貌特徵</summary><div class="profile-detail"><div class="detail-row"><h4>年齡段／身形</h4><p>少年／青年；纖細、骨架小、肩窄但姿態挺。頭身比約 7–7.5。</p></div><div class="detail-row"><h4>膚色</h4><p>冷白偏粉；臉頰與鼻尖易自然泛紅。</p></div><div class="detail-row"><h4>髮型／髮色</h4><p>亮淡藍，輕蓬鬆、柔軟、空氣感。</p></div><div class="detail-row"><h4>眉眼</h4><p>偏細平眉，柔軟無攻擊感。圓潤杏眼，眼尾微下，有淡淡臥蠶。</p></div><div class="detail-row"><h4>其他</h4><p>耳洞位置：<br>左耳耳垂 2 洞 → 一顆小耳釘＋一顆細小耳環<br>左耳耳骨 1 洞 → 小銀環<br>右耳耳垂 1 洞 → 單顆耳釘<br>微笑時嘴角上提、可見輕微犬齒。</p></div></div></details><details class="profile-section"><summary>人格特質</summary><div class="profile-detail"><div class="detail-row"><h4>個性</h4><p>慢熱型，外表冷靜安靜，但熟悉後會展現單純可愛、黏人的一面。<br>善於觀察細節，雖然話不多，但總能抓住別人的情緒變化。心思透明，難以隱藏感情，常被一眼看穿。</p></div><div class="detail-row"><h4>喜好／厭惡</h4><p>喜好：咖啡牛奶、寬鬆帽T、狗、陽光。<br>厭惡：陌生人過度熱情靠近、太油膩的食物。</p></div><div class="detail-row"><h4>興趣／專長／技能</h4><p>興趣：拍照日常、戶外散步。<br>專長：理科解題能力強、服裝／氛圍攝影、觀察細節。<br>技能：自然吸粉的素人網紅體質、表情管理、細心照顧朋友。</p></div><div class="detail-row"><h4>弱點／害怕的事</h4><p>弱點：面對親近的人容易心軟，話少、容易被逗得害羞。<br>害怕的事：突然被關注，辜負他人期待。</p></div></div></details><details class="profile-section"><summary>人際關係</summary><div class="profile-detail"><div class="detail-row"><h4>家庭</h4><p>父親：寡言但可靠，教育方式偏溫和平實。道煥的理科能力大多來自父親影響。<br>母親：聰明、忙碌、細心；對道煥的成績與生活要求高，但方式溫柔。</p></div><div class="detail-row"><h4>大學／校園</h4><p>同系同學：覺得他是安靜但聰明的同學，不會主動交談但有禮貌；解題強、報告合作很可靠。<br>實驗室前後輩：前輩喜歡他細心；後輩覺得他溫柔但難親近。<br>教授／助教：對他印象是「穩、安靜、不惹事、成績好」。</p></div><div class="detail-row"><h4>朋友</h4><p>高中舊友：跟他比較熟，知道他其實很黏人；會一起散步、喝咖啡。<br>大學好友：他願意真正靠近的對象不多，但一旦把對方列入朋友，就會默默照顧、吐槽。</p></div></div></details><details class="profile-section"><summary>背景故事</summary><div class="profile-detail"><div class="detail-row"><h4>出生地／家庭</h4><p>出生：韓國 <span class="note-wrap"><button type="button" class="note-toggle" aria-expanded="false">首爾</button><span class="inline-note" hidden>瑞草區，教育資源最多之處。</span></span>。<br>家庭：父母教育程度高，父親是工程師，母親在醫療研究領域工作。<br>家中排行：獨子，家中的小寶貝，但父母在教育上不過度溺愛，強調獨立思考與自理能力。<br>家庭氛圍：溫暖而理性、家裡常有輕鬆討論和小笑聲。</p></div><div class="detail-row"><h4>成長經歷</h4><p>從小就是安靜穩重、喜歡觀察的小孩，容易被老師和同學認為「懂事又可靠」。<br>高中時開始用<span class="note-wrap"><button type="button" class="note-toggle" aria-expanded="false">社群平台</button><span class="inline-note" hidden>Instagram @d0hwanii</span></span>分享生活照片，純粹記錄生活，沒想過會有人追蹤。</p></div><div class="detail-row"><h4>人生目標／動機</h4><p>透過攝影、穿搭、日常分享表現個人風格。<br>內心希望生活簡單、舒適，又能讓自己喜歡的人感受到關心與陪伴。</p></div></div></details><details class="profile-section"><summary>其他</summary><div class="profile-detail"><div class="detail-row"><h4>小習慣／癖好</h4><p>思考或緊張時會無意識地揉頭髮／撥髮。</p></div></div></details></div>
+                </section>
                 <section data-panel="story" hidden><h2>STORY</h2><p>故事準備中...</p></section>
                 <section data-panel="album" hidden><h2>ALBUM</h2><p>稿件收藏準備中...</p></section>
-                <section data-panel="ref" hidden><h2>REF</h2><p>約稿參考準備中...</p></section>
+                <section data-panel="ref" hidden><h2>REF</h2><div class="ref-colors"><h3>CAIO</h3><div class="color-list"><div class="color-item"><span class="swatch" style="background:#2E2E33"></span><span>髮色／代表色<br><code>#2E2E33</code></span></div><div class="color-item"><span class="swatch" style="background:#7A5A43"></span><span>膚色<br><code>#7A5A43</code></span></div><div class="color-item"><span class="swatch" style="background:#B1C7D6"></span><span>瞳色<br><code>#B1C7D6</code></span></div></div><h3>DO HWAN</h3><div class="color-list"><div class="color-item"><span class="swatch" style="background:#A8C6FF"></span><span>髮色／代表色<br><code>#A8C6FF</code></span></div><div class="color-item"><span class="swatch" style="background:#F1E7E4"></span><span>膚色<br><code>#F1E7E4</code></span></div><div class="color-item"><span class="swatch" style="background:#3B3B3F"></span><span>瞳色<br><code>#3B3B3F</code></span></div></div></div><p class="artist-credit">外貌參考圖與服裝資料準備中。</p></section>
             </div>
         </section>
 
     </main>
 
+    <dialog id="image-viewer" aria-label="圖片預覽">
+        <button class="viewer-close" type="button" aria-label="關閉圖片">×</button>
+        <img id="viewer-img" alt="">
+    </dialog>
     <!-- 開場關閉動畫 -->
     <script>
         const closeButton = document.querySelector('.window-close');
@@ -165,7 +201,7 @@
                 });
 
                 resetTimer = setTimeout(resetWindow, 1200);
-            }, 600);
+            }, 400);
         });
 
         window.addEventListener('scroll', function () {
@@ -189,16 +225,19 @@
             const height = tabHeader.clientHeight;
             const step = tabNav.clientWidth / 4;
             if (!width || !height || !step) return;
-            const slope = Math.min(24, step * .27);
+            const phone = window.matchMedia("(max-width: 600px)").matches;
+            const slope = phone ? Math.min(28, step * .36) : Math.min(24, step * .27);
             const curve = Math.min(7, slope * .33);
             const start = i => i * step - slope;
             const end = i => i * step + slope * .55;
             const edge = i => {
                 const a = start(i), b = end(i);
+                if (phone) return `C ${a+(b-a)*.42} 0 ${a+(b-a)*.58} ${height} ${b} ${height}`;
                 return `C ${a+curve} 0 ${a+curve} ${height*.12} ${a+curve*2} ${height*.24} L ${b-curve*2} ${height*.76} Q ${b-curve} ${height} ${b} ${height}`;
             };
             const reverse = i => {
                 const a = start(i), b = end(i);
+                if (phone) return `C ${a+(b-a)*.58} ${height} ${a+(b-a)*.42} 0 ${a} 0`;
                 return `Q ${b-curve} ${height} ${b-curve*2} ${height*.76} L ${a+curve*2} ${height*.24} C ${a+curve} ${height*.12} ${a+curve} 0 ${a} 0`;
             };
             tabArt.setAttribute('viewBox', `0 0 ${width} ${height}`);
@@ -216,7 +255,7 @@
             window.addEventListener('resize', drawTabs);
         }
 
-        // Home：平滑回到開場，抵達時重播 0.4 秒動畫
+        // Home：平滑回到開場，抵達時重播 0.5 秒動畫
         let homePending = false, homeTimer;
         function replayOpening() {
             if (!homePending) return;
@@ -321,6 +360,35 @@
                 ], {duration:180});
             },750);
         });
+        // 點擊標記文字展開備註
+        document.querySelectorAll('.note-toggle').forEach(button => {
+            button.addEventListener('click', () => {
+                const expanded = button.getAttribute('aria-expanded') === 'true';
+                button.setAttribute('aria-expanded', String(!expanded));
+                button.nextElementSibling.hidden = expanded;
+            });
+        });
+        // 圖片原比例放大
+        const viewer = document.querySelector('#image-viewer');
+        const viewerImg = document.querySelector('#viewer-img');
+        document.querySelectorAll('[data-zoom]').forEach(img => {
+            img.tabIndex = 0;
+            img.setAttribute('role','button');
+            const openImage = () => {
+                viewerImg.src = img.src;
+                viewerImg.alt = img.alt;
+                viewer.showModal();
+            };
+            img.addEventListener('click', openImage);
+            img.addEventListener('keydown', event => {
+                if (event.key === 'Enter' || event.key === ' ') {
+                    event.preventDefault();
+                    openImage();
+                }
+            });
+        });
+        viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
+        viewer.addEventListener('click', e => { if(e.target === viewer) viewer.close(); });
     </script>
 
 </body>
