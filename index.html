@@ -23,7 +23,7 @@
     <section class="intro">
 
         <!-- 復古電腦視窗 -->
-        <div class="window">
+        <div class="window opening">
 
             <!-- 視窗標題列 -->
             <div class="window-header">
@@ -76,11 +76,31 @@
     <!-- 正式網站內容 -->
     <main id="content">
 
-        <h1>CD.zip</h1>
-
-        <p>CAIO &amp; DO HWAN</p>
-
-        <p>Coming soon...</p>
+        <section class="archive" aria-label="CD.zip Archive">
+            <header class="archive-header"><span aria-hidden="true">● ○ ○</span><strong>CD.zip · Archive</strong></header>
+            <nav class="tabs" aria-label="主要分頁">
+                <button data-page="files" aria-pressed="true">FILES</button>
+                <button data-page="story" aria-pressed="false">STORY</button>
+                <button data-page="album" aria-pressed="false">ALBUM</button>
+                <button data-page="ref" aria-pressed="false">REF</button>
+            </nav>
+            <div class="address-bar">
+                <button id="back" aria-label="上一頁">←</button>
+                <button id="forward" aria-label="下一頁">→</button>
+                <span id="address">CD.zip / characters</span>
+            </div>
+            <div class="archive-body">
+                <section data-panel="files" class="folders">
+                    <button class="folder" data-page="caio"><span class="folder-icon"></span>CAIO</button>
+                    <button class="folder" data-page="dohwan"><span class="folder-icon"></span>DO HWAN</button>
+                </section>
+                <section data-panel="caio" hidden><h2>CAIO</h2><p>人物資料準備中...</p></section>
+                <section data-panel="dohwan" hidden><h2>DO HWAN</h2><p>人物資料準備中...</p></section>
+                <section data-panel="story" hidden><h2>STORY</h2><p>故事準備中...</p></section>
+                <section data-panel="album" hidden><h2>ALBUM</h2><p>稿件收藏準備中...</p></section>
+                <section data-panel="ref" hidden><h2>REF</h2><p>約稿參考準備中...</p></section>
+            </div>
+        </section>
 
     </main>
 
@@ -90,6 +110,7 @@
         const introWindow = document.querySelector('.window');
         const content = document.querySelector('#content');
 
+        introWindow.addEventListener('animationend', () => introWindow.classList.remove('opening'), { once: true });
         let isClosing = false;
         let closeTimer;
         let resetTimer;
@@ -124,6 +145,7 @@
             }
 
             isClosing = true;
+            introWindow.classList.remove('opening');
             introWindow.classList.add('is-closing');
 
             closeTimer = setTimeout(function () {
@@ -132,7 +154,7 @@
                 });
 
                 resetTimer = setTimeout(resetWindow, 1200);
-            }, 350);
+            }, 850);
         });
 
         window.addEventListener('scroll', function () {
@@ -145,6 +167,37 @@
         }, { passive: true });
 
         window.addEventListener('pageshow', resetWindow);
+
+        // 檔案館分頁與上一頁、下一頁
+        const paths = {files:'characters', caio:'characters / CAIO', dohwan:'characters / DO HWAN', story:'story', album:'album', ref:'reference'};
+        const historyPages = ['files'];
+        let cursor = 0;
+        const back = document.querySelector('#back');
+        const forward = document.querySelector('#forward');
+        function showPage(page) {
+            document.querySelectorAll('[data-panel]').forEach(panel => {
+                panel.hidden = panel.dataset.panel !== page;
+            });
+            document.querySelectorAll('.tabs button').forEach(button => {
+                button.setAttribute('aria-pressed', String(button.dataset.page === (['caio','dohwan'].includes(page) ? 'files' : page)));
+            });
+            document.querySelector('#address').textContent = 'CD.zip / ' + paths[page];
+            back.disabled = cursor === 0;
+            forward.disabled = cursor === historyPages.length - 1;
+        }
+        document.querySelectorAll('[data-page]').forEach(button => {
+            button.addEventListener('click', () => {
+                const page = button.dataset.page;
+                if (historyPages[cursor] === page) return;
+                historyPages.splice(cursor + 1);
+                historyPages.push(page);
+                cursor++;
+                showPage(page);
+            });
+        });
+        back.addEventListener('click', () => { if (cursor > 0) showPage(historyPages[--cursor]); });
+        forward.addEventListener('click', () => { if (cursor < historyPages.length - 1) showPage(historyPages[++cursor]); });
+        showPage('files');
     </script>
 
 </body>
