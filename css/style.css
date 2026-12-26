@@ -39,7 +39,8 @@ body {
 
     font-family:
         "M PLUS Rounded 1c",
-        "GenSenRounded TW",
+        "Noto Sans TC",
+        "Noto Sans SC",
         "PingFang TC",
         sans-serif;
 
@@ -409,19 +410,93 @@ img {
 }
 .intro .window.no-transition { animation: none; }
 /* 17. 復古瀏覽器檔案館 */
-.archive { max-width: 900px; margin: auto; background: var(--white); border: 1.5px solid var(--text); border-radius: 12px; box-shadow: 6px 6px 0 var(--secondary); overflow: visible; }
-.archive-header { background: var(--secondary); padding: 10px 14px; display: flex; align-items: center; gap: 12px; }
-.archive-header strong { flex: 1; text-align: center; }
+.archive {
+    max-width: 900px;
+    margin: auto;
+    background: var(--white);
+    border: 1.5px solid var(--text);
+    border-radius: 12px;
+    box-shadow: 6px 6px 0 var(--secondary);
+    overflow: visible;
+}
+.archive-header {
+    position: relative;
+    display: flex;
+    align-items: stretch;
+    min-height: 48px;
+    background: var(--secondary);
+    border-radius: 10px 10px 0 0;
+    overflow: hidden;
+}
+.tab-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
 button { font: inherit; color: inherit; cursor: pointer; }
-.tabs { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 3px; padding: 4px 8px 0; background: var(--secondary); }
-.tabs button { position: relative; isolation: isolate; border: 0; background: transparent; padding: 10px 0; font-weight: 700; font-size: clamp(11px,3.3vw,16px); }
-.tabs button::before, .tabs button::after { content: ''; position: absolute; inset: 0; z-index: -1; clip-path: polygon(12% 0,88% 0,100% 100%,0 100%); background: var(--text); }
-.tabs button::after { inset: 1.5px 2px 0; background: var(--placeholder); }
-.tabs button[aria-pressed="true"]::after { background: var(--white); }
-.address-bar { display: flex; align-items: center; gap: 6px; padding: 10px; border-bottom: 1px solid var(--secondary); }
-.address-bar button { background: transparent; border: 0; font-size: 20px; padding: 0 4px; }
-.address-bar button:disabled { opacity: .3; cursor: default; }
-#address { flex: 1; min-width: 0; text-align: left; background: var(--background); border: 1px solid var(--secondary); border-radius: 5px; padding: 5px 9px; font-size: 12px; overflow-wrap: anywhere; }
+.tabs {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+}
+.tabs button {
+    border: 0;
+    background: transparent;
+    min-width: 0;
+    padding: 10px 0;
+    font-weight: 700;
+    font-size: clamp(11px, 3vw, 17px);
+    white-space: nowrap;
+    padding-right: 8px;
+}
+.tabs button:first-child { padding-right: 0; }
+.tabs button:focus-visible { outline-offset: -4px; }
+.archive-controls {
+    position: relative;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    padding: 0 14px 0 22px;
+    font-size: 17px;
+    user-select: none;
+}
+.address-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--white);
+    border-bottom: 1px solid var(--secondary);
+}
+.address-bar button {
+    flex: 0 0 auto;
+    min-width: 28px;
+    min-height: 36px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    border: 0;
+    font-size: 22px;
+    padding: 0 2px;
+}
+.address-bar button:disabled { opacity: .35; cursor: default; color: var(--secondary); }
+.address-bar #home:hover { color: #718399; }
+#address {
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    background: var(--background);
+    border: 1.5px solid var(--secondary);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
 .archive-body { min-height: 260px; padding: 30px 16px; }
 .folders { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
 [hidden] { display: none !important; }
@@ -430,21 +505,26 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .folder-icon::before { content: ''; position: absolute; left: -1.5px; top: -12px; width: 34px; height: 12px; border: 1.5px solid var(--text); border-bottom: 0; border-radius: 4px 5px 0 0; background: var(--secondary); }
 .folder:hover .folder-icon { background: var(--primary); }
 button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-@media (max-width:600px) { #content { padding: 40px 16px; } .archive-body { min-height: 220px; } }
-@media (prefers-reduced-motion:reduce) { .intro .window.opening:not(.is-closing) { animation: none; } }
 
-/* 18. 瀏覽器斜邊分頁與小狗彩蛋 */
-.archive-header { padding: 8px 8px 0; gap: 6px; align-items: flex-end; border-radius: 10px 10px 0 0; }
-.tabs { flex: 1; min-width: 0; padding: 0; gap: 2px; }
-.tabs button { padding: 10px 8px 10px 2px; }
-.tabs button::before, .tabs button::after { clip-path: polygon(0 0, 80% 0, 100% 100%, 0 100%); }
-.tabs button::after { inset: 1.5px 2px 0 1.5px; }
-.archive-controls { white-space: nowrap; padding: 0 3px 9px; font-size: 16px; user-select: none; }
+/* 18. 小狗愛心彩蛋 */
 .address-bar #dog { position: relative; display: grid; place-items: center; flex: 0 0 36px; width: 36px; height: 36px; padding: 0; font-size: 23px; overflow: visible; z-index: 2; }
 #dog-emoji { display: inline-block; line-height: 1; }
 .spark { position: absolute; left: 50%; top: 50%; font-size: 9px; line-height: 1; pointer-events: none; }
 @media (max-width:600px) {
-    .archive-header { gap: 3px; padding: 6px 4px 0; }
-    .tabs button { font-size: clamp(10px, 3vw, 14px); padding: 10px 6px 10px 1px; }
-    .archive-controls { font-size: 12px; padding: 0 1px 9px; }
+    #content { padding: 40px 16px; }
+    .archive-body { min-height: 220px; }
+    .archive-header { min-height: 40px; }
+    .tabs button { font-size: clamp(10px, 3vw, 14px); }
+    .archive-controls { font-size: 12px; padding: 0 7px 0 15px; }
+    .address-bar { gap: 4px; padding: 7px 6px; }
+    .address-bar button { min-width: 24px; font-size: 19px; }
+    .address-bar #home svg { width: 19px; height: 19px; }
+    #address { padding: 7px 6px; font-size: 12px; }
+    .address-bar #dog { flex-basis: 32px; width: 32px; font-size: 22px; }
+}
+@media (prefers-reduced-motion:reduce) { .intro .window.opening:not(.is-closing) { animation: none; } }
+
+/* 簡體中文與多語備援 */
+html[lang="zh-Hans"] body {
+    font-family: "M PLUS Rounded 1c", "Noto Sans SC", "Noto Sans TC", "PingFang SC", sans-serif;
 }
