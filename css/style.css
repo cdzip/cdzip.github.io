@@ -687,3 +687,31 @@ html[lang="zh-Hans"] body {
     .detail-row h4 { font-size:16px; }
     .color-item .swatch { height:48px; }
 }
+
+/* 29. V10：第二層標題獨立框線，第三層改為直線標記 */
+.detail-row h4 {
+    display:block;
+    width:100%;
+    box-sizing:border-box;
+    max-width:100%;
+    padding:5px 9px;
+    border:1px solid #9AABBA;
+    border-radius:5px;
+    background:#E7EDF3;
+    color:#303A44;
+    font-size:16px;
+    font-weight:700;
+    line-height:1.4;
+    margin:12px 0 9px;
+    overflow-wrap:anywhere;
+}
+.detail-subtitle {
+    border-left:3px solid #A4BCCF;
+    padding-left:7px;
+    color:#3B3B3F;
+    font-size:13px;
+    font-weight:700;
+    line-height:1.45;
+    margin:9px 0 4px;
+}
+#content .profile-detail .ear-piercings { line-height:1.85; }
