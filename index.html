@@ -1,12 +1,19 @@
 
 <!DOCTYPE html>
 <html lang="zh-Hant">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>CD.zip</title>
 
-    <!-- 連接 CSS 樣式表 -->
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+
+    <!-- 網站樣式 -->
     <link rel="stylesheet" href="css/style.css">
 </head>
 
@@ -22,18 +29,21 @@
             <div class="window-header">
                 <span>CD.zip</span>
 
-                <div class="window-controls" aria-hidden="true">
-                    <span>−</span>
-                    <span>□</span>
-                    <span>×</span>
+                <div class="window-controls">
+                    <span aria-hidden="true">−</span>
+                    <span aria-hidden="true">□</span>
+                    <a href="#content"
+                       class="window-close"
+                       aria-label="關閉開場畫面">×</a>
                 </div>
             </div>
 
-            <!-- 插畫展示區 -->
-            <div class="window-content">
+            <!-- 視窗內容 -->
+            <div class="window-body">
 
+                <!-- 雙人插畫 -->
                 <div class="artwork-placeholder">
-                    <span>雙人插畫展示區</span>
+                    雙人插畫展示區
                 </div>
 
                 <!-- 繪師署名 -->
@@ -44,28 +54,99 @@
             </div>
 
             <!-- 動物塑貼紙 -->
-            <div class="sticker">
+            <div class="dog-sticker">
                 🐶🐶
             </div>
 
         </div>
 
-        <!-- 向下滑動提示 -->
-        <a class="scroll-guide" href="#content">
-            <div lang="ko">댕댕즈의 작은 기록</div>
-            <span aria-hidden="true">⌄</span>
+        <!-- 向下滑動入口 -->
+        <a href="#content" class="scroll-link">
+            <span class="intro-caption" lang="ko">
+                댕댕즈의 작은 기록
+            </span>
+
+            <span class="scroll-arrow" aria-hidden="true">
+                ⌄
+            </span>
         </a>
 
     </section>
 
     <!-- 正式網站內容 -->
-    <main id="content" class="site-content">
+    <main id="content">
 
         <h1>CD.zip</h1>
+
         <p>CAIO &amp; DO HWAN</p>
+
         <p>Coming soon...</p>
 
     </main>
 
+    <!-- 開場關閉動畫 -->
+    <script>
+        const closeButton = document.querySelector('.window-close');
+        const introWindow = document.querySelector('.window');
+        const content = document.querySelector('#content');
+
+        let isClosing = false;
+        let closeTimer;
+        let resetTimer;
+
+        function resetWindow() {
+            clearTimeout(closeTimer);
+            clearTimeout(resetTimer);
+
+            introWindow.classList.add('no-transition');
+            introWindow.classList.remove('is-closing');
+
+            void introWindow.offsetWidth;
+
+            introWindow.classList.remove('no-transition');
+            isClosing = false;
+        }
+
+        closeButton.addEventListener('click', function (event) {
+            event.preventDefault();
+
+            if (isClosing) return;
+
+            const reducedMotion = window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            ).matches;
+
+            if (reducedMotion) {
+                content.scrollIntoView({
+                    behavior: 'instant'
+                });
+                return;
+            }
+
+            isClosing = true;
+            introWindow.classList.add('is-closing');
+
+            closeTimer = setTimeout(function () {
+                content.scrollIntoView({
+                    behavior: 'smooth'
+                });
+
+                resetTimer = setTimeout(resetWindow, 1200);
+            }, 350);
+        });
+
+        window.addEventListener('scroll', function () {
+            if (
+                isClosing &&
+                introWindow.getBoundingClientRect().bottom <= 0
+            ) {
+                resetWindow();
+            }
+        }, { passive: true });
+
+        window.addEventListener('pageshow', resetWindow);
+    </script>
+
 </body>
+
 </html>
