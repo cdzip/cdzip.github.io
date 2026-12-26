@@ -64,7 +64,6 @@
     const mobile = matchMedia('(max-width:650px)');
     let category = 'all', visibleWorks = [], groups = [], frame = 0;
     let menuOpen = !mobile.matches;
-    const savedVariants = new Map();
     const viewer = document.querySelector('#album-viewer');
     const viewerImg = document.querySelector('#album-viewer-image');
     const viewerCredit = document.querySelector('#album-viewer-credit');
@@ -181,7 +180,7 @@
         const card = element('article','album-card');
         const header = element('div','album-card-header');
         const credit = element('span','album-credit',creditOf(work));
-        let variant = savedVariants.get(work.image) || 0;
+        let variant = 0;
         const count=filesOf(work).length;
         if (variant >= count) variant=0;
         const open = () => openViewer(work, variant);
@@ -198,13 +197,7 @@
         if (count>1) {
             const bar=element('div','album-variants');
             const dots=element('span','album-variants-dots');
-            function change(direction) {
-                variant=(variant+direction+count)%count;
-                savedVariants.set(work.image,variant);
-                loadImage(img,work,variant);
-                makeDots(dots,count,variant);
-            }
-            bar.append(button('', '‹','上一個版本',()=>change(-1)),dots,button('','›','下一個版本',()=>change(1)));
+            bar.append(dots);
             makeDots(dots,count,variant);
             card.append(bar);
         }
@@ -224,17 +217,20 @@
         grid.style.setProperty('--album-gap',gap+'px');
         const heights=Array(cols).fill(0);
         for (const unit of groups) {
-            const span=unit.classList.contains('album-pair')?2:1;
-            const unitWidth=colWidth*span+gap*(span-1);
-            if (unit.style.width !== unitWidth+'px') unit.style.width=unitWidth+'px';
-            let best=0, top=Infinity;
-            for(let c=0;c<=cols-span;c++) {
-                const y=Math.max(...heights.slice(c,c+span));
-                if(y<top){top=y;best=c;}
+            const cards=[...unit.children];
+            let first=heights.indexOf(Math.min(...heights));
+            for(let i=0;i<cards.length;i++) {
+                const card=cards[i];
+                let c=heights.indexOf(Math.min(...heights));
+                if(i===1){
+                    const neighbors=[first-1,first+1].filter(n=>n>=0&&n<cols);
+                    c=neighbors.sort((a,b)=>heights[a]-heights[b])[0];
+                } else if(cards.length===2 && first<cols-1 && heights[first+1]===heights[first]) c=first;
+                if(i===0) first=c;
+                card.style.width=colWidth+'px';
+                card.style.transform=`translate(${c*(colWidth+gap)}px,${heights[c]}px)`;
+                heights[c]+=card.offsetHeight+gap;
             }
-            unit.style.transform='translate('+ (best*(colWidth+gap)) +'px,'+top+'px)';
-            const bottom=top+unit.offsetHeight+gap;
-            for(let c=best;c<best+span;c++) heights[c]=bottom;
         }
         const height=Math.max(0,...heights)-gap;
         if (grid.style.height!==Math.max(0,height)+'px') grid.style.height=Math.max(0,height)+'px';
@@ -243,7 +239,7 @@
     if(observer) observer.observe(grid);
     window.addEventListener('resize',scheduleLayout);
     function render() {
-        if(observer) groups.forEach(el=>observer.unobserve(el));
+        if(observer) groups.forEach(el=>[...el.children].forEach(c=>observer.unobserve(c)));
         const units=groupWorks();
         visibleWorks=units.flat();
         groups=units.map(unit=>{
@@ -252,7 +248,7 @@
             return el;
         });
         grid.replaceChildren(...groups);
-        if(observer) groups.forEach(el=>observer.observe(el));
+        if(observer) groups.forEach(el=>[...el.children].forEach(c=>observer.observe(c)));
         empty.hidden=groups.length>0;
         if (!groups.length) grid.style.height='0px';
         scheduleLayout();
@@ -274,8 +270,8 @@
 
     // 放大後依照目前分類與排序逐張瀏覽，包含同稿的其他版本。
     function openViewer(work, variant) {
-        viewerItems=visibleWorks.flatMap(w=>filesOf(w).map((_,i)=>({work:w,variant:i})));
-        viewerIndex=viewerItems.findIndex(item=>item.work===work&&item.variant===variant);
+        viewerItems=visibleWorks.map(w=>({work:w,variant:0}));
+        viewerIndex=viewerItems.findIndex(item=>item.work===work);
         if(viewerIndex<0) return;
         updateViewer();
         if(typeof viewer.showModal==='function') viewer.showModal();
@@ -289,7 +285,13 @@
         viewerNote.hidden=!viewerNote.textContent;
         const count=filesOf(item.work).length;
         viewerDots.hidden=count<=1;
-        makeDots(viewerDots,count,item.variant);
+        viewerDots.replaceChildren();
+        for(let i=0;i<count;i++){
+            const dot=button('album-dot-button',undefined,'版本 '+(i+1),()=>{item.variant=i;updateViewer();});
+            dot.setAttribute('aria-pressed',String(i===item.variant));
+            dot.append(element('span','album-dot'+(i===item.variant?' active':'')));
+            viewerDots.append(dot);
+        }
         prev.disabled=viewerIndex===0;
         next.disabled=viewerIndex===viewerItems.length-1;
         loadImage(viewerImg,item.work,item.variant);

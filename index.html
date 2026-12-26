@@ -15,7 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Jua&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
 
     <!-- 網站樣式 -->
-    <link rel="stylesheet" href="css/style.css?v=13">
+    <link rel="stylesheet" href="css/style.css?v=14">
 </head>
 
 <body>
@@ -76,7 +76,7 @@
     <main id="content">
 
         <section class="archive" aria-label="CD.zip Archive">
-            <header class="archive-header">
+            <div class="archive-chrome"><header class="archive-header">
             <svg class="tab-art" aria-hidden="true" focusable="false"></svg>
             <nav class="tabs" aria-label="主要分頁">
                 <button data-page="files" aria-pressed="true">FILES</button>
@@ -98,7 +98,7 @@
                 <span id="address" aria-live="polite">cd.zip/CAIOxHWAN</span>
                 <button id="dog" type="button" aria-label="小狗愛心彩蛋"><span id="dog-emoji">🐶</span></button>
             </div>
-            <div class="archive-body">
+            </div><div class="archive-body">
                 <section data-panel="files" class="folders">
                     <button class="folder" data-page="caio"><span class="folder-icon"><img class="folder-mark" src="images/caio/caio-name.PNG" alt=""></span><span>CAIO</span></button>
                     <button class="folder" data-page="dohwan"><span class="folder-icon"><img class="folder-mark" src="images/dohwan/dohwan-name.PNG" alt=""></span><span>DO HWAN</span></button>
@@ -184,15 +184,14 @@
                 <button id="album-viewer-close" type="button" aria-label="關閉圖片">×</button>
             </header>
             <div class="album-viewer-stage">
-                <button id="album-viewer-prev" type="button" aria-label="上一張">‹</button>
                 <img id="album-viewer-image" alt="">
-                <button id="album-viewer-next" type="button" aria-label="下一張">›</button>
             </div>
             <div id="album-viewer-dots" class="album-viewer-dots" hidden></div>
             <p id="album-viewer-note" hidden></p>
         </div>
+        <div class="album-viewer-nav"><button id="album-viewer-prev" type="button" aria-label="上一張">←</button><button id="album-viewer-next" type="button" aria-label="下一張">→</button></div>
     </dialog>
-    <script src="album.js?v=13"></script>
+    <script src="album.js?v=14"></script>
     <!-- 開場關閉動畫 -->
     <script>
         const closeButton = document.querySelector('.window-close');
@@ -299,6 +298,19 @@
             window.addEventListener('resize', drawTabs);
         }
 
+        const chrome = document.querySelector('.archive-chrome');
+        let lastY = window.scrollY, scrollDirection = 0, travel = 0;
+        function syncChrome() {
+            const y = window.scrollY, delta = y-lastY;
+            lastY=y;
+            const direction=Math.sign(delta);
+            if(direction && direction!==scrollDirection){travel=0;scrollDirection=direction;}
+            travel+=Math.abs(delta);
+            if(document.querySelector('.archive').getBoundingClientRect().top>1) chrome.classList.remove('compact');
+            else if(travel>18 && direction) chrome.classList.toggle('compact',direction>0);
+        }
+        new ResizeObserver(()=>document.documentElement.style.setProperty('--chrome-height',chrome.offsetHeight+'px')).observe(chrome);
+        window.addEventListener('scroll',syncChrome,{passive:true});
         // Home：視窗先隱藏，抵達頁頂才重播彈出，避免閃現。
         let homePending = false, homeTimer, homeFrame;
         function replayOpening() {
