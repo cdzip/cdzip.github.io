@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Jua&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
 
     <!-- 網站樣式 -->
-    <link rel="stylesheet" href="css/style.css?v=2">
+    <link rel="stylesheet" href="css/style.css?v=5">
 </head>
 
 <body>
@@ -77,17 +77,20 @@
     <main id="content">
 
         <section class="archive" aria-label="CD.zip Archive">
-            <header class="archive-header"><span aria-hidden="true">● ○ ○</span><strong>CD.zip · Archive</strong></header>
+            <header class="archive-header">
             <nav class="tabs" aria-label="主要分頁">
                 <button data-page="files" aria-pressed="true">FILES</button>
                 <button data-page="story" aria-pressed="false">STORY</button>
                 <button data-page="album" aria-pressed="false">ALBUM</button>
                 <button data-page="ref" aria-pressed="false">REF</button>
             </nav>
+            <div class="archive-controls" aria-hidden="true">− □ ×</div>
+            </header>
             <div class="address-bar">
                 <button id="back" aria-label="上一頁">←</button>
                 <button id="forward" aria-label="下一頁">→</button>
                 <span id="address">CD.zip / characters</span>
+                <button id="dog" type="button" aria-label="小狗愛心彩蛋"><span id="dog-emoji">🐶</span></button>
             </div>
             <div class="archive-body">
                 <section data-panel="files" class="folders">
@@ -198,6 +201,52 @@
         back.addEventListener('click', () => { if (cursor > 0) showPage(historyPages[--cursor]); });
         forward.addEventListener('click', () => { if (cursor < historyPages.length - 1) showPage(historyPages[++cursor]); });
         showPage('files');
+
+        // 小狗愛心彩蛋：淺藍、灰色交替
+        const dog = document.querySelector('#dog');
+        const emoji = document.querySelector('#dog-emoji');
+        let dogClicks = 0, dogTimer, heartAnimation;
+        dog.addEventListener('click', () => {
+            const blue = ++dogClicks % 2 === 1;
+            clearTimeout(dogTimer);
+            heartAnimation?.cancel();
+            dog.querySelectorAll('.spark').forEach(p => p.remove());
+            emoji.textContent = blue ? '🩵' : '🩶';
+            const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+            if (!reduced) {
+                heartAnimation = emoji.animate([
+                    {transform:'scale(.1)', opacity:0},
+                    {transform:'scale(1.65)', opacity:1, offset:.35},
+                    {transform:'scale(.85)', offset:.65},
+                    {transform:'scale(1.1)', offset:.85},
+                    {transform:'scale(1)'}
+                ], {duration:420, easing:'ease-out'});
+                for (let i = 0; i < 8; i++) {
+                    const p = document.createElement('span');
+                    p.className = 'spark';
+                    p.textContent = '✦';
+                    p.style.color = blue ? '#8CCBE8' : '#9298A0';
+                    p.setAttribute('aria-hidden','true');
+                    dog.appendChild(p);
+                    const a = i * Math.PI / 4, d = i % 2 ? 34 : 47;
+                    const x = Math.cos(a)*d, y = Math.sin(a)*d;
+                    const move = (f,s) => `translate(calc(-50% + ${x*f}px),calc(-50% + ${y*f}px)) scale(${s})`;
+                    const pa = p.animate([
+                        {transform:move(0,.2),opacity:1},
+                        {transform:move(.65,.8),opacity:1,offset:.35},
+                        {transform:move(1,.8),opacity:1,offset:.65},
+                        {transform:move(1.15,.3),opacity:0}
+                    ], {duration:520,easing:'ease-out'});
+                    pa.onfinish = () => p.remove();
+                }
+            }
+            dogTimer = setTimeout(() => {
+                emoji.textContent = '🐶';
+                if (!reduced) heartAnimation = emoji.animate([
+                    {transform:'scale(.65)'},{transform:'scale(1)'}
+                ], {duration:180});
+            },750);
+        });
     </script>
 
 </body>
