@@ -1,0 +1,167 @@
+
+/* 01. 載入圓體字型 */
+@import url('https://fonts.googleapis.com/css2?family=Jua&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap');
+
+/* 02. CD.zip 專屬色票 */
+:root {
+    --background: #F2F5F9;
+    --primary: #A8C6FF;
+    --secondary: #B1C7D6;
+    --accent: #F1E7E4;
+    --text: #3B3B3F;
+    --white: #FFFFFF;
+}
+
+/* 03. 全站基本設定 */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "M PLUS Rounded 1c",
+                 "PingFang TC", sans-serif;
+}
+
+:lang(ko) {
+    font-family: "Jua", sans-serif;
+}
+
+/* 04. 開場細格線背景 */
+.intro {
+    min-height: 100svh;
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-image:
+        linear-gradient(#DCE4EE 1px, transparent 1px),
+        linear-gradient(90deg, #DCE4EE 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* 05. 復古電腦視窗 */
+.window {
+    position: relative;
+    width: 100%;
+    max-width: 680px;
+    background: var(--white);
+    border: 1.5px solid var(--text);
+    border-radius: 10px;
+    box-shadow: 6px 6px 0 var(--secondary);
+}
+
+.window-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--secondary);
+    border-bottom: 1.5px solid var(--text);
+    border-radius: 8px 8px 0 0;
+    font-weight: 800;
+}
+
+.window-controls {
+    display: flex;
+    gap: 12px;
+    font-size: 16px;
+}
+
+.window-content {
+    padding: 16px;
+}
+
+/* 06. 插畫展示區 */
+.artwork-placeholder {
+    aspect-ratio: 4 / 3;
+    display: grid;
+    place-items: center;
+    background: #E7EDF6;
+    border: 1px dashed var(--secondary);
+    border-radius: 4px;
+    color: #65758B;
+}
+
+.artist-credit {
+    margin: 12px 0 0;
+    text-align: center;
+    font-size: 12px;
+    color: #65758B;
+}
+
+/* 07. 動物塑貼紙 */
+.sticker {
+    position: absolute;
+    right: -12px;
+    bottom: -12px;
+    padding: 10px 14px;
+    background: var(--accent);
+    border: 1px solid var(--secondary);
+    border-radius: 12px;
+    font-size: 28px;
+    transform: rotate(7deg);
+}
+
+/* 08. 向下滑動提示 */
+.scroll-guide {
+    margin-top: 36px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--text);
+}
+
+.scroll-guide span {
+    display: block;
+    margin-top: 8px;
+    animation: floating 2s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(6px);
+    }
+}
+
+/* 09. 正式內容區 */
+.site-content {
+    min-height: 100svh;
+    padding: 40px 24px;
+    text-align: center;
+}
+
+/* 10. 手機版調整 */
+@media (max-width: 600px) {
+    .intro {
+        padding: 24px;
+    }
+
+    .window-content {
+        padding: 12px;
+    }
+
+    .sticker {
+        font-size: 22px;
+    }
+}
+
+/* 11. 減少動畫設定 */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .scroll-guide span {
+        animation: none;
+    }
+}
