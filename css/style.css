@@ -791,3 +791,38 @@ html[lang="zh-Hans"] body {
     .album-layout,.album-sidebar { transition:none; }
 }
 .album-variants-dots { display:flex; gap:5px; align-items:center; }
+
+/* V14 */
+.archive-chrome {position:sticky;top:0;z-index:30;background:var(--white);border-radius:10px 10px 0 0;}
+.archive-header,.address-bar,.tabs button,#address {transition: min-height .25s,padding .25s,font-size .25s;}
+.archive-chrome.compact .archive-header {min-height:29px;}
+.archive-chrome.compact .tabs button {padding-top:3px;padding-bottom:3px;font-size:12px;}
+.archive-chrome.compact .address-bar {padding-top:3px;padding-bottom:3px;}
+.archive-chrome.compact .address-bar button {min-height:27px;font-size:18px;}
+.archive-chrome.compact #address {padding-top:3px;padding-bottom:3px;font-size:12px;}
+.archive-chrome.compact #dog {height:27px;font-size:18px;}
+.folder-mark {max-width:none;width:153%;height:156%;left:-26.5%;top:-28%;filter:brightness(0) invert(22%);opacity:.8;}
+.album-toolbar {position:sticky;top:calc(var(--chrome-height,90px) + 6px);z-index:20;width:max-content;margin-bottom:10px;}
+.album-unit,.album-unit.album-pair {display:contents;}
+.album-card {position:absolute;top:0;left:0;}
+.album-maximize span {border:0;width:13px;height:13px;position:relative;background:linear-gradient(135deg,transparent 44%,#3B3B3F 45%,#3B3B3F 55%,transparent 56%);}
+.album-maximize span::before,.album-maximize span::after {content:'';position:absolute;width:5px;height:5px;border-color:#3B3B3F;border-style:solid;}
+.album-maximize span::before {top:0;right:0;border-width:1.5px 1.5px 0 0;}
+.album-maximize span::after {bottom:0;left:0;border-width:0 0 1.5px 1.5px;}
+#album-viewer {background:transparent;border:0;box-shadow:none;overflow:auto;padding:0 5px 5px;}
+.album-viewer-window {background:white;border:1px solid #3B3B3F;border-radius:10px;overflow:hidden;box-shadow:4px 4px 0 #B1C7D6;}
+.album-viewer-stage {display:block;}
+.album-viewer-stage img {max-height:calc(100dvh - 190px);}
+.album-viewer-nav {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;}
+.album-viewer-nav button {background:#B1C7D6;border:1px solid #718399;border-radius:7px;min-height:42px;font-size:24px;}
+.album-viewer-nav button:disabled {opacity:.45;}
+#album-viewer-close:focus:not(:focus-visible) {outline:none;}
+.album-dot-button {display:grid;place-items:center;background:transparent;border:0;width:32px;height:32px;padding:0;}
+.album-viewer-dots {gap:0;padding:0;}
+.album-variants {padding:7px;}
+.album-sidebar {position:sticky;top:calc(var(--chrome-height,90px) + 48px);align-self:start;}
+@media(max-width:650px){
+.album-sidebar {position:fixed;top:calc(var(--chrome-height,90px) + 48px);left:25px;z-index:25;}
+.album-layout.menu-open .album-backdrop:not([hidden]) {position:fixed;inset:var(--chrome-height,90px) 0 0;z-index:19;}
+}
+@media(prefers-reduced-motion:reduce){.archive-header,.address-bar,.tabs button,#address{transition:none;}}
