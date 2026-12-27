@@ -1345,3 +1345,67 @@ a.retro-key:active, button.retro-key:active { transform:translate(1px,1px); box-
  .schedule-view-switch button {padding:4px 7px}
  .schedule-person,.schedule-school {font-size:11px}
 }
+
+/* V25 — FILES 住宅格局。既有頁面與相簿不受影響。 */
+[data-residence-theme="caio"] { --residence-accent:#B0B4BD; --residence-room:#DFE1E5; --residence-ink:#4D5663; }
+[data-residence-theme="dohwan"] { --residence-accent:#A8C6FF; --residence-room:#E2EBF9; --residence-ink:#46678F; }
+.residence-content { padding-bottom:15px; min-width:0; }
+.residence-facts { display:grid; grid-template-columns:max-content minmax(0,1fr); gap:7px 12px; margin:10px 0 17px; }
+.residence-facts dt { font-weight:700; color:#526b80; }
+.residence-facts dd { margin:0; overflow-wrap:anywhere; }
+.residence-toolbar {display:flex; gap:8px; align-items:center; justify-content:space-between; margin:10px 0;}
+.residence-home-name { font-size:13px; font-weight:700; line-height:1.45; min-width:0; }
+.residence-home-name span { display:block; font-size:11px; color:#718399; font-weight:400; }
+.residence-expand { display:flex; align-items:center; gap:5px; flex:none; font-size:11px; font-weight:700; padding:5px 8px; border:1px solid #91a3b3; border-radius:5px; background:#F0F3F7; box-shadow:2px 2px 0 #B1C7D6; color:#3B3B3F; }
+.residence-expand svg { width:13px; height:13px; }
+.residence-interactive { display:grid; gap:12px; min-width:0; }
+.residence-map-column,.residence-notes-column { min-width:0; }
+.residence-map { width:100%; max-width:620px; height:auto; display:block; margin:auto; border:1px solid #BBC9D5; border-radius:8px; user-select:none; }
+.residence-map-bg {fill:#F0F3F7;}
+.residence-floor {fill:#F9F7F3;}
+.residence-room {cursor:pointer;outline:none;}
+.residence-room-fill {fill:var(--residence-room,#E4E8EF);stroke:none;transition:fill .12s;}
+.residence-room.room-open .residence-room-fill {fill:#EAE4DB;}
+.residence-room[aria-pressed="true"] .residence-room-fill {fill:var(--residence-accent,#ABC6DF);}
+.residence-room:focus-visible .residence-room-fill {stroke:#3B3B3F;stroke-width:2;stroke-dasharray:2 2;}
+@media (hover:hover) { .residence-room:hover .residence-room-fill {filter:brightness(.96);} }
+.residence-room-label {fill:#343A43;text-anchor:middle;font-weight:700;pointer-events:none;}
+.residence-furniture {fill:#A0A7B1;stroke:#78828F;stroke-width:.6;pointer-events:none;opacity:.85;}
+.residence-furniture .residence-linen {fill:#F9FAFC;}
+.residence-map-decoration {pointer-events:none;}
+.residence-wall {fill:none;stroke:#59616C;stroke-width:1.6;stroke-linecap:square;}
+.residence-window {stroke:#90B1CB;stroke-width:4;fill:none;}
+.residence-entrance {fill:none;stroke:#718399;stroke-width:1.5;}
+.residence-map-minor {fill:#637A8C;font-size:8.5px;text-anchor:middle;}
+.residence-caption {font-size:10px;color:#718399;text-align:center;padding-top:4px;}
+.residence-room-picker {display:flex; flex-wrap:wrap; gap:6px; margin:0 0 10px;}
+.residence-room-picker button { border:1px solid #B7C4CF; background:#F7F9FB; border-radius:4px; padding:5px 8px; font-size:11px; color:#536575; line-height:1.4; min-height:30px; }
+.residence-room-picker button[aria-pressed="true"] {background:var(--residence-accent);color:#263649;border-color:var(--residence-ink);font-weight:700;}
+.residence-room-notes { min-height:92px; border:1px solid #B7C4CF; border-radius:6px; background:#fff; padding:10px 12px; overflow-wrap:anywhere; font-size:var(--profile-copy,13px); line-height:1.8; }
+.residence-empty { color:#718399; }
+.residence-room-title { margin:0 0 6px; font-size:var(--profile-tier2,15px); font-weight:700; color:var(--residence-ink); }
+.residence-room-notes h6 { margin:9px 0 4px; border-left:3px solid var(--residence-accent); padding-left:7px; font-size:var(--profile-tier3,13px); }
+.residence-room-notes p,#content .residence-room-notes p { margin:0 0 5px; font-size:var(--profile-copy,13px); text-align:left; }
+.residence-room-notes ul { margin:4px 0 0; padding-left:18px; }
+.residence-fullscreen {padding:0; border:0; margin:0; width:100%; max-width:none; height:100%; height:100dvh; max-height:none; background:#F0F3F7; color:#3B3B3F; overflow:hidden; }
+.residence-fullscreen[open] {display:flex;flex-direction:column;}
+.residence-fullscreen::backdrop {background:rgba(35,40,48,.65);}
+.residence-fullscreen-header { flex:none; padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 12px max(16px,env(safe-area-inset-left,0px)); background:#B1C7D6; border-bottom:1.5px solid #3B3B3F; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.residence-fullscreen-header strong {font-size:15px;}
+.residence-fullscreen-header .residence-close {position:relative;flex:none;}
+.residence-fullscreen-body {overflow:auto; overscroll-behavior:contain; flex:1; min-height:0; padding:16px max(16px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px)); display:grid; align-content:start; gap:16px;}
+.residence-fullscreen-body .residence-map {max-width:850px;}
+.residence-fullscreen-body .residence-room-picker button {font-size:12px;min-height:36px;}
+.residence-modal-open {overflow:hidden;}
+@media(min-width:850px){
+ .residence-interactive {grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start;}
+ .residence-fullscreen-body {grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr);align-items:start;max-width:1350px;width:100%;margin:0 auto;padding-top:25px;}
+}
+@media(max-width:650px){
+ .residence-content {padding-left:10px;padding-right:10px;}
+ .residence-facts {gap:6px 9px;}
+ .residence-fullscreen-body {padding-left:10px;padding-right:10px;}
+ .residence-room-picker {gap:5px;}
+ .residence-room-picker button {font-size:11px;padding:5px 7px;}
+}
+@media(prefers-reduced-motion:reduce){.residence-room-fill {transition:none;}}
