@@ -15,7 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Jua&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
 
     <!-- 網站樣式 -->
-    <link rel="stylesheet" href="css/style.css?v=15">
+    <link rel="stylesheet" href="css/style.css?v=16">
 </head>
 
 <body>
@@ -95,9 +95,13 @@
                 <button id="dog" type="button" aria-label="小狗愛心彩蛋"><span id="dog-emoji">🐶</span></button>
             </div>
             </div><div class="archive-body">
-                <section data-panel="files" class="folders">
+                <section data-panel="files" class="files-dashboard"><div class="files-people"><div class="folders">
                     <button class="folder" data-page="caio"><span class="folder-icon"><img class="folder-mark" src="images/caio/caio-name.PNG" alt=""></span><span>CAIO</span></button>
                     <button class="folder" data-page="dohwan"><span class="folder-icon"><img class="folder-mark" src="images/dohwan/dohwan-name.PNG" alt=""></span><span>DO HWAN</span></button>
+</div><div class="birthday-grid">
+<article class="date-widget birthday-caio" data-birthday="2000-03-22"><header>♧ CAIO</header><div class="date-widget-body"><span>Birthday</span><time datetime="2000-03-22">2000.03.22</time><strong class="birthday-count">D−---</strong><span class="birthday-next"></span></div></article>
+<article class="date-widget birthday-dohwan" data-birthday="2004-05-22"><header>♧ DO HWAN</header><div class="date-widget-body"><span>Birthday</span><time datetime="2004-05-22">2004.05.22</time><strong class="birthday-count">D−---</strong><span class="birthday-next"></span></div></article>
+</div></div><article class="date-widget special-days"><header>♡ Our special days</header><div class="special-body"><div class="special-hearts" aria-hidden="true"><span>♡</span><span>♡</span></div><strong>To be continued...</strong></div></article>
                 </section>
                 <section data-panel="caio" class="character-profile profile-caio" hidden>
                     <div class="profile-top"><button class="profile-back" data-page="files">← FILES</button><button class="for-artists" data-page="ref">For artists ↗</button></div>
@@ -193,7 +197,7 @@
         </div>
         <div class="album-viewer-nav"><button id="album-viewer-prev" type="button" aria-label="上一張">←</button><button id="album-viewer-next" type="button" aria-label="下一張">→</button></div>
     </dialog>
-    <script src="album.js?v=15"></script>
+    <script src="album.js?v=16"></script>
     <!-- 開場關閉動畫 -->
     <script>
         const closeButton = document.querySelector('.window-close');
@@ -272,18 +276,15 @@
             if (!width || !height || !step) return;
             const phone = window.matchMedia("(max-width: 600px)").matches;
             const slope = phone ? Math.min(28, step * .36) : Math.min(24, step * .27);
-            const curve = Math.min(7, slope * .33);
             const start = i => i * step - slope;
             const end = i => i * step + slope * .55;
             const edge = i => {
-                const a = start(i), b = end(i);
-                if (phone) return `C ${a+(b-a)*.42} 0 ${a+(b-a)*.58} ${height} ${b} ${height}`;
-                return `C ${a+curve} 0 ${a+curve} ${height*.12} ${a+curve*2} ${height*.24} L ${b-curve*2} ${height*.76} Q ${b-curve} ${height} ${b} ${height}`;
+                const a = start(i), b = end(i), d = b-a;
+                return `C ${a+d*.42} 0 ${a+d*.58} ${height} ${b} ${height}`;
             };
             const reverse = i => {
-                const a = start(i), b = end(i);
-                if (phone) return `C ${a+(b-a)*.58} ${height} ${a+(b-a)*.42} 0 ${a} 0`;
-                return `Q ${b-curve} ${height} ${b-curve*2} ${height*.76} L ${a+curve*2} ${height*.24} C ${a+curve} ${height*.12} ${a+curve} 0 ${a} 0`;
+                const a = start(i), b = end(i), d = b-a;
+                return `C ${a+d*.58} ${height} ${a+d*.42} 0 ${a} 0`;
             };
             tabArt.setAttribute('viewBox', `0 0 ${width} ${height}`);
             const fills = tabButtons.map((button, i) => {
@@ -291,7 +292,7 @@
                 const d = `M ${left} 0 H ${start(i+1)} ${edge(i+1)} H ${i===0?0:end(i)} ${i===0?'V 0':reverse(i)} Z`;
                 return `<path d="${d}" fill="${button.getAttribute('aria-pressed')==='true'?'var(--white)':'#E7EBF5'}"/>`;
             });
-            const strokes = [1,2,3,4].map(i => `<path d="M ${start(i)} 0 ${edge(i)}" fill="none" stroke="var(--text)" stroke-width="1.5" stroke-linecap="round"/>`);
+            const strokes = [1,2,3,4].map(i => `<path d="M ${start(i)} 0 ${edge(i)}" fill="none" stroke="var(--text)" stroke-width="1.5" stroke-linecap="butt"/>`);
             tabArt.innerHTML = fills.join('') + strokes.join('');
         }
         if ('ResizeObserver' in window) {
@@ -427,6 +428,21 @@
             showPage(page);
         }
         if (window.CDAlbum) window.CDAlbum.onNavigate = category => navigatePage(category === 'all' ? 'album' : 'album-' + category);
+        function updateBirthdays() {
+            const now = new Date();
+            const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+            document.querySelectorAll('[data-birthday]').forEach(card => {
+                const [,m,d] = card.dataset.birthday.split('-').map(Number);
+                let year = now.getFullYear(), target = Date.UTC(year,m-1,d);
+                if(target<today) target=Date.UTC(++year,m-1,d);
+                const days = Math.round((target-today)/86400000);
+                card.querySelector('.birthday-count').textContent = days===0?'Happy Birthday!':'D−'+days;
+                card.querySelector('.birthday-next').textContent = `${year}.${String(m).padStart(2,'0')}.${String(d).padStart(2,'0')}`;
+            });
+        }
+        updateBirthdays(); setInterval(updateBirthdays,60000);
+        window.addEventListener('pageshow',updateBirthdays);
+
         document.querySelectorAll('[data-page]').forEach(button => {
             button.addEventListener('click', () => {
                 navigatePage(button.dataset.page);

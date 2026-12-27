@@ -263,9 +263,11 @@
     categories.forEach(b=>b.addEventListener('click',()=>{
         const cat=b.dataset.albumCategory;
         if(mobile.matches) { setMenu(false); menu.focus({preventScroll:true}); }
-        if(cat===category) return;
-        if(window.CDAlbum.onNavigate) window.CDAlbum.onNavigate(cat);
-        else show(cat);
+        if(cat!==category) {
+            if(window.CDAlbum.onNavigate) window.CDAlbum.onNavigate(cat);
+            else show(cat);
+        }
+        requestAnimationFrame(()=>document.querySelector('.archive').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
     }));
 
     // 放大後依照目前分類與排序逐張瀏覽，包含同稿的其他版本。
@@ -276,6 +278,7 @@
         updateViewer();
         if(typeof viewer.showModal==='function') viewer.showModal();
         else viewer.setAttribute('open','');
+        viewer.classList.add('initial-focus');
     }
     function updateViewer() {
         const item=viewerItems[viewerIndex];
@@ -286,12 +289,19 @@
         const count=filesOf(item.work).length;
         viewerDots.hidden=count<=1;
         viewerDots.replaceChildren();
+        const variantArrow = delta => {
+            const arrow = button('album-variant-arrow',undefined,delta<0?'上一個差分':'下一個差分',()=>{item.variant=(item.variant+delta+count)%count;updateViewer();});
+            arrow.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${delta<0?'m15 6-6 6 6 6':'m9 6 6 6-6 6'}"/></svg>`;
+            return arrow;
+        };
+        if(count>1) viewerDots.append(variantArrow(-1));
         for(let i=0;i<count;i++){
             const dot=button('album-dot-button',undefined,'版本 '+(i+1),()=>{item.variant=i;updateViewer();});
             dot.setAttribute('aria-pressed',String(i===item.variant));
             dot.append(element('span','album-dot'+(i===item.variant?' active':'')));
             viewerDots.append(dot);
         }
+        if(count>1) viewerDots.append(variantArrow(1));
         prev.disabled=viewerIndex===0;
         next.disabled=viewerIndex===viewerItems.length-1;
         loadImage(viewerImg,item.work,item.variant);
@@ -312,6 +322,7 @@
     document.querySelector('#album-viewer-close').addEventListener('click',closeViewer);
     viewer.addEventListener('click',e=>{if(e.target===viewer)closeViewer();});
     viewer.addEventListener('keydown',e=>{
+        viewer.classList.remove('initial-focus');
         if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
             e.preventDefault(); moveViewer(e.key==='ArrowLeft'?-1:1);
         }
