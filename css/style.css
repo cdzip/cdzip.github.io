@@ -1238,3 +1238,17 @@ a.retro-key:active, button.retro-key:active { transform:translate(1px,1px); box-
 @keyframes desktop-out {to{opacity:0;transform:scale(.85)}}@keyframes desktop-in {from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
 @media(max-width:600px){.desktop-clocks{width:100%;justify-content:space-between;margin:0}.desktop-wallpaper img{max-height:60%}}
 @media(prefers-reduced-motion:reduce){#hidden-desktop,.desktop-closing,.desktop-reopening,.desktop-leaving{animation:none}}
+
+/* V23 — 桌面世界時鐘與狗狗開始選單 */
+.desktop-clocks {position:absolute;top:calc(18px + env(safe-area-inset-top));right:18px;width:auto;margin:0;padding:12px 16px;gap:18px;background:#F2F5F9;border:1px solid #D5DFEB;border-radius:15px;z-index:1;box-shadow:0 3px 9px #53677912;color:#536779}
+.desktop-clocks b {font-size:12px}.desktop-clocks time {font-size:13px;white-space:nowrap}
+.desktop-taskbar {position:relative;flex:none;z-index:2}
+.desktop-return {font-size:23px;line-height:1;padding:5px 9px}
+.desktop-return[aria-expanded=true] {background:#B1C7D6}
+.desktop-menu[hidden] {display:none!important}
+.desktop-menu {position:absolute;bottom:calc(100% + 5px);left:12px;width:185px;background:#E7EDF3;border:1px solid #718399;border-radius:7px;padding:12px;box-shadow:4px 4px #B1C7D6;z-index:3}
+.desktop-menu .album-categories button {border:0;background:transparent;font-family:inherit;cursor:pointer}
+.desktop-menu .album-categories button:hover,.desktop-menu .album-categories button:focus-visible {background:#B1C7D6}
+@media(min-width:651px){.desktop-file svg{width:72px;height:72px}.desktop-file{font-size:15px}.desktop-wallpaper{padding-top:115px}}
+@media(max-width:650px){.desktop-clocks{top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;width:auto;justify-content:space-around;gap:5px;padding:9px 5px}.desktop-clocks b{font-size:11px}.desktop-clocks time{font-size:10px}.desktop-file{top:calc(90px + env(safe-area-inset-top))}.desktop-wallpaper{padding-top:150px}}
+@media(max-height:430px) and (orientation:landscape){.desktop-wallpaper{padding-top:75px}.desktop-wallpaper img{max-height:75%}}
