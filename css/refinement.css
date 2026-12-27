@@ -49,3 +49,30 @@
 .desktop-clocks {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #718399;border-radius:4px;background:white;box-shadow:3px 3px 0 #B1C7D6;padding:0 10px 10px;gap:9px 14px;overflow:hidden}
 .desktop-clocks::before {content:"World Clock";grid-column:1/-1;background:#E7EDF3;border-bottom:1px solid #718399;margin:0 -10px;padding:5px 9px;text-align:left;font-size:11px;font-weight:700;color:#3B3B3F}
 @media(max-width:650px){.desktop-clocks {padding:0 5px 7px;gap:5px}.desktop-clocks::before{margin:0 -5px}.desktop-file{top:calc(110px + env(safe-area-inset-top))}}
+
+/* V26.1: FILES heading hierarchy B. Scoped to profile sections only. */
+.profile-sections>.profile-section>summary {
+  background:#E7EDF3; padding:8px 10px; border:0; border-radius:0;
+  font-size:var(--profile-tier1);
+}
+.profile-sections>.profile-section[open]>summary {border-bottom:1px solid #D2DDE6}
+.profile-sections>.profile-section>.profile-detail:not(.residence-content) {padding:12px 0 4px}
+.profile-sections .detail-row + .detail-row {margin-top:22px}
+.profile-sections .detail-row h4 {
+  display:flex; align-items:center; gap:10px; background:transparent;
+  border:0; padding:0; margin:0 0 10px; color:#303A44;
+  font-size:var(--profile-tier2); line-height:1.45;
+}
+.profile-sections .detail-row h4::after {
+  content:""; flex:1; min-width:12px; height:1px; background:#B1C7D6;
+}
+.profile-sections .detail-row h5.detail-subtitle {
+  display:flex; align-items:center; gap:7px; border:0; padding:0;
+  margin:12px 0 4px 12px; color:#3B3B3F;
+  font-size:var(--profile-tier3); line-height:1.45;
+}
+.profile-sections .detail-row h5.detail-subtitle::before {
+  content:""; width:6px; height:6px; flex:0 0 6px;
+  background:#819CB9; border-radius:1px;
+}
+.profile-sections .detail-row h5.detail-subtitle + p {margin-left:12px; margin-bottom:10px}
