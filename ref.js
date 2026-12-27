@@ -1,4 +1,4 @@
-/* CD.zip V19 — 人設卡、服裝與約稿連結
+/* CD.zip V20 — 人設卡、服裝與約稿連結
    新增服裝：在 outfits 增加一筆，id 不重複，pair 相同表示配對。
    每一 part 是一件搭配單品；同一 part 的 images 是同件的差分。
    圖片放在 images/outfits/caio/ 或 images/outfits/dohwan/。
@@ -42,7 +42,9 @@
     const partImages=(o,p)=>p.images.map(file=>({path:'images/outfits/'+o.person+'/'+file,credit:'© '+(p.artist||o.artist),alt:name(o.person)+' 服裝參考'}));
     const el=id=>document.getElementById(id);
     const main=el('ref-main'),layout=el('ref-layout'),sidebar=el('ref-sidebar'),menu=el('ref-menu'),backdrop=el('ref-backdrop'),mobile=matchMedia('(max-width:650px)');
-    const personSwitch=el('ref-person-switch'), refPanel=main.closest('.ref-panel');
+    const personSwitch=el('ref-person-switch'), refPanel=main.closest('.ref-panel'), toolbar=personSwitch.closest('.album-toolbar');
+    const heightImagePath='images/ref/height-comparison.jpg';
+    const heightSource='https://www.howheight.com/ja/tools/walking-simulator';
     let activePerson='caio', current='ref', menuOpen=!mobile.matches, filter='all', tagFilter='all', builder={character:'couple',ids:[],height:true,album:true};
     const closeSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M13 5h6v6M11 19H5v-6"/></svg>';
     const chevron=delta=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(delta<0?'m15 6-6 6 6 6':'m9 6 6 6-6 6')+'"/></svg>';
@@ -65,7 +67,7 @@
             '<div class="ref-link-row">'+link(id,'FILES ↗')+(albumLinks?link('album-'+id,'ALBUM ↗'):'')+link('ref-outfits-'+id,'Outfits ↗')+copyButton(commissionRoute(id,[]),'複製人設連結')+'</div></article>';
     }
     // 原創剪影；身高依相同的 cm 刻度等比例呈現，身形僅為參考。
-    function heightChart() {
+    function heightChartFallback() {
         const floor=216, scale=1, y=h=>floor-h*scale;
         const grid=Array.from({length:21},(_,i)=>{
             const h=i*10, major=h%20===0;
@@ -87,28 +89,72 @@
             '<g fill="#718399" text-anchor="middle" font-size="10"><text x="115" y="244">78 kg</text><text x="229" y="244">56 kg</text></g></svg><p class="ref-height-caption">身高差 14 cm · 體型剪影僅供參考</p></div></section>';
     }
 
+    function heightChart() {
+        return '<section class="ref-box ref-height ref-height-photo"><h3>身高比較</h3><div class="ref-height-body">'+
+            '<figure class="ref-height-figure" hidden><button type="button" class="ref-height-picture" data-height-image aria-label="放大身高比較圖"><img decoding="async" data-src="'+heightImagePath+'" alt="CAIO 188 cm 與 DO HWAN 174 cm 的身高比較圖"></button>'+
+            '<figcaption><a href="'+heightSource+'" target="_blank" rel="noopener noreferrer">© HowHeight</a></figcaption></figure>'+
+            '<div class="ref-height-fallback">'+heightChartFallback()+'</div>'+
+            '<div class="ref-height-values" hidden><div><b>CAIO</b><span>188 cm · 78 kg</span></div><div><b>DO HWAN</b><span>174 cm · 56 kg</span></div></div>'+
+            '<p class="ref-height-caption ref-height-photo-caption" hidden>身高差 14 cm · 體型僅供參考</p></div></section>';
+    }
+    function updateHeightImage(img,available) {
+        const section=img.closest('.ref-height-photo');
+        if(!section)return;
+        section.querySelector('.ref-height-figure').hidden=!available;
+        section.querySelector('.ref-height-fallback').hidden=available;
+        section.querySelector('.ref-height-values').hidden=!available;
+        section.querySelector('.ref-height-photo-caption').hidden=!available;
+        scheduleDock();
+    }
     function profileGrid(ids,albumLinks=true) {
-        return '<div class="ref-person-grid'+(ids.length===2?' ref-paired-profiles':'')+'">'+ids.map(id=>profileCard(id,albumLinks)).join('')+'</div>';
+        const toggle=ids.length===2?'<div class="ref-person-switch ref-person-switch-inline" role="group" aria-label="切換人物" hidden>'+ids.map(id=>'<button type="button" data-ref-person="'+id+'" aria-pressed="'+(id===activePerson)+'">'+name(id)+'</button>').join('')+'</div>':'';
+        return toggle+'<div class="ref-person-grid'+(ids.length===2?' ref-paired-profiles':'')+'">'+ids.map(id=>profileCard(id,albumLinks)).join('')+'</div>';
+    }
+    // 原位置保留高度，吸頂時只移交控制項，避免捲動閃跳。
+    function syncDock() {
+        const inline=main.querySelector('.ref-person-switch-inline');
+        const narrow=!!inline&&!inline.hidden&&refPanel.classList.contains('ref-narrow')&&!refPanel.hidden;
+        const docked=narrow&&inline.getBoundingClientRect().top<=toolbar.getBoundingClientRect().bottom;
+        personSwitch.hidden=!docked;
+        refPanel.classList.toggle('ref-switch-docked',docked);
+        if(inline) {
+            inline.classList.toggle('is-docked',docked);
+            inline.inert=docked;
+            inline.setAttribute('aria-hidden',String(docked));
+        }
+    }
+    let dockFrame=0;
+    function scheduleDock() {
+        if(dockFrame)return;
+        dockFrame=requestAnimationFrame(()=>{dockFrame=0;syncDock();});
     }
     function syncPersonSwitch(scroll=false) {
         const grid=main.querySelector('.ref-paired-profiles');
+        const inline=main.querySelector('.ref-person-switch-inline');
         const css=getComputedStyle(main);
         const contentWidth=main.clientWidth-parseFloat(css.paddingLeft||0)-parseFloat(css.paddingRight||0);
         const narrow=Boolean(grid)&&(mobile.matches||contentWidth<580);
-        personSwitch.hidden=!narrow;
         refPanel.classList.toggle('ref-narrow',narrow);
-        personSwitch.querySelectorAll('[data-ref-person]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.refPerson===activePerson)));
-        if(!grid)return;
-        grid.querySelectorAll('.ref-person').forEach(card=>card.hidden=narrow&&card.dataset.person!==activePerson);
-        if(scroll&&narrow)requestAnimationFrame(()=>grid.querySelector('[data-person="'+activePerson+'"]')?.scrollIntoView({block:'start',behavior:'instant'}));
+        if(inline)inline.hidden=!narrow;
+        [personSwitch,inline].filter(Boolean).forEach(group=>group.querySelectorAll('[data-ref-person]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.refPerson===activePerson))));
+        if(grid)grid.querySelectorAll('.ref-person').forEach(card=>card.hidden=narrow&&card.dataset.person!==activePerson);
+        syncDock();
+        if(scroll&&narrow)requestAnimationFrame(()=>{
+            grid.querySelector('[data-person="'+activePerson+'"]')?.scrollIntoView({block:'start',behavior:'instant'});
+            scheduleDock();
+        });
+        else scheduleDock();
     }
-    personSwitch.addEventListener('click',e=>{
-        const button=e.target.closest('[data-ref-person]');
+    function selectPerson(button) {
         if(!button||!people[button.dataset.refPerson])return;
-        activePerson=button.dataset.refPerson;syncPersonSwitch(true);
-    });
+        const docked=refPanel.classList.contains('ref-switch-docked');
+        activePerson=button.dataset.refPerson;
+        syncPersonSwitch(docked);
+    }
+    personSwitch.addEventListener('click',e=>selectPerson(e.target.closest('[data-ref-person]')));
     if('ResizeObserver' in window)new ResizeObserver(()=>syncPersonSwitch()).observe(main);
     window.addEventListener('resize',()=>syncPersonSwitch());
+    window.addEventListener('scroll',scheduleDock,{passive:true});
 
     function setMenu(open) {
         menuOpen=open; layout.classList.toggle('menu-open',open); menu.setAttribute('aria-expanded',String(open));
@@ -132,8 +178,8 @@
         const stems=[stem];
         if(/^(caio|dohwan)-\d{3}$/.test(stem)) { const short=stem.split('-')[1]; stems.push(short,stem+'-1',short+'-1'); }
         const candidates=[...new Set([file,...stems.flatMap(s=>ext.map(e=>s+'.'+e))])];let idx=0;
-        img.classList.remove('is-missing');img.onload=()=>img.classList.remove('is-missing');
-        img.onerror=()=>{if(++idx<candidates.length)img.src=dir+encodeURIComponent(candidates[idx]);else{img.classList.add('is-missing');img.alt='圖片暫時無法載入';}};
+        img.classList.remove('is-missing');img.onload=()=>{img.classList.remove('is-missing');updateHeightImage(img,true);};
+        img.onerror=()=>{if(++idx<candidates.length)img.src=dir+encodeURIComponent(candidates[idx]);else{img.classList.add('is-missing');img.alt='圖片暫時無法載入';updateHeightImage(img,false);}};
         img.src=dir+encodeURIComponent(candidates[idx]);
     }
     function connectImages() {
@@ -229,7 +275,9 @@
     main.addEventListener('click',e=>{
         const b=e.target.closest('button');if(!b)return;
         const d=b.dataset;
-        if(d.go)api.onNavigate?.(d.go);
+        if(d.refPerson)selectPerson(b);
+        else if(d.heightImage!==undefined)showImage([{path:heightImagePath,credit:'© HowHeight',alt:'CAIO 與 DO HWAN 身高比較圖'}],false,b);
+        else if(d.go)api.onNavigate?.(d.go);
         else if(d.copyRoute)copyFeedback(b,publicLink(d.copyRoute));
         else if(d.hex)copyFeedback(b,d.hex,true);
         else if(d.portrait){const p=people[d.portrait];showImage([{path:p.portrait,credit:'© 馒头就咸菜',alt:p.local+'證件照'}],false,b);}
