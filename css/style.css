@@ -1252,3 +1252,96 @@ a.retro-key:active, button.retro-key:active { transform:translate(1px,1px); box-
 @media(min-width:651px){.desktop-file svg{width:72px;height:72px}.desktop-file{font-size:15px}.desktop-wallpaper{padding-top:115px}}
 @media(max-width:650px){.desktop-clocks{top:calc(12px + env(safe-area-inset-top));left:12px;right:12px;width:auto;justify-content:space-around;gap:5px;padding:9px 5px}.desktop-clocks b{font-size:11px}.desktop-clocks time{font-size:10px}.desktop-file{top:calc(90px + env(safe-area-inset-top))}.desktop-wallpaper{padding-top:150px}}
 @media(max-height:430px) and (orientation:landscape){.desktop-wallpaper{padding-top:75px}.desktop-wallpaper img{max-height:75%}}
+
+/* V24 — FILES 中的角色時間表 */
+.schedule-links {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:-12px}
+.schedule-link {display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:35px;padding:5px 8px;border:1px solid #8294a3;border-radius:5px;box-shadow:2px 2px 0 var(--secondary);font-size:12px;font-weight:700;white-space:nowrap}
+.schedule-link svg {width:15px;height:15px;flex:none}
+.schedule-link span {font-size:15px;margin-left:2px}
+.caio-schedule-link {background:#e6e8ed;color:#555d68}
+.dohwan-schedule-link {background:#e7edf7;color:#465c7a}
+.schedule-link:active {transform:translate(1px,1px);box-shadow:1px 1px 0 var(--secondary)}
+.schedule-panel {min-width:0;max-width:100%;text-align:left}
+.schedule-heading {display:flex;justify-content:space-between;gap:10px;align-items:center;margin:12px 0 18px}
+#content .schedule-heading h2 {margin:0 0 2px;font-size:clamp(22px,4vw,28px);line-height:1.2;text-align:left}
+.schedule-person {font-size:13px;font-weight:700;color:#526b80}
+.schedule-school {font-size:12px;color:#718399;margin-top:3px}
+.schedule-school span {display:inline-block}
+.schedule-card {min-width:0;border:1px solid #aebfcd;box-shadow:3px 3px 0 var(--secondary);border-radius:8px;background:#fff;padding:15px}
+.schedule-card-head {display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap;margin-bottom:14px}
+.schedule-card-label {display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:15px}
+.schedule-term {font-size:12px;display:flex;align-items:center;gap:5px;color:#526b80}
+.schedule-term select {font:inherit;padding:4px 6px;border:1px solid #afbfcc;border-radius:4px;background:#f4f6f9;color:#3b3b3f}
+.schedule-view-switch {display:flex;border:1px solid #b0c1ce;border-radius:5px;background:#eef2f7;padding:2px}
+.schedule-view-switch button {border:0;background:none;border-radius:3px;padding:5px 10px;font-size:12px;font-weight:700;color:#526b80}
+.schedule-view-switch button[aria-pressed=true] {background:#b1c7d6;color:#2f414f}
+.schedule-credit-line {font-size:12px;color:#718399;margin-bottom:9px}
+.schedule-credit-line:empty {display:none}
+.schedule-credit-line strong {font-size:24px;line-height:1;color:#597aa7}
+.schedule-scroll {overflow-x:auto;padding:0 0 13px;max-width:100%;overscroll-behavior-x:contain}
+.schedule-week {min-width:680px;--hour-height:58px}
+.schedule-timetable .schedule-week {min-width:530px}
+.schedule-week-head,.schedule-grid {display:grid;grid-template-columns:47px repeat(var(--days),minmax(0,1fr))}
+.schedule-week-head {font-size:11px;font-weight:700;text-align:center;color:#536476;padding-bottom:5px}
+.schedule-grid {height:calc(var(--hours) * var(--hour-height));border-bottom:1px solid #d3dce5}
+.schedule-axis {position:relative;color:#718399;font-size:10px}
+.schedule-axis span {position:absolute;right:5px;transform:translateY(-50%);white-space:nowrap}
+.schedule-day-column {position:relative;border-left:1px solid #dae2ea;background:repeating-linear-gradient(to bottom,#dce4eb 0px,#dce4eb 1px,transparent 1px,transparent var(--hour-height))}
+.schedule-day-column:last-child {border-right:1px solid #dae2ea}
+.schedule-block {position:absolute;left:2px;right:2px;display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;border-radius:4px;padding:3px 2px;text-align:center;line-height:1.25;font-size:11px;box-shadow:inset 0 0 0 1px #00000013;overflow:hidden}
+.schedule-block b {font-weight:700}
+.schedule-block time {font-size:9px;white-space:nowrap}
+.schedule-ko {font-size:10px;line-height:1.1}
+.schedule-recovery {background:#e6e9ed;color:#424d5a}
+.schedule-fitness {background:#dcebe4;color:#3b5d50}
+.schedule-skills {background:#dce9f6;color:#405b74}
+.schedule-tactics {background:#e8e3f2;color:#5a5175}
+.schedule-match {background:#626873;color:white}
+.schedule-math {background:#dceafa;color:#3f6082}
+.schedule-physics {background:#e8e0f4;color:#60517e}
+.schedule-computer {background:#dcefe3;color:#3f6951}
+.schedule-english {background:#f9e7d1;color:#77593a}
+.schedule-psychology {background:#f2e0e8;color:#795365}
+.schedule-writing {background:#f4efc9;color:#71663c}
+.schedule-legend {display:flex;flex-wrap:wrap;gap:5px 12px;margin-top:10px;font-size:11px;color:#536476}
+.schedule-legend span {display:flex;align-items:center;gap:4px}
+.schedule-legend i {width:12px;height:12px;border-radius:2px;border:1px solid #0002}
+#content .schedule-caption,#content .schedule-disclaimer {font-size:11px;line-height:1.5;color:#64788a;margin:8px 0 0;text-align:left}
+#content .schedule-disclaimer {color:#718399}
+.schedule-day-picker {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.schedule-day-picker button {min-width:0;padding:6px 1px;border:1px solid #c3cdd8;border-radius:4px;background:#f5f7fa;font-size:10px;font-weight:700}
+.schedule-day-picker button[aria-pressed=true] {background:#b1c7d6;border-color:#8298a9}
+.schedule-daily {padding-top:13px}
+.schedule-daily h3 {margin:0 0 8px;font-size:15px}
+.schedule-daily-row {display:grid;grid-template-columns:48px minmax(0,1fr);align-items:center;gap:9px;margin-bottom:7px}
+.schedule-daily-row>time {display:flex;flex-direction:column;color:#526b80;font-size:12px;line-height:1.4;font-weight:700}
+.schedule-daily-row>time span {font-weight:400;font-size:11px;color:#718399}
+.schedule-daily-block {display:flex;flex-direction:column;justify-content:center;min-height:45px;padding:8px 10px;border-radius:5px;font-size:13px;border:1px solid #00000012}
+.schedule-daily-block span {font-size:11px}
+.schedule-empty {padding:20px;background:#f3f6f9;border-radius:5px;text-align:center;font-size:13px;color:#718399}
+.schedule-after {display:flex;flex-direction:column;gap:4px;margin-top:12px;padding:10px;border:1px solid #d4dfe8;border-radius:5px;font-size:12px;color:#526b80}
+.schedule-after span {color:#3b3b3f}
+.schedule-extras {display:grid;gap:12px;margin-top:18px}
+.schedule-info {border:1px solid #aebfcd;border-radius:7px;box-shadow:3px 3px 0 var(--secondary);background:#fff;overflow:hidden}
+.schedule-info summary {font-size:var(--profile-tier1);font-weight:700;padding:10px 13px;cursor:pointer}
+.schedule-info[open] summary {border-bottom:1px solid #d5dfe8}
+.schedule-info-body {padding:12px 13px;font-size:var(--profile-copy)}
+.schedule-list {display:grid;grid-template-columns:max-content minmax(0,1fr);gap:7px 12px;margin:0}
+.schedule-list dt {font-weight:700;color:#526b80}
+.schedule-list dd {margin:0;overflow-wrap:anywhere}
+#content .schedule-info-body p {margin:12px 0 0;font-size:var(--profile-copy);color:#718399}
+.schedule-course-list>div {display:flex;justify-content:space-between;gap:12px;align-items:center;padding:7px 0;border-bottom:1px solid #e1e7ed}
+.schedule-course-list>div:last-child {border:0}
+.schedule-course-list>div>span {display:flex;flex-direction:column}
+.schedule-course-list [lang=ko] {font-size:12px;color:#718399}
+.schedule-course-list strong {white-space:nowrap}
+.schedule-course-total {color:#526b80}
+@media(max-width:650px) {
+ .schedule-card {padding:10px}
+ .schedule-links {margin-top:-12px}
+ .schedule-link {padding:5px 4px;font-size:12px}
+ .schedule-heading {margin-top:10px}
+ .schedule-card-label {font-size:13px;gap:5px}
+ .schedule-view-switch button {padding:4px 7px}
+ .schedule-person,.schedule-school {font-size:11px}
+}
