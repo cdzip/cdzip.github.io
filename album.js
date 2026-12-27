@@ -126,7 +126,7 @@
         scheduleLayout();
     }
     menu.addEventListener('click', () => setMenu(!menuOpen));
-    backdrop.addEventListener('click', () => { setMenu(false); menu.focus(); });
+    backdrop.addEventListener('click', () => { setMenu(false); menu.focus({preventScroll:true}); });
     const viewportChanged = () => setMenu(!mobile.matches);
     if (mobile.addEventListener) mobile.addEventListener('change', viewportChanged);
     else mobile.addListener(viewportChanged);
@@ -185,7 +185,7 @@
         if (variant >= count) variant=0;
         const open = () => openViewer(work, variant);
         const maximize=button('album-maximize',undefined,'放大 '+label[work.category]+'稿件',open);
-        maximize.append(element('span'));
+        maximize.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M13 5h6v6M11 19H5v-6"/></svg>';
         header.append(credit,maximize);
         const imageButton=button('album-image-button',undefined,'查看 '+label[work.category]+'稿件',open);
         const img=element('img');

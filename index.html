@@ -15,7 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Jua&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
 
     <!-- 網站樣式 -->
-    <link rel="stylesheet" href="css/style.css?v=14">
+    <link rel="stylesheet" href="css/style.css?v=15">
 </head>
 
 <body>
@@ -31,11 +31,9 @@
                 <span>CD.zip</span>
 
                 <div class="window-controls">
-                    <span aria-hidden="true">−</span>
-                    <span aria-hidden="true">□</span>
-                    <a href="#content"
-                       class="window-close"
-                       aria-label="關閉開場畫面">×</a>
+                    <span class="retro-key" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></span>
+                    <span class="retro-key" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg></span>
+                    <a href="#content" class="window-close retro-key" aria-label="關閉開場畫面"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></a>
                 </div>
             </div>
 
@@ -65,9 +63,7 @@
                 댕댕즈의 작은 기록
             </span>
 
-            <span class="scroll-arrow" aria-hidden="true">
-                ⌄
-            </span>
+            <span class="scroll-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
         </a>
 
     </section>
@@ -84,7 +80,7 @@
                 <button data-page="album" aria-pressed="false">ALBUM</button>
                 <button data-page="ref" aria-pressed="false">REF</button>
             </nav>
-            <div class="archive-controls" aria-hidden="true">− □ ×</div>
+            <div class="archive-controls" aria-hidden="true"><span class="retro-key" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></span><span class="retro-key" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg></span><span class="retro-key" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></span></div>
             </header>
             <div class="address-bar">
                 <button id="back" aria-label="上一頁">←</button>
@@ -144,6 +140,11 @@
                     </div>
                     <div class="album-layout" id="album-layout">
                         <aside id="album-sidebar" class="album-sidebar" aria-label="稿件分類">
+                            <div class="album-sidebar-inner">
+                                <div class="album-tree-root">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 6h7l2 3h9v11H3z"/></svg>
+                                    <span>Album</span>
+                                </div>
                             <nav class="album-categories" aria-label="稿件分類">
                                 <button type="button" data-album-category="all" aria-pressed="true">All</button>
                                 <button type="button" data-album-category="couple" aria-pressed="false">Couple</button>
@@ -151,7 +152,7 @@
                                 <button type="button" data-album-category="caio" aria-pressed="false">CAIO</button>
                                 <button type="button" data-album-category="dohwan" aria-pressed="false">DO HWAN</button>
                             </nav>
-
+                            </div>
                         </aside>
                         <button class="album-backdrop" id="album-backdrop" type="button" aria-label="收合分類" hidden></button>
                         <div class="album-main">
@@ -174,14 +175,15 @@
     <button id="profile-top-button" type="button" aria-label="返回人物資料頂端" hidden>↑</button>
     <div id="note-popover" class="note-popover" role="tooltip" hidden><div class="note-copy"></div></div>
     <dialog id="image-viewer" aria-label="圖片預覽">
-        <button class="viewer-close" type="button" aria-label="關閉圖片">×</button>
+        <button class="viewer-close retro-key" type="button" aria-label="關閉圖片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
         <img id="viewer-img" alt="">
+        <div id="viewer-credit" class="viewer-credit" hidden></div>
     </dialog>
     <dialog id="album-viewer" aria-label="稿件預覽">
         <div class="album-viewer-window">
             <header class="album-viewer-header">
                 <span id="album-viewer-credit"></span>
-                <button id="album-viewer-close" type="button" aria-label="關閉圖片">×</button>
+                <button id="album-viewer-close" class="retro-key" type="button" aria-label="關閉圖片"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
             </header>
             <div class="album-viewer-stage">
                 <img id="album-viewer-image" alt="">
@@ -191,7 +193,7 @@
         </div>
         <div class="album-viewer-nav"><button id="album-viewer-prev" type="button" aria-label="上一張">←</button><button id="album-viewer-next" type="button" aria-label="下一張">→</button></div>
     </dialog>
-    <script src="album.js?v=14"></script>
+    <script src="album.js?v=15"></script>
     <!-- 開場關閉動畫 -->
     <script>
         const closeButton = document.querySelector('.window-close');
@@ -299,18 +301,35 @@
         }
 
         const chrome = document.querySelector('.archive-chrome');
+        const archive = document.querySelector('.archive');
         let lastY = window.scrollY, scrollDirection = 0, travel = 0;
+        // 頂部保留安全區和空隙；只在視窗真正吸頂時顯示外框、遮罩。
         function syncChrome() {
-            const y = window.scrollY, delta = y-lastY;
+            const y = Math.max(0, window.scrollY), delta = y-lastY;
             lastY=y;
             const direction=Math.sign(delta);
+            const top = parseFloat(getComputedStyle(chrome).top) || 14;
+            const pinned = archive.getBoundingClientRect().top + archive.clientTop <= top + .5;
+            chrome.classList.toggle('is-pinned',pinned);
+            if(!pinned) {
+                chrome.classList.remove('compact');
+                travel=0;
+                scrollDirection=0;
+                return;
+            }
             if(direction && direction!==scrollDirection){travel=0;scrollDirection=direction;}
             travel+=Math.abs(delta);
-            if(document.querySelector('.archive').getBoundingClientRect().top>1) chrome.classList.remove('compact');
-            else if(travel>18 && direction) chrome.classList.toggle('compact',direction>0);
+            if(travel>18 && direction) chrome.classList.toggle('compact',direction>0);
         }
-        new ResizeObserver(()=>document.documentElement.style.setProperty('--chrome-height',chrome.offsetHeight+'px')).observe(chrome);
+        function syncChromeHeight() {
+            document.documentElement.style.setProperty('--chrome-height',chrome.offsetHeight+'px');
+        }
+        if ('ResizeObserver' in window) new ResizeObserver(syncChromeHeight).observe(chrome);
+        window.addEventListener('resize',()=>{syncChromeHeight();syncChrome();});
         window.addEventListener('scroll',syncChrome,{passive:true});
+        chrome.addEventListener('transitionend',syncChromeHeight);
+        syncChromeHeight();
+        syncChrome();
         // Home：視窗先隱藏，抵達頁頂才重播彈出，避免閃現。
         let homePending = false, homeTimer, homeFrame;
         function replayOpening() {
@@ -397,6 +416,8 @@
             back.disabled = cursor === 0;
             forward.disabled = cursor === historyPages.length - 1;
             updateProfileTop();
+            syncChromeHeight();
+            syncChrome();
         }
         function navigatePage(page) {
             if (!paths[page] || historyPages[cursor] === page) return;
@@ -561,12 +582,15 @@
         // 圖片原比例放大
         const viewer = document.querySelector('#image-viewer');
         const viewerImg = document.querySelector('#viewer-img');
+        const viewerCredit = document.querySelector('#viewer-credit');
         document.querySelectorAll('[data-zoom]').forEach(img => {
             img.tabIndex = 0;
             img.setAttribute('role','button');
             const openImage = () => {
                 viewerImg.src = img.src;
                 viewerImg.alt = img.alt;
+                viewerCredit.textContent = img.dataset.credit || img.closest('figure')?.querySelector('figcaption')?.textContent || '';
+                viewerCredit.hidden = !viewerCredit.textContent;
                 viewer.showModal();
             };
             img.addEventListener('click', openImage);
