@@ -1011,7 +1011,7 @@ a.retro-key:active, button.retro-key:active { transform:translate(1px,1px); box-
 .album-image-button,.album-watermark-target {position:relative;isolation:isolate}
 .album-watermark-target {display:table;max-width:100%;margin:auto}
 .album-watermark-target img {display:block;max-width:100%;height:auto}
-.album-watermark {position:absolute;inset:0;pointer-events:none;overflow:hidden;color:white;mix-blend-mode:difference;opacity:.15;z-index:1}
+.album-watermark {position:absolute;inset:0;pointer-events:none;overflow:hidden;color:white;mix-blend-mode:difference;opacity:.08;z-index:1}
 .album-stamp {position:absolute;width:26%;height:20%;transform:translate(-50%,-50%);overflow:visible}
 .album-stamp.stamp-0 {left:15%;top:13%}
 .album-stamp.stamp-1 {left:84%;top:22%}
@@ -1145,3 +1145,11 @@ a.retro-key:active, button.retro-key:active { transform:translate(1px,1px); box-
 .album-watermark-target img {min-width:0}
 .ref-outfit-person {position:static;transform:none;flex-shrink:0;color:#526B80}
 .ref-outfit header {flex-wrap:wrap}
+
+
+/* V18 — REF 耳洞示意圖：保留原圖比例，點擊放大。 */
+.ref-piercing {margin:0;min-width:0;width:100%;max-width:300px;justify-self:center}
+.ref-piercing-picture {position:relative;display:grid;place-items:center;width:100%;min-height:72px;padding:0;background:white;border:1px solid #ADBECB;border-radius:6px;overflow:hidden;cursor:zoom-in}
+.ref-piercing-picture img {display:block;width:100%;height:auto;max-height:270px;object-fit:contain}
+.ref-piercing-picture img.is-missing {min-height:72px;color:#718399;font-size:12px}
+.ref-piercing figcaption {text-align:center;font-size:11px;line-height:1.5;color:#718399;margin-top:5px}
