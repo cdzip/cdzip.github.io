@@ -15,7 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Jua&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
 
     <!-- 網站樣式 -->
-    <link rel="stylesheet" href="css/style.css?v=18">
+    <link rel="stylesheet" href="css/style.css?v=19">
 </head>
 
 <body>
@@ -171,7 +171,7 @@
                     </div>
                 </section>
                 <section data-panel="ref" class="ref-panel album-panel" hidden>
-                    <div class="album-toolbar"><button id="ref-menu" type="button" class="album-menu-button" aria-label="開啟或收合參考資料選單" aria-controls="ref-sidebar" aria-expanded="false"><span></span><span></span><span></span></button></div>
+                    <div class="album-toolbar"><button id="ref-menu" type="button" class="album-menu-button" aria-label="開啟或收合參考資料選單" aria-controls="ref-sidebar" aria-expanded="false"><span></span><span></span><span></span></button><div id="ref-person-switch" class="ref-person-switch" role="group" aria-label="切換人物" hidden><button type="button" data-ref-person="caio" aria-pressed="true">CAIO</button><button type="button" data-ref-person="dohwan" aria-pressed="false">DO HWAN</button></div></div>
                     <div class="album-layout ref-layout" id="ref-layout">
                         <aside id="ref-sidebar" class="album-sidebar" aria-label="參考資料選單">
                             <div class="album-sidebar-inner">
@@ -220,8 +220,8 @@
             <div class="ref-viewer-stage"><img id="ref-viewer-image" alt=""></div><div id="ref-viewer-dots" class="album-viewer-dots"></div>
         </div>
     </dialog>
-    <script src="album.js?v=18"></script>
-    <script src="ref.js?v=18"></script>
+    <script src="album.js?v=19"></script>
+    <script src="ref.js?v=19"></script>
     <!-- 開場關閉動畫 -->
     <script>
         const closeButton = document.querySelector('.window-close');

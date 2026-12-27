@@ -1,4 +1,4 @@
-/* CD.zip V18 — 人設卡、服裝與約稿連結
+/* CD.zip V19 — 人設卡、服裝與約稿連結
    新增服裝：在 outfits 增加一筆，id 不重複，pair 相同表示配對。
    每一 part 是一件搭配單品；同一 part 的 images 是同件的差分。
    圖片放在 images/outfits/caio/ 或 images/outfits/dohwan/。
@@ -8,20 +8,20 @@
     'use strict';
     const people = {
         caio: {
-            name:'CAIO', full:'Caio Henrique', local:'凱奧·恩里克', ko:'카이오 헨리케', birth:'2000-03-22', height:188, mbti:'ENFP', nation:'🇧🇷 巴西', role:'男性・攻方',
+            name:'CAIO', full:'Caio Henrique', local:'凱奧·恩里克', ko:'카이오 헨리케', birth:'2000-03-22', height:188, weight:78, mbti:'ENFP', nation:'🇧🇷 巴西', role:'男性・攻方',
             portrait:'images/caio/caio-id.JPG', piercing:'images/caio/caio-piercing.png',
             impression:[['簡述','自信、陽光，精力過剩的冒險家，像大狗一樣給人安全感。'],['動物塑','邊境牧羊犬（Border Collie）'],['關鍵元素','足球、陽光、大狗屬性']],
             appearance:[['年齡段／身形','成年運動型；肩寬、有肌肉、線條結實，頭身比約 7.5–8。'],['膚色','健康暖調小麥色，帶有自然日曬感；關節、頸側略深。'],['髮型','黑灰短髮、自然微捲、凌亂層次，瀏海七三分。'],['眉眼','中濃直眉；細長略上挑的眼型，冰湖藍瞳。']],
             colors:[['髮色','#2E2E33'],['膚色','#B58969'],['瞳色','#B1C7D6']],
-            details:[['特殊特徵','角色左眉斷眉（繪師正面觀看時為右側）；下顎線清晰、下巴略尖。'],['耳洞／配件','左右耳垂各 1 洞，常戴小圓耳釘。']]
+            details:[['特殊特徵','右側斷眉；下顎線清晰、下巴略尖。'],['耳洞／配件','左右耳垂各 1 洞，常戴小圓耳釘。']]
         },
         dohwan: {
-            name:'DO HWAN', full:'Park DoHwan', local:'朴道煥', ko:'박도환', birth:'2004-05-22', height:174, mbti:'ISFP', nation:'🇰🇷 南韓', role:'男性・受方',
+            name:'DO HWAN', full:'Park DoHwan', local:'朴道煥', ko:'박도환', birth:'2004-05-22', height:174, weight:56, mbti:'ISFP', nation:'🇰🇷 南韓', role:'男性・受方',
             portrait:'images/dohwan/dohwan-id.JPG', piercing:'images/dohwan/dohwan-piercing.png',
             impression:[['簡述','安靜貼心、溫暖柔軟，喜歡用行動表達關心，帶著一點天然呆的可愛。'],['動物塑','黃金獵犬（Golden Retriever）'],['關鍵元素','安靜、纖細、觀察者、小動物感']],
             appearance:[['年齡段／身形','少年感的成年青年；纖細偏骨感、骨架小，頭身比約 7–7.5。'],['膚色','白皙帶粉，臉頰與鼻尖容易自然泛紅。'],['髮型','亮淡藍色短髮，輕蓬鬆、柔軟，有空氣感。'],['眉眼','偏細平眉，圓潤杏眼，眼尾微下，有臥蠶。']],
             colors:[['髮色','#A8C6FF'],['膚色','#F2DFD9'],['瞳色','#3B3B3F']],
-            details:[['特殊特徵','微笑時微露小犬齒。'],['耳洞／配件（他人正面視角）','左耳垂 2 洞（一顆小耳釘＋一顆細小耳環）、左耳骨 1 洞（小銀環）；右耳垂 1 洞（單顆耳釘）。']]
+            details:[['特殊特徵','微笑時微露小犬齒。'],['耳洞／配件','左耳垂 2 洞（一顆小耳釘＋一顆細小耳環）、左耳骨 1 洞（小銀環）；右耳垂 1 洞（單顆耳釘）。']]
         }
     };
     const outfits = [
@@ -42,7 +42,8 @@
     const partImages=(o,p)=>p.images.map(file=>({path:'images/outfits/'+o.person+'/'+file,credit:'© '+(p.artist||o.artist),alt:name(o.person)+' 服裝參考'}));
     const el=id=>document.getElementById(id);
     const main=el('ref-main'),layout=el('ref-layout'),sidebar=el('ref-sidebar'),menu=el('ref-menu'),backdrop=el('ref-backdrop'),mobile=matchMedia('(max-width:650px)');
-    let current='ref', menuOpen=!mobile.matches, filter='all', tagFilter='all', builder={character:'couple',ids:[],height:true,album:true};
+    const personSwitch=el('ref-person-switch'), refPanel=main.closest('.ref-panel');
+    let activePerson='caio', current='ref', menuOpen=!mobile.matches, filter='all', tagFilter='all', builder={character:'couple',ids:[],height:true,album:true};
     const closeSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M13 5h6v6M11 19H5v-6"/></svg>';
     const chevron=delta=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(delta<0?'m15 6-6 6 6 6':'m9 6 6 6-6 6')+'"/></svg>';
     const link=(target,label)=>'<button type="button" class="ref-link" data-go="'+esc(target)+'">'+esc(label)+'</button>';
@@ -60,12 +61,54 @@
     function profileCard(id,albumLinks=true) {
         const p=people[id];
         return '<article class="ref-person" data-person="'+id+'"><div class="ref-person-hero"><figure><button class="ref-portrait" type="button" data-portrait="'+id+'" aria-label="查看'+name(id)+'證件照"><img src="'+p.portrait+'" alt="'+esc(p.local)+'證件照"></button><figcaption>© 馒头就咸菜</figcaption></figure><div><h2>'+p.full+'</h2><p class="ref-local">'+p.local+'<span lang="ko">'+p.ko+'</span></p><dl><dt>年齡</dt><dd data-age="'+p.birth+'">'+age(p.birth)+' 歲</dd><dt>生日</dt><dd>'+p.birth.replaceAll('-','.')+'</dd><dt>身高</dt><dd>'+p.height+' cm</dd><dt>國籍</dt><dd>'+p.nation+'</dd><dt>MBTI</dt><dd>'+p.mbti+'</dd><dt>屬性</dt><dd>'+p.role+'</dd></dl></div></div>'+
-            box('角色印象',rows(p.impression))+box('外貌特徵',rows(p.appearance))+box('色彩設定',swatches(p))+box('細節設定',rows(p.details)+piercingImage(id))+
+            box('角色印象',rows(p.impression))+box('外貌特徵',rows(p.appearance))+box('色彩設定',swatches(p)+'<p class="ref-color-note">※ 色票僅供參考，可依畫風及光影適度調整。</p>')+box('細節設定','<p class="ref-direction-note">左右方向皆以他人正面視角為準。</p>'+rows(p.details)+piercingImage(id))+
             '<div class="ref-link-row">'+link(id,'FILES ↗')+(albumLinks?link('album-'+id,'ALBUM ↗'):'')+link('ref-outfits-'+id,'Outfits ↗')+copyButton(commissionRoute(id,[]),'複製人設連結')+'</div></article>';
     }
+    // 原創剪影；身高依相同的 cm 刻度等比例呈現，身形僅為參考。
     function heightChart() {
-        return '<section class="ref-box ref-height"><h3>身高差</h3><div class="ref-height-body"><svg viewBox="0 0 300 238" role="img" aria-label="凱奧 188 公分，道煥 174 公分，相差 14 公分"><defs><g id="ref-silhouette"><circle cx="0" cy="10" r="10"/><path d="M-12 24Q0 18 12 24L22 34L15 92H10L8 65L10 107L7 174H-2L-5 111L-8 174H-17L-18 107L-16 65L-22 92H-29L-28 36Z" transform="translate(3 0)"/></g></defs><path d="M18 202H282M18 14H282M18 28H282" stroke="#B1C7D6" stroke-dasharray="3 3" fill="none"/><g fill="#555A64" transform="translate(95 14) scale(1.05 1.08)"><use href="#ref-silhouette"/></g><g fill="#A8C6FF" transform="translate(205 28) scale(.87 1)"><use href="#ref-silhouette"/></g><path d="M268 14v14m-4-14h8m-8 14h8" stroke="#536E84" fill="none"/><text x="264" y="42" fill="#536E84" text-anchor="middle" font-size="10">14 cm</text><g fill="#3B3B3F" font-size="12" text-anchor="middle" font-weight="700"><text x="95" y="217">CAIO</text><text x="95" y="232">188 cm</text><text x="205" y="217">DO HWAN</text><text x="205" y="232">174 cm</text></g></svg></div></section>';
+        const floor=216, scale=1, y=h=>floor-h*scale;
+        const grid=Array.from({length:21},(_,i)=>{
+            const h=i*10, major=h%20===0;
+            return '<path d="M38 '+y(h)+'H318" stroke="'+(major?'#CAD7E2':'#E6EDF3')+'" stroke-width="'+(h===0?1.2:.7)+'" '+(h===0?'':'stroke-dasharray="3 3"')+'/>'+
+                (major?'<text x="31" y="'+(y(h)+3.2)+'" font-size="9" text-anchor="end" fill="#718399">'+h+'</text>':'');
+        }).join('');
+        // 兩個不同身形使用獨立輪廓；頭頂恰好是 -188、-174，腳底同為 0。
+        const caio='M-11 -166 Q-15 -171 -13 -177 L-16 -179 Q-14 -184 -9 -185 L-10 -188 Q-5 -188 -1 -186 Q3 -188 8 -186 Q16 -187 15 -180 L19 -177 L14 -172 L12 -165 Q11 -157 5 -153 L5 -147 Q16 -145 23 -141 Q28 -137 29 -127 L31 -110 L27 -88 Q26 -83 22 -82 Q19 -82 19 -88 L20 -108 L16 -126 L14 -111 L11 -96 Q15 -85 14 -72 L13 -39 L10 -8 Q11 -5 16 -3 L16 0 H3 L2 -5 L1 -39 L-1 -73 L-4 -39 L-7 -5 L-7 0 H-21 L-21 -3 L-15 -8 L-14 -39 L-15 -72 Q-15 -85 -11 -96 L-14 -111 L-16 -126 L-20 -108 L-19 -88 Q-19 -82 -23 -82 Q-26 -83 -27 -88 L-31 -110 L-29 -127 Q-28 -137 -23 -141 Q-16 -145 -5 -147 L-5 -153 Q-11 -157 -11 -166Z';
+        const dohw='M-10 -154 Q-15 -158 -13 -164 Q-15 -168 -9 -171 Q-5 -174 0 -174 Q9 -174 13 -169 L16 -165 L13 -160 L11 -154 Q11 -148 5 -143 L4 -137 Q13 -136 18 -132 Q23 -128 23 -119 L24 -100 L21 -81 Q20 -77 17 -77 Q14 -78 15 -82 L16 -99 L13 -117 L10 -103 L9 -90 Q11 -80 11 -67 L10 -35 L8 -7 L12 -3 L12 0 H2 L1 -5 L0 -35 L-1 -68 L-4 -35 L-6 -5 L-6 0 H-17 L-17 -3 L-12 -7 L-11 -35 L-12 -67 Q-12 -80 -9 -90 L-10 -103 L-13 -117 L-16 -99 L-15 -82 Q-14 -78 -17 -77 Q-20 -77 -21 -81 L-24 -100 L-23 -119 Q-23 -128 -18 -132 Q-13 -136 -4 -137 L-5 -143 Q-10 -148 -10 -154Z';
+        const a=people.caio,d=people.dohwan;
+        return '<section class="ref-box ref-height"><h3>身高比較</h3><div class="ref-height-body"><svg viewBox="0 0 340 249" role="img" aria-label="凱奧 '+a.height+' 公分、'+a.weight+' 公斤；道煥 '+d.height+' 公分、'+d.weight+' 公斤；身高差 '+(a.height-d.height)+' 公分"><title>CAIO 與 DO HWAN 身高比例尺</title>'+grid+
+            '<text x="31" y="8" font-size="9" fill="#718399" text-anchor="end">cm</text>'+
+            '<g fill="#9298A0" transform="translate(115 '+floor+')"><path d="'+caio+'"/></g>'+
+            '<g fill="#A8C6FF" transform="translate(229 '+floor+')"><path d="'+dohw+'"/></g>'+
+            '<g stroke="#526B80" fill="none" stroke-width="1" stroke-dasharray="3 3"><path d="M115 '+y(a.height)+'H302 M229 '+y(d.height)+'H302"/></g>'+
+            '<path d="M298 '+y(a.height)+'H306 M302 '+y(a.height)+'V'+y(d.height)+' M298 '+y(d.height)+'H306" stroke="#526B80" fill="none"/>'+
+            '<text x="308" y="'+((y(a.height)+y(d.height))/2+3)+'" font-size="9" fill="#526B80">14</text>'+
+            '<g fill="#3B3B3F" text-anchor="middle" font-weight="700" font-size="11"><text x="115" y="'+(y(a.height)-6)+'">188 cm</text><text x="229" y="'+(y(d.height)-6)+'">174 cm</text><text x="115" y="231">CAIO</text><text x="229" y="231">DO HWAN</text></g>'+
+            '<g fill="#718399" text-anchor="middle" font-size="10"><text x="115" y="244">78 kg</text><text x="229" y="244">56 kg</text></g></svg><p class="ref-height-caption">身高差 14 cm · 體型剪影僅供參考</p></div></section>';
     }
+
+    function profileGrid(ids,albumLinks=true) {
+        return '<div class="ref-person-grid'+(ids.length===2?' ref-paired-profiles':'')+'">'+ids.map(id=>profileCard(id,albumLinks)).join('')+'</div>';
+    }
+    function syncPersonSwitch(scroll=false) {
+        const grid=main.querySelector('.ref-paired-profiles');
+        const css=getComputedStyle(main);
+        const contentWidth=main.clientWidth-parseFloat(css.paddingLeft||0)-parseFloat(css.paddingRight||0);
+        const narrow=Boolean(grid)&&(mobile.matches||contentWidth<580);
+        personSwitch.hidden=!narrow;
+        refPanel.classList.toggle('ref-narrow',narrow);
+        personSwitch.querySelectorAll('[data-ref-person]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.refPerson===activePerson)));
+        if(!grid)return;
+        grid.querySelectorAll('.ref-person').forEach(card=>card.hidden=narrow&&card.dataset.person!==activePerson);
+        if(scroll&&narrow)requestAnimationFrame(()=>grid.querySelector('[data-person="'+activePerson+'"]')?.scrollIntoView({block:'start',behavior:'instant'}));
+    }
+    personSwitch.addEventListener('click',e=>{
+        const button=e.target.closest('[data-ref-person]');
+        if(!button||!people[button.dataset.refPerson])return;
+        activePerson=button.dataset.refPerson;syncPersonSwitch(true);
+    });
+    if('ResizeObserver' in window)new ResizeObserver(()=>syncPersonSwitch()).observe(main);
+    window.addEventListener('resize',()=>syncPersonSwitch());
 
     function setMenu(open) {
         menuOpen=open; layout.classList.toggle('menu-open',open); menu.setAttribute('aria-expanded',String(open));
@@ -126,8 +169,8 @@
     }
     function renderShare(s) {
         const ids=selectedPeople(s.character),chosen=outfits.filter(o=>s.ids.includes(o.id));
-        main.innerHTML='<h2 class="ref-page-title">Commission reference</h2><div class="ref-person-grid">'+ids.map(i=>profileCard(i,s.album)).join('')+'</div>'+
-            (ids.length===2&&s.height?heightChart():'')+
+        main.innerHTML='<h2 class="ref-page-title">Commission reference</h2>'+
+            (ids.length===2&&s.height?heightChart():'')+profileGrid(ids,s.album)+
             (chosen.length?'<h2 class="ref-page-title ref-outfits-title">Outfits</h2>'+outfitGrid(chosen,{paired:false,sharing:false}):'')+
             '<div class="ref-link-row ref-share-footer">'+copyButton(commissionRoute(s.character,s.ids,s.height,s.album),'複製此連結')+link('ref-commission','建立其他約稿連結')+'</div>';
         connectImages();
@@ -203,15 +246,16 @@
         if(d.option){builder[d.option]=e.target.checked;refreshActions();}
     });
     function show(page,query=new URLSearchParams()) {
-        current=page;filter='all';tagFilter='all';
+        current=page;filter='all';tagFilter='all';activePerson='caio';
         if(mobile.matches)setMenu(false);
         sidebar.querySelectorAll('[data-ref-page]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.refPage===page)));
         if(page==='ref') {
-            main.innerHTML='<h2 class="ref-page-title">Overview</h2><div class="ref-person-grid">'+keys.map(id=>profileCard(id)).join('')+'</div>'+heightChart()+'<div class="ref-link-row ref-share-footer">'+copyButton(commissionRoute('couple',[]),'複製雙人人設連結')+link('ref-commission','Commission link ↗')+'</div>';
+            main.innerHTML='<h2 class="ref-page-title">Overview</h2>'+heightChart()+profileGrid(keys)+'<div class="ref-link-row ref-share-footer">'+copyButton(commissionRoute('couple',[]),'複製雙人人設連結')+link('ref-commission','Commission link ↗')+'</div>';
         } else if(page==='ref-caio'||page==='ref-dohwan') main.innerHTML='<h2 class="ref-page-title">'+name(page.slice(4))+'</h2>'+profileCard(page.slice(4));
         else if(page.startsWith('ref-outfits'))renderOutfits(page,query);
         else if(page==='ref-commission') {const shared=readShare(query);if(shared){builder={...shared,ids:[...shared.ids]};renderShare(shared);}else renderBuilder();}
         if(page==='ref'||page==='ref-caio'||page==='ref-dohwan')connectImages();
+        syncPersonSwitch();
     }
     const api={show,onNavigate:null};window.CDRef=api;
 })();
