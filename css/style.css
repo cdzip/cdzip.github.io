@@ -1002,3 +1002,146 @@ a.retro-key:active, button.retro-key:active { transform:translate(1px,1px); box-
 .special-hearts span:first-child { color:#9298A0; }
 .special-hearts span:last-child { color:#A8C6FF; }
 @media(max-width:650px) { .files-dashboard { grid-template-columns:minmax(0,1fr); padding:0; gap:20px; } .birthday-count { font-size:24px; } }
+
+/* V17 — REF、服裝、生日圖示及 ALBUM 專用浮水印 */
+.date-widget header {display:flex;align-items:center;gap:5px}
+.birthday-icon {flex:none;display:block}
+
+/* 水印覆蓋圖片自身範圍，不影響瀑布流、點擊或圖片比例。 */
+.album-image-button,.album-watermark-target {position:relative;isolation:isolate}
+.album-watermark-target {display:table;max-width:100%;margin:auto}
+.album-watermark-target img {display:block;max-width:100%;height:auto}
+.album-watermark {position:absolute;inset:0;pointer-events:none;overflow:hidden;color:white;mix-blend-mode:difference;opacity:.15;z-index:1}
+.album-stamp {position:absolute;width:26%;height:20%;transform:translate(-50%,-50%);overflow:visible}
+.album-stamp.stamp-0 {left:15%;top:13%}
+.album-stamp.stamp-1 {left:84%;top:22%}
+.album-stamp.stamp-2 {left:50%;top:50%;width:43%;height:30%}
+.album-stamp.stamp-3 {left:15%;top:77%}
+.album-stamp.stamp-4 {left:84%;top:87%}
+.is-loading+.album-watermark,.is-missing+.album-watermark {visibility:hidden}
+
+/* REF 沿用 ALBUM 收合側欄，新增兩級資料夾。 */
+.ref-main {text-align:left;container-type:inline-size;min-width:0}
+.ref-tree {gap:4px}
+.ref-tree button {background:transparent;border:0;display:block;width:100%;white-space:normal}
+.ref-tree .ref-branch {display:grid;gap:2px;margin-left:12px;padding-left:12px;position:relative}
+.ref-tree .ref-branch::before {content:"";position:absolute;left:0;top:-6px;bottom:16px;border-left:1px solid #9AAEBD}
+.ref-tree .ref-branch button {font-size:12px;font-weight:600}
+.ref-tree .ref-branch button::before {left:-12px;width:12px}
+.ref-panel [hidden],#ref-viewer [hidden] {display:none!important}
+#content .ref-page-title {text-align:left;font-size:23px;margin:0 0 15px;line-height:1.4}
+#content .ref-outfits-title {margin-top:25px}
+.ref-person-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:20px;align-items:start}
+.ref-person {min-width:0;display:grid;gap:13px;align-content:start}
+.ref-person-hero {display:grid;grid-template-columns:minmax(0,35%) minmax(0,1fr);gap:10px;align-items:start;margin-bottom:1px}
+.ref-person-hero figure {margin:0;min-width:0;align-self:start}
+.ref-portrait {display:block;padding:0;border:1px solid #A6B9C8;background:#F2F5F9;border-radius:6px;overflow:hidden;width:100%}
+.ref-portrait img {display:block;width:100%;height:auto;object-fit:contain}
+.ref-person-hero figcaption,.ref-outfit-part figcaption {font-size:10px;text-align:center;margin-top:5px;line-height:1.4;color:#718399}
+#content .ref-person-hero h2 {font-size:clamp(18px,4.5cqi,27px);line-height:1.15;text-align:left;margin:0 0 4px;overflow-wrap:break-word}
+#content .ref-person-hero .ref-local {font-size:var(--profile-copy);line-height:1.5;margin:0 0 7px;text-align:left}
+.ref-local span {display:block;color:#718399}
+.ref-person-hero dl {display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 9px;margin:0;padding-top:7px;border-top:1px solid #C8D4DE;font-size:var(--profile-copy);line-height:1.5}
+.ref-person-hero dt {font-weight:700;color:#526B80}
+.ref-person-hero dd {margin:0;overflow-wrap:anywhere}
+.ref-box {min-width:0;border:1px solid #ADBECB;border-radius:8px;box-shadow:3px 3px 0 #B1C7D6;background:white;text-align:left;overflow:hidden}
+#content .ref-box>h3 {font-size:var(--profile-tier1);font-weight:700;padding:10px 13px;margin:0;border-bottom:1px solid #D2DDE6;color:#2E2E33;text-align:left;line-height:1.4}
+.ref-box-body {padding:12px;display:grid;gap:12px;font-size:var(--profile-copy)}
+.ref-row {min-width:0}
+#content .ref-row h4,.ref-picker-group h4 {font-size:var(--profile-tier2);font-weight:700;margin:0 0 6px;padding:5px 8px;background:#E7EDF3;border:1px solid #B5C5D4;border-radius:4px;color:#364A5C;line-height:1.45;text-align:left}
+#content .ref-row p {font-size:var(--profile-copy);text-align:left;line-height:1.75;margin:0;overflow-wrap:anywhere}
+.ref-swatches {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.ref-swatch {border:0;background:transparent;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:0;position:relative;font-size:var(--profile-copy);line-height:1.4}
+.ref-swatch .ref-color {display:block;width:100%;height:48px;border:1px solid #A1AFBC;border-radius:5px}
+.ref-swatch b {font-weight:700}
+.ref-swatch code {font-family:inherit;font-size:11px;overflow-wrap:anywhere}
+.ref-swatch small {font-size:9px;color:#53687A;overflow-wrap:anywhere}
+.ref-color-status {position:absolute;top:15px;left:0;right:0;text-align:center;font-size:11px;font-weight:700;color:#364A5C}
+.ref-color-status:not(:empty) {background:#fff;border:1px solid #A6B9C8;margin:0 4px;padding:1px;border-radius:4px}
+.ref-link-row,.ref-filter-row {display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ref-link,.ref-filter-row button {font:inherit;font-size:var(--profile-copy);color:#3B3B3F;line-height:1.5;background:#F1F5F8;border:1px solid #A6B9C8;border-radius:5px;padding:6px 9px;min-height:30px;cursor:pointer;text-align:center}
+.ref-link:hover,.ref-filter-row button:hover {background:#E0EAF1}
+.ref-filter-row button[aria-pressed="true"] {background:#B1C7D6;border-color:#718399;font-weight:700}
+.ref-filter-row {margin-bottom:10px}
+.ref-box .ref-filter-row {margin:0}
+.ref-share-footer {margin-top:20px}
+.ref-height {margin-top:20px}
+.ref-height-body {padding:10px;display:grid;place-items:center}
+.ref-height-body svg {display:block;width:min(100%,300px);height:auto}
+.ref-empty,.ref-helper {font-size:var(--profile-copy);color:#64798B}
+#content .ref-helper {text-align:left;margin:6px 0;font-size:var(--profile-copy)}
+/* 服裝固定比例的顯示區，完整保留原圖。不是瀑布流。 */
+.ref-outfit-grid {display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:stretch}
+.ref-outfit {min-width:0;display:flex;flex-direction:column;border:1px solid #A6B9C8;border-radius:7px;overflow:hidden;box-shadow:3px 3px 0 #B1C7D6;background:white;scroll-margin-top:calc(var(--chrome-top) + var(--chrome-height,90px) + 50px)}
+.ref-outfit header {display:flex;align-items:center;justify-content:center;position:relative;gap:6px;padding:6px 8px;background:#E7EDF3;border-bottom:1px solid #C0CED8;min-height:29px}
+.ref-outfit-credit {font-size:10px;text-align:center;font-weight:500;line-height:1.4}
+.ref-outfit-person {font-size:10px;font-weight:700;position:absolute;left:8px;top:50%;transform:translateY(-50%)}
+.ref-outfit-parts {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:6px;padding:8px}
+.ref-outfit-part {min-width:0;margin:0}
+.ref-outfit-picture {display:grid;place-items:center;position:relative;width:100%;aspect-ratio:4/5;background:#F2F5F9;border:0;padding:0;overflow:hidden;cursor:pointer}
+.ref-outfit-picture img {display:block;width:100%;height:100%;object-fit:contain;min-width:0;min-height:0}
+.ref-zoom {position:absolute;right:5px;top:5px;width:24px;height:24px;display:grid;place-items:center;background:#fff;border:1px solid #B1C7D6;border-radius:4px;color:#3B3B3F}
+.ref-zoom svg {width:14px;height:14px}
+.ref-thumb-dots {display:flex;align-items:center;justify-content:center;gap:5px;min-height:20px}
+.ref-tags {display:flex;flex-wrap:wrap;gap:5px;padding:0 8px 8px}
+.ref-tags span {font-size:11px;background:#E7EDF3;color:#526B80;border-radius:4px;padding:2px 5px}
+.ref-outfit .ref-link-row {margin-top:auto;padding:8px;justify-content:center}
+.ref-outfit .ref-link-row:empty {display:none}
+#content .ref-outfit-note {text-align:left;margin:0;padding:0 8px 5px;font-size:var(--profile-copy)}
+.ref-picker-group h4 {font-size:var(--profile-tier3);padding:5px 8px}
+.ref-picker {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ref-pick {position:relative;display:grid;gap:5px;padding:5px;background:white;border:1px solid #B1C7D6;border-radius:5px;cursor:pointer;text-align:center}
+.ref-pick:has(input:checked) {border-color:#536E84;background:#E7EDF3;box-shadow:inset 0 0 0 1px #536E84}
+.ref-pick input {position:absolute;top:8px;left:8px;accent-color:#536E84;width:18px;height:18px}
+.ref-pick img {display:block;width:100%;aspect-ratio:4/5;object-fit:contain;background:#F2F5F9}
+.ref-pick span {font-size:10px}
+.ref-option {display:flex;align-items:center;gap:6px}
+.ref-option input {accent-color:#536E84}
+.ref-commission-actions {margin-top:14px}
+.ref-commission-actions .ref-link:last-child {background:#B1C7D6;font-weight:700}
+.ref-main>.ref-box+.ref-box {margin-top:12px}
+
+/* 參考圖的放大視窗沒有水印，單張服設也保留圓點。 */
+#ref-viewer {max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);width:max-content;padding:0 5px 5px;border:0;background:transparent;color:#3B3B3F;overflow:auto}
+#ref-viewer::backdrop {background:rgba(24,32,43,.72)}
+#ref-viewer-credit {font-size:10px}
+#ref-viewer-close {font-size:16px}
+#ref-viewer-close:focus:not(:focus-visible) {outline:none}
+@media(pointer:coarse){#ref-viewer-close:focus{outline:none}}
+.ref-viewer-stage {background:#F2F5F9;display:grid;place-items:center}
+.ref-viewer-stage img {display:block;max-width:100%;max-height:calc(100dvh - 115px);width:auto;height:auto;object-fit:contain}
+.ref-viewer-stage .is-missing {min-height:120px;min-width:200px}
+@container (min-width:510px) {
+    .ref-outfit-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ref-picker {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@container (min-width:580px) {
+    .ref-person-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ref-person-grid .ref-person-hero {grid-template-columns:minmax(0,34%) minmax(0,1fr)}
+    .ref-person-grid .ref-person-hero h2 {font-size:22px}
+}
+@container (min-width:850px) {
+    .ref-outfit-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:650px) {
+    #content .ref-page-title {font-size:20px}
+    .ref-person-hero {gap:9px}
+    #content .ref-person-hero h2 {font-size:20px}
+    .ref-box-body {padding:10px}
+    .ref-outfit-person {position:static;transform:none}
+    .ref-outfit-grid {grid-template-columns:minmax(0,1fr)}
+}
+/* iPad 即使開著側欄，也保持服裝雙欄。 */
+@media(min-width:651px) {
+    .ref-outfit-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container (min-width:780px) {
+    .ref-outfit-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:650px) {
+    .ref-main .ref-outfit-grid {grid-template-columns:minmax(0,1fr)}
+}
+.album-watermark-target {display:flex;width:max-content;max-width:100%;justify-content:center}
+.album-watermark-target img {min-width:0}
+.ref-outfit-person {position:static;transform:none;flex-shrink:0;color:#526B80}
+.ref-outfit header {flex-wrap:wrap}
