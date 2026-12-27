@@ -8,3 +8,6 @@
 - Desktop: retro World Clock window, original wallpaper and menu.
 - Responsive: preserve existing breakpoints, sticky navigation and reduced-motion behavior.
 - CSS overrides live in css/refinement.css; structural changes in index.html, ref.js and residence.js. Restore those files from V25 for full rollback. Original style.css and all image paths retained.
+
+## V26.1
+FILES: REF-style filled chapter headers; H2 text with trailing rule; H3 square marker and indentation. Preserve original functions and all other areas.
