@@ -16,6 +16,7 @@
 
     <!-- 網站樣式 -->
     <link rel="stylesheet" href="css/style.css?v=25">
+    <link rel="stylesheet" href="css/refinement.css?v=26">
 </head>
 
 <body>
@@ -73,7 +74,6 @@
 
         <section class="archive" aria-label="CD.zip Archive">
             <div class="archive-chrome"><header class="archive-header">
-            <svg class="tab-art" aria-hidden="true" focusable="false"></svg>
             <nav class="tabs" aria-label="主要分頁">
                 <button data-page="files" aria-pressed="true">FILES</button>
                 <button data-page="story" aria-pressed="false">STORY</button>
@@ -226,9 +226,9 @@
         </div>
     </dialog>
     <script src="album.js?v=23"></script>
-    <script src="ref.js?v=23"></script>
+    <script src="ref.js?v=26"></script>
     <script src="schedule.js?v=24"></script>
-    <script src="residence.js?v=25"></script>
+    <script src="residence.js?v=26"></script>
     <!-- 開場關閉動畫 -->
     <script>
         const closeButton = document.querySelector('.window-close');
@@ -297,41 +297,7 @@
         window.addEventListener('pageshow', resetWindow);
 
         // 共用弧形斜邊：每條分隔線只畫一次
-        const tabArt = document.querySelector('.tab-art');
-        const tabNav = document.querySelector('.tabs');
-        const tabHeader = document.querySelector('.archive-header');
-        const tabButtons = [...tabNav.querySelectorAll('button')];
-        function drawTabs() {
-            const width = tabHeader.clientWidth;
-            const height = tabHeader.clientHeight;
-            const step = tabNav.clientWidth / 4;
-            if (!width || !height || !step) return;
-            const phone = window.matchMedia("(max-width: 600px)").matches;
-            const slope = phone ? Math.min(28, step * .36) : Math.min(24, step * .27);
-            const start = i => i * step - slope;
-            const end = i => i * step + slope * .55;
-            const edge = i => {
-                const a = start(i), b = end(i), d = b-a;
-                return `C ${a+d*.42} 0 ${a+d*.58} ${height} ${b} ${height}`;
-            };
-            const reverse = i => {
-                const a = start(i), b = end(i), d = b-a;
-                return `C ${a+d*.58} ${height} ${a+d*.42} 0 ${a} 0`;
-            };
-            tabArt.setAttribute('viewBox', `0 0 ${width} ${height}`);
-            const fills = tabButtons.map((button, i) => {
-                const left = i === 0 ? 0 : start(i);
-                const d = `M ${left} 0 H ${start(i+1)} ${edge(i+1)} H ${i===0?0:end(i)} ${i===0?'V 0':reverse(i)} Z`;
-                return `<path d="${d}" fill="${button.getAttribute('aria-pressed')==='true'?'var(--white)':'#E7EBF5'}"/>`;
-            });
-            const strokes = [1,2,3,4].map(i => `<path d="M ${start(i)} 0 ${edge(i)}" fill="none" stroke="var(--text)" stroke-width="1.5" stroke-linecap="butt"/>`);
-            tabArt.innerHTML = fills.join('') + strokes.join('');
-        }
-        if ('ResizeObserver' in window) {
-            new ResizeObserver(drawTabs).observe(tabHeader);
-        } else {
-            window.addEventListener('resize', drawTabs);
-        }
+
 
         const chrome = document.querySelector('.archive-chrome');
         const archive = document.querySelector('.archive');
@@ -467,7 +433,6 @@
             if(window.CDSchedule) window.CDSchedule.show(page);
             document.querySelector('#address').textContent = 'cd.zip/' + paths[page];
             if(sync) syncRoute(route);
-            drawTabs();
             back.disabled = cursor === 0;
             forward.disabled = cursor === historyPages.length - 1;
             updateProfileTop();

@@ -62,7 +62,7 @@
     }
 
     const collapsed=new Set();
-    function personBox(id,title,body){const key=id+':'+title,open=!collapsed.has(key);return '<section class="ref-box ref-collapsible"><h3><button type="button" class="ref-collapse" data-collapse="'+esc(key)+'" aria-expanded="'+open+'">'+esc(title)+'<span aria-hidden="true">'+(open?'⌃':'⌄')+'</span></button></h3><div class="ref-box-body"'+(open?'':' hidden')+'>'+body+'</div></section>';}
+    function personBox(id,title,body){const key=id+':'+title,open=!collapsed.has(key);return '<section class="ref-box ref-collapsible"><h3><button type="button" class="ref-collapse" data-collapse="'+esc(key)+'" aria-expanded="'+open+'">'+esc(({ '角色印象':'IMPRESSION / 角色印象','外貌特徵':'APPEARANCE / 外貌特徵','色彩設定':'COLOR / 色彩設定','細節設定':'DETAIL / 細節設定'})[title]||title)+'<span aria-hidden="true">'+(open?'⌃':'⌄')+'</span></button></h3><div class="ref-box-body"'+(open?'':' hidden')+'>'+body+'</div></section>';}
     function profileCard(id,albumLinks=true) {
         const p=people[id];
         return '<article class="ref-person" data-person="'+id+'"><div class="ref-person-hero"><figure><button class="ref-portrait" type="button" data-portrait="'+id+'" aria-label="查看'+name(id)+'證件照"><img src="'+p.portrait+'" alt="'+esc(p.local)+'證件照"></button><figcaption>© 馒头就咸菜</figcaption></figure><div><h2>'+p.full+'</h2><p class="ref-local">'+p.local+'<span lang="ko">'+p.ko+'</span></p><dl><dt>年齡</dt><dd data-age="'+p.birth+'">'+age(p.birth)+' 歲</dd><dt>生日</dt><dd>'+p.birth.replaceAll('-','.')+'</dd><dt>身高</dt><dd>'+p.height+' cm</dd><dt>國籍</dt><dd>'+p.nation+'</dd><dt>MBTI</dt><dd>'+p.mbti+'</dd><dt>屬性</dt><dd>'+p.role+'</dd></dl></div></div>'+

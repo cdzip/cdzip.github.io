@@ -50,6 +50,7 @@
   }
  };
  const svgEscape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const doorPaths={caio:'M114 91H93 A21 21 0 0 1 114 70 M114 158H93 A21 21 0 0 1 114 137 M114 236H93 A21 21 0 0 1 114 215 M22 203V183 A20 20 0 0 1 42 203 M69 203V180 A23 23 0 0 1 92 203 M168 78V53 A25 25 0 0 1 193 78 M235 78V59 A19 19 0 0 1 254 78 M284 24V49 A25 25 0 0 0 309 24',dohwan:'M37 77V57 A20 20 0 0 1 57 77 M83 77V55 A22 22 0 0 1 105 77 M126 181H105 A21 21 0 0 1 126 160 M209 88V71 A17 17 0 0 1 226 88 M236 230H258 A22 22 0 0 0 236 208 M138 24V51 A27 27 0 0 0 165 24'};
  const expandIcon='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 20h5v-5M4 4l6 6M20 20l-6-6"/></svg>';
  const closeIcon='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>';
  const selected={caio:null,dohwan:null};
@@ -62,7 +63,7 @@
     const [x,y,w,height]=r.rect,[lx,ly]=r.label;
     return '<g class="residence-room'+(h.open.includes(r.id)?' room-open':'')+'" data-room="'+r.id+'" role="button" tabindex="0" aria-label="'+svgEscape(r.name)+'" aria-pressed="false"><rect class="residence-room-fill" x="'+x+'" y="'+y+'" width="'+w+'" height="'+height+'"/><g class="residence-furniture" aria-hidden="true">'+r.furniture+'</g><text class="residence-room-label" x="'+lx+'" y="'+ly+'" font-size="'+(r.rect[2]<=44?8:r.rect[2]<=60?9:10)+'">'+r.lines.map((l,i)=>'<tspan x="'+lx+'" dy="'+(i?11:0)+'">'+svgEscape(l)+'</tspan>').join('')+'</text></g>';
    }).join('')+
-   '<g class="residence-map-decoration" aria-hidden="true">'+h.passage+'<path d="'+h.walls+'" class="residence-wall"/><path d="'+h.windows+'" class="residence-window"/><path d="M'+h.entry+' 5V21m-5 -6 5 7 5 -7" class="residence-entrance"/><text x="'+(h.entry-22)+'" y="15" class="residence-map-minor">入口</text><text x="170" y="282" class="residence-map-minor">'+h.direction+'</text></g></svg>';
+   '<g class="residence-map-decoration" aria-hidden="true">'+h.passage+'<path d="'+h.walls+'" class="residence-wall"/><path d="'+doorPaths[who]+'" class="residence-door"/><path d="'+h.windows+'" class="residence-window"/><path d="'+h.windows+'" class="residence-window-core"/><path d="M'+h.entry+' 5V21m-5 -6 5 7 5 -7" class="residence-entrance"/><text x="'+(h.entry-22)+'" y="15" class="residence-map-minor">入口</text><text x="170" y="282" class="residence-map-minor">'+h.direction+'</text></g></svg>';
  }
  function roomDetail(who){
   const r=homes[who].rooms.find(r=>r.id===selected[who]);
