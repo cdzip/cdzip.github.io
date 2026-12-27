@@ -15,7 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Jua&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
 
     <!-- 網站樣式 -->
-    <link rel="stylesheet" href="css/style.css?v=22">
+    <link rel="stylesheet" href="css/style.css?v=23">
 </head>
 
 <body>
@@ -220,8 +220,8 @@
             <div class="ref-viewer-stage"><img id="ref-viewer-image" alt=""></div><div id="ref-viewer-dots" class="album-viewer-dots"></div>
         </div>
     </dialog>
-    <script src="album.js?v=22"></script>
-    <script src="ref.js?v=22"></script>
+    <script src="album.js?v=23"></script>
+    <script src="ref.js?v=23"></script>
     <!-- 開場關閉動畫 -->
     <script>
         const closeButton = document.querySelector('.window-close');
@@ -252,6 +252,7 @@
             event.preventDefault();
 
             if (isClosing) return;
+            navigatePage("files");
 
             const reducedMotion = window.matchMedia(
                 '(prefers-reduced-motion: reduce)'
@@ -506,6 +507,7 @@
         });
         back.addEventListener('click', () => { if (cursor > 0) showPage(historyPages[--cursor]); });
         forward.addEventListener('click', () => { if (cursor < historyPages.length - 1) showPage(historyPages[++cursor]); });
+        document.querySelector(".scroll-link").addEventListener("click",event=>{event.preventDefault();navigatePage("files");scrollToProfileTop();});
         const initialRoute=routeFromHash(location.hash);
         if(initialRoute) {historyPages[0]=initialRoute; showPage(initialRoute,false); if(!pageQuery(initialRoute).has('outfit')) requestAnimationFrame(()=>scrollToProfileTop(true));}
         else showPage('files',false);
@@ -682,8 +684,9 @@
 <section id="hidden-desktop" hidden aria-label="CD.zip 隱藏桌面">
 <button class="desktop-file" type="button" aria-label="重新開啟 CD.zip"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M4 12h16l5 5h19v25H4z" fill="#B1C7D6" stroke="#536779" stroke-width="2"/><path d="M25 18v19m-3-15h6m-6 5h6m-6 5h6" stroke="#536779" stroke-width="2"/></svg><span>CD.zip</span></button>
 <div class="desktop-wallpaper"><img src="images/intro/desktop-dogs.jpg" alt="雙狗插圖" loading="lazy"><p lang="ko">댕댕즈의 작은 기록</p></div>
-<footer class="desktop-taskbar"><button type="button" class="desktop-return" aria-label="重新開啟資料頁">▣ CD.zip</button><span>🩶🩵</span><div class="desktop-clocks" aria-label="世界時鐘"></div></footer></section>
-<script src="desktop.js?v=22"></script>
+<div class="desktop-clocks" aria-label="世界時鐘"></div>
+<footer class="desktop-taskbar"><nav class="desktop-menu" id="desktop-menu" aria-label="開始選單" hidden><div class="album-tree-root">🐶 CD.zip</div><div class="album-categories"><button type="button" data-desktop-route="files">FILES</button><button type="button" data-desktop-route="story">STORY</button><button type="button" data-desktop-route="album">ALBUM</button><button type="button" data-desktop-route="ref">REF</button></div></nav><button type="button" class="desktop-return" aria-label="開始選單" aria-controls="desktop-menu" aria-expanded="false">🐶</button></footer></section>
+<script src="desktop.js?v=23"></script>
 </body>
 
 </html>
