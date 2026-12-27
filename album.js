@@ -91,6 +91,21 @@
         return b;
     }
 
+    // 只在 ALBUM 加上顯示用水印；原始圖片檔不修改。
+    function addWatermark(target) {
+        const overlay=element('span','album-watermark');
+        overlay.setAttribute('aria-hidden','true');
+        for(let i=0;i<5;i++) {
+            const stamp=document.createElementNS('http://www.w3.org/2000/svg','svg');
+            stamp.setAttribute('viewBox','0 0 164 66');
+            stamp.setAttribute('class','album-stamp stamp-'+i);
+            stamp.innerHTML='<rect x="1.5" y="1.5" width="161" height="63" rx="5" fill="none" stroke="currentColor" stroke-width="3"/><path d="M2 20h160M119 11h7m7-4h7v7h-7zM148 7l7 7m0-7-7 7" fill="none" stroke="currentColor" stroke-width="2"/><g fill="currentColor" font-family="Arial,sans-serif"><text x="9" y="15" font-size="13" font-weight="700">CD.zip</text><text x="82" y="39" font-size="15" font-weight="700" text-anchor="middle">CAIO × HWAN</text><text x="82" y="54" font-size="10" font-weight="700" text-anchor="middle" letter-spacing="1.6">DO NOT REPOST</text></g>';
+            overlay.append(stamp);
+        }
+        target.append(overlay);
+    }
+    addWatermark(viewerImg.parentElement);
+
     // 保留截圖上的檔名大小寫，也支援已更正的 couple-010。
     function loadImage(img, work, index) {
         const name = filesOf(work)[index];
@@ -192,6 +207,7 @@
         img.loading='lazy';
         img.decoding='async';
         imageButton.append(img);
+        addWatermark(imageButton);
         card.append(header,imageButton);
         loadImage(img,work,variant);
         if (count>1) {
@@ -336,5 +352,8 @@
         if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)moveViewer(dx<0?1:-1);
         touchStart=null;
     },{passive:true});
-    window.CDAlbum={show,onNavigate:null};
+    window.CDAlbum={show,onNavigate:null,openWork(name) {
+        const work=visibleWorks.find(w=>filesOf(w).some(f=>f.toLowerCase()===String(name).toLowerCase())||w.image.split('.')[0]===name);
+        if(work&&!viewer.open) {openViewer(work,0); const idx=filesOf(work).findIndex(f=>f.toLowerCase()===String(name).toLowerCase()); if(idx>0){viewerItems[viewerIndex].variant=idx;updateViewer();}}
+    }};
 })();
