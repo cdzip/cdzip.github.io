@@ -1,4 +1,4 @@
-/* CD.zip V17 — 人設卡、服裝與約稿連結
+/* CD.zip V18 — 人設卡、服裝與約稿連結
    新增服裝：在 outfits 增加一筆，id 不重複，pair 相同表示配對。
    每一 part 是一件搭配單品；同一 part 的 images 是同件的差分。
    圖片放在 images/outfits/caio/ 或 images/outfits/dohwan/。
@@ -9,7 +9,7 @@
     const people = {
         caio: {
             name:'CAIO', full:'Caio Henrique', local:'凱奧·恩里克', ko:'카이오 헨리케', birth:'2000-03-22', height:188, mbti:'ENFP', nation:'🇧🇷 巴西', role:'男性・攻方',
-            portrait:'images/caio/caio-id.JPG',
+            portrait:'images/caio/caio-id.JPG', piercing:'images/caio/caio-piercing.png',
             impression:[['簡述','自信、陽光，精力過剩的冒險家，像大狗一樣給人安全感。'],['動物塑','邊境牧羊犬（Border Collie）'],['關鍵元素','足球、陽光、大狗屬性']],
             appearance:[['年齡段／身形','成年運動型；肩寬、有肌肉、線條結實，頭身比約 7.5–8。'],['膚色','健康暖調小麥色，帶有自然日曬感；關節、頸側略深。'],['髮型','黑灰短髮、自然微捲、凌亂層次，瀏海七三分。'],['眉眼','中濃直眉；細長略上挑的眼型，冰湖藍瞳。']],
             colors:[['髮色','#2E2E33'],['膚色','#B58969'],['瞳色','#B1C7D6']],
@@ -17,7 +17,7 @@
         },
         dohwan: {
             name:'DO HWAN', full:'Park DoHwan', local:'朴道煥', ko:'박도환', birth:'2004-05-22', height:174, mbti:'ISFP', nation:'🇰🇷 南韓', role:'男性・受方',
-            portrait:'images/dohwan/dohwan-id.JPG',
+            portrait:'images/dohwan/dohwan-id.JPG', piercing:'images/dohwan/dohwan-piercing.png',
             impression:[['簡述','安靜貼心、溫暖柔軟，喜歡用行動表達關心，帶著一點天然呆的可愛。'],['動物塑','黃金獵犬（Golden Retriever）'],['關鍵元素','安靜、纖細、觀察者、小動物感']],
             appearance:[['年齡段／身形','少年感的成年青年；纖細偏骨感、骨架小，頭身比約 7–7.5。'],['膚色','白皙帶粉，臉頰與鼻尖容易自然泛紅。'],['髮型','亮淡藍色短髮，輕蓬鬆、柔軟，有空氣感。'],['眉眼','偏細平眉，圓潤杏眼，眼尾微下，有臥蠶。']],
             colors:[['髮色','#A8C6FF'],['膚色','#F2DFD9'],['瞳色','#3B3B3F']],
@@ -52,10 +52,15 @@
     const rgb=hex=>[1,3,5].map(i=>parseInt(hex.slice(i,i+2),16)).join(', ');
     const swatches=p=>'<div class="ref-swatches">'+p.colors.map(([label,hex])=>'<button type="button" class="ref-swatch" data-hex="'+hex+'" aria-label="複製'+label+' '+hex+'"><span class="ref-color" style="background:'+hex+'"></span><b>'+label+'</b><code>'+hex+'</code><small>RGB '+rgb(hex)+'</small><span class="ref-color-status" aria-live="polite"></span></button>').join('')+'</div>';
 
+    function piercingImage(id) {
+        const p=people[id], label=name(id)+' 耳洞位置示意圖';
+        return '<figure class="ref-piercing"><button type="button" class="ref-piercing-picture" data-piercing="'+id+'" aria-label="放大 '+esc(label)+'"><img loading="lazy" decoding="async" data-src="'+esc(p.piercing)+'" alt="'+esc(label)+'"><span class="ref-zoom" aria-hidden="true">'+closeSvg+'</span></button><figcaption>耳洞位置示意圖</figcaption></figure>';
+    }
+
     function profileCard(id,albumLinks=true) {
         const p=people[id];
         return '<article class="ref-person" data-person="'+id+'"><div class="ref-person-hero"><figure><button class="ref-portrait" type="button" data-portrait="'+id+'" aria-label="查看'+name(id)+'證件照"><img src="'+p.portrait+'" alt="'+esc(p.local)+'證件照"></button><figcaption>© 馒头就咸菜</figcaption></figure><div><h2>'+p.full+'</h2><p class="ref-local">'+p.local+'<span lang="ko">'+p.ko+'</span></p><dl><dt>年齡</dt><dd data-age="'+p.birth+'">'+age(p.birth)+' 歲</dd><dt>生日</dt><dd>'+p.birth.replaceAll('-','.')+'</dd><dt>身高</dt><dd>'+p.height+' cm</dd><dt>國籍</dt><dd>'+p.nation+'</dd><dt>MBTI</dt><dd>'+p.mbti+'</dd><dt>屬性</dt><dd>'+p.role+'</dd></dl></div></div>'+
-            box('角色印象',rows(p.impression))+box('外貌特徵',rows(p.appearance))+box('色彩設定',swatches(p))+box('細節設定',rows(p.details))+
+            box('角色印象',rows(p.impression))+box('外貌特徵',rows(p.appearance))+box('色彩設定',swatches(p))+box('細節設定',rows(p.details)+piercingImage(id))+
             '<div class="ref-link-row">'+link(id,'FILES ↗')+(albumLinks?link('album-'+id,'ALBUM ↗'):'')+link('ref-outfits-'+id,'Outfits ↗')+copyButton(commissionRoute(id,[]),'複製人設連結')+'</div></article>';
     }
     function heightChart() {
@@ -185,6 +190,7 @@
         else if(d.copyRoute)copyFeedback(b,publicLink(d.copyRoute));
         else if(d.hex)copyFeedback(b,d.hex,true);
         else if(d.portrait){const p=people[d.portrait];showImage([{path:p.portrait,credit:'© 馒头就咸菜',alt:p.local+'證件照'}],false,b);}
+        else if(d.piercing){const p=people[d.piercing];if(p)showImage([{path:p.piercing,credit:name(d.piercing)+' · 耳洞位置示意圖',alt:p.local+' 耳洞位置示意圖'}],false,b);}
         else if(d.outfit){const o=outfits.find(x=>x.id===d.outfit);if(o)showImage(partImages(o,o.parts[Number(d.part)]),true,b);}
         else if(d.filter){filter=d.filter;renderOutfits(current);}
         else if(d.tag){tagFilter=d.tag;renderOutfits(current);}
@@ -205,6 +211,7 @@
         } else if(page==='ref-caio'||page==='ref-dohwan') main.innerHTML='<h2 class="ref-page-title">'+name(page.slice(4))+'</h2>'+profileCard(page.slice(4));
         else if(page.startsWith('ref-outfits'))renderOutfits(page,query);
         else if(page==='ref-commission') {const shared=readShare(query);if(shared){builder={...shared,ids:[...shared.ids]};renderShare(shared);}else renderBuilder();}
+        if(page==='ref'||page==='ref-caio'||page==='ref-dohwan')connectImages();
     }
     const api={show,onNavigate:null};window.CDRef=api;
 })();
