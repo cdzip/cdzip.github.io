@@ -15,7 +15,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Jua&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
 
     <!-- 網站樣式 -->
-    <link rel="stylesheet" href="css/style.css?v=21">
+    <link rel="stylesheet" href="css/style.css?v=22">
 </head>
 
 <body>
@@ -80,7 +80,7 @@
                 <button data-page="album" aria-pressed="false">ALBUM</button>
                 <button data-page="ref" aria-pressed="false">REF</button>
             </nav>
-            <div class="archive-controls" aria-hidden="true"><span class="retro-key" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></span><span class="retro-key" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg></span><span class="retro-key" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></span></div>
+            <div class="archive-controls"><span class="retro-key" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/></svg></span><span class="retro-key" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="5" width="14" height="14" rx="1.5"/></svg></span><button type="button" id="desktop-close" class="retro-key" aria-label="關閉資料視窗"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
             </header>
             <div class="address-bar">
                 <button id="back" aria-label="上一頁">←</button>
@@ -151,8 +151,8 @@
                                 </div>
                             <nav class="album-categories" aria-label="稿件分類">
                                 <button type="button" data-album-category="all" aria-pressed="true">All</button>
-                                <button type="button" data-album-category="couple" aria-pressed="false">Couple</button>
-                                <button type="button" data-album-category="animal" aria-pressed="false">Animal</button>
+                                <button type="button" data-album-category="couple" aria-pressed="false">🩶🩵 Couple</button>
+                                <button type="button" data-album-category="animal" aria-pressed="false">🐕‍🦺🦮 Animal</button>
                                 <button type="button" data-album-category="caio" aria-pressed="false">CAIO</button>
                                 <button type="button" data-album-category="dohwan" aria-pressed="false">DO HWAN</button>
                             </nav>
@@ -220,8 +220,8 @@
             <div class="ref-viewer-stage"><img id="ref-viewer-image" alt=""></div><div id="ref-viewer-dots" class="album-viewer-dots"></div>
         </div>
     </dialog>
-    <script src="album.js?v=21"></script>
-    <script src="ref.js?v=21"></script>
+    <script src="album.js?v=22"></script>
+    <script src="ref.js?v=22"></script>
     <!-- 開場關閉動畫 -->
     <script>
         const closeButton = document.querySelector('.window-close');
@@ -679,6 +679,11 @@
         viewer.addEventListener('click', e => { if(e.target === viewer) viewer.close(); });
     </script>
 
+<section id="hidden-desktop" hidden aria-label="CD.zip 隱藏桌面">
+<button class="desktop-file" type="button" aria-label="重新開啟 CD.zip"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M4 12h16l5 5h19v25H4z" fill="#B1C7D6" stroke="#536779" stroke-width="2"/><path d="M25 18v19m-3-15h6m-6 5h6m-6 5h6" stroke="#536779" stroke-width="2"/></svg><span>CD.zip</span></button>
+<div class="desktop-wallpaper"><img src="images/intro/desktop-dogs.jpg" alt="雙狗插圖" loading="lazy"><p lang="ko">댕댕즈의 작은 기록</p></div>
+<footer class="desktop-taskbar"><button type="button" class="desktop-return" aria-label="重新開啟資料頁">▣ CD.zip</button><span>🩶🩵</span><div class="desktop-clocks" aria-label="世界時鐘"></div></footer></section>
+<script src="desktop.js?v=22"></script>
 </body>
 
 </html>

@@ -44,6 +44,7 @@
     const main=el('ref-main'),layout=el('ref-layout'),sidebar=el('ref-sidebar'),menu=el('ref-menu'),backdrop=el('ref-backdrop'),mobile=matchMedia('(max-width:650px)');
     const personSwitch=el('ref-person-switch'), refPanel=main.closest('.ref-panel'), toolbar=personSwitch.closest('.album-toolbar');
     const heightImagePath='images/ref/height-comparison.jpg';
+    const heightPreload=new Image(); heightPreload.src=heightImagePath;
     const heightSource='https://www.howheight.com/ja/tools/walking-simulator';
     let activePerson='caio', current='ref', menuOpen=!mobile.matches, filter='all', tagFilter='all', builder={character:'couple',ids:[],height:true,album:true};
     const closeSvg='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M13 5h6v6M11 19H5v-6"/></svg>';
@@ -60,10 +61,12 @@
         return '<figure class="ref-piercing"><button type="button" class="ref-piercing-picture" data-piercing="'+id+'" aria-label="放大 '+esc(label)+'"><img loading="lazy" decoding="async" data-src="'+esc(p.piercing)+'" alt="'+esc(label)+'"><span class="ref-zoom" aria-hidden="true">'+closeSvg+'</span></button><figcaption>耳洞位置示意圖</figcaption></figure>';
     }
 
+    const collapsed=new Set();
+    function personBox(id,title,body){const key=id+':'+title,open=!collapsed.has(key);return '<section class="ref-box ref-collapsible"><h3><button type="button" class="ref-collapse" data-collapse="'+esc(key)+'" aria-expanded="'+open+'">'+esc(title)+'<span aria-hidden="true">'+(open?'⌃':'⌄')+'</span></button></h3><div class="ref-box-body"'+(open?'':' hidden')+'>'+body+'</div></section>';}
     function profileCard(id,albumLinks=true) {
         const p=people[id];
         return '<article class="ref-person" data-person="'+id+'"><div class="ref-person-hero"><figure><button class="ref-portrait" type="button" data-portrait="'+id+'" aria-label="查看'+name(id)+'證件照"><img src="'+p.portrait+'" alt="'+esc(p.local)+'證件照"></button><figcaption>© 馒头就咸菜</figcaption></figure><div><h2>'+p.full+'</h2><p class="ref-local">'+p.local+'<span lang="ko">'+p.ko+'</span></p><dl><dt>年齡</dt><dd data-age="'+p.birth+'">'+age(p.birth)+' 歲</dd><dt>生日</dt><dd>'+p.birth.replaceAll('-','.')+'</dd><dt>身高</dt><dd>'+p.height+' cm</dd><dt>國籍</dt><dd>'+p.nation+'</dd><dt>MBTI</dt><dd>'+p.mbti+'</dd><dt>屬性</dt><dd>'+p.role+'</dd></dl></div></div>'+
-            box('角色印象',rows(p.impression))+box('外貌特徵',rows(p.appearance))+box('色彩設定',swatches(p)+'<p class="ref-color-note">※ 色票僅供參考</p>')+box('細節設定','<p class="ref-direction-note">左右方向皆以他人正面視角為準。</p>'+rows(p.details)+piercingImage(id))+
+            personBox(id,'角色印象',rows(p.impression))+personBox(id,'外貌特徵',rows(p.appearance))+personBox(id,'色彩設定',swatches(p)+'<p class="ref-color-note">※ 色票僅供參考</p>')+personBox(id,'細節設定','<p class="ref-direction-note">左右方向皆以他人正面視角為準。</p>'+rows(p.details)+piercingImage(id))+
             '<div class="ref-link-row">'+link(id,'FILES ↗')+(albumLinks?link('album-'+id,'ALBUM ↗'):'')+link('ref-outfits-'+id,'Outfits ↗')+copyButton(commissionRoute(id,[]),'複製人設連結')+'</div></article>';
     }
     // 原創剪影；身高依相同的 cm 刻度等比例呈現，身形僅為參考。
@@ -91,15 +94,16 @@
 
     function heightChart() {
         return '<section class="ref-box ref-height ref-height-photo"><h3>身高比較</h3><div class="ref-height-body">'+
-            '<figure class="ref-height-figure" hidden><button type="button" class="ref-height-picture" data-height-image aria-label="放大身高比較圖"><img decoding="async" data-src="'+heightImagePath+'" alt="CAIO 188 cm 與 DO HWAN 174 cm 的身高比較圖"></button>'+
+            '<figure class="ref-height-figure"><button type="button" class="ref-height-picture is-pending" data-height-image aria-label="放大身高比較圖"><img decoding="async" data-src="'+heightImagePath+'" alt="CAIO 188 cm 與 DO HWAN 174 cm 的身高比較圖"></button>'+
             '<figcaption><a href="'+heightSource+'" target="_blank" rel="noopener noreferrer">© HowHeight</a></figcaption></figure>'+
-            '<div class="ref-height-fallback">'+heightChartFallback()+'</div>'+
-            '<div class="ref-height-values" hidden><div><b>CAIO</b><span>188 cm · 78 kg</span></div><div><b>DO HWAN</b><span>174 cm · 56 kg</span></div></div>'+
-            '<p class="ref-height-caption ref-height-photo-caption" hidden>身高差 14 cm · 體型僅供參考</p></div></section>';
+            '<div class="ref-height-fallback" hidden>'+heightChartFallback()+'</div>'+
+            '<div class="ref-height-values"><div><b>CAIO</b><span>188 cm · 78 kg</span></div><div><b>DO HWAN</b><span>174 cm · 56 kg</span></div></div>'+
+            '<p class="ref-height-caption ref-height-photo-caption">身高差 14 cm · 體型僅供參考</p></div></section>';
     }
     function updateHeightImage(img,available) {
         const section=img.closest('.ref-height-photo');
         if(!section)return;
+        img.parentElement.classList.remove('is-pending');
         section.querySelector('.ref-height-figure').hidden=!available;
         section.querySelector('.ref-height-fallback').hidden=available;
         section.querySelector('.ref-height-values').hidden=!available;
@@ -278,7 +282,8 @@
     main.addEventListener('click',e=>{
         const b=e.target.closest('button');if(!b)return;
         const d=b.dataset;
-        if(d.refPerson)selectPerson(b);
+        if(d.collapse){const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(open));b.querySelector('span').textContent=open?'⌃':'⌄';b.closest('.ref-box').querySelector('.ref-box-body').hidden=!open;if(open)collapsed.delete(d.collapse);else collapsed.add(d.collapse);}
+        else if(d.refPerson)selectPerson(b);
         else if(d.heightImage!==undefined)showImage([{path:heightImagePath,credit:'© HowHeight',alt:'CAIO 與 DO HWAN 身高比較圖'}],false,b);
         else if(d.go)api.onNavigate?.(d.go);
         else if(d.copyRoute)copyFeedback(b,publicLink(d.copyRoute));
