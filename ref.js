@@ -1,4 +1,4 @@
-/* CD.zip V20 — 人設卡、服裝與約稿連結
+/* CD.zip V21 — 人設卡、服裝與約稿連結
    新增服裝：在 outfits 增加一筆，id 不重複，pair 相同表示配對。
    每一 part 是一件搭配單品；同一 part 的 images 是同件的差分。
    圖片放在 images/outfits/caio/ 或 images/outfits/dohwan/。
@@ -63,7 +63,7 @@
     function profileCard(id,albumLinks=true) {
         const p=people[id];
         return '<article class="ref-person" data-person="'+id+'"><div class="ref-person-hero"><figure><button class="ref-portrait" type="button" data-portrait="'+id+'" aria-label="查看'+name(id)+'證件照"><img src="'+p.portrait+'" alt="'+esc(p.local)+'證件照"></button><figcaption>© 馒头就咸菜</figcaption></figure><div><h2>'+p.full+'</h2><p class="ref-local">'+p.local+'<span lang="ko">'+p.ko+'</span></p><dl><dt>年齡</dt><dd data-age="'+p.birth+'">'+age(p.birth)+' 歲</dd><dt>生日</dt><dd>'+p.birth.replaceAll('-','.')+'</dd><dt>身高</dt><dd>'+p.height+' cm</dd><dt>國籍</dt><dd>'+p.nation+'</dd><dt>MBTI</dt><dd>'+p.mbti+'</dd><dt>屬性</dt><dd>'+p.role+'</dd></dl></div></div>'+
-            box('角色印象',rows(p.impression))+box('外貌特徵',rows(p.appearance))+box('色彩設定',swatches(p)+'<p class="ref-color-note">※ 色票僅供參考，可依畫風及光影適度調整。</p>')+box('細節設定','<p class="ref-direction-note">左右方向皆以他人正面視角為準。</p>'+rows(p.details)+piercingImage(id))+
+            box('角色印象',rows(p.impression))+box('外貌特徵',rows(p.appearance))+box('色彩設定',swatches(p)+'<p class="ref-color-note">※ 色票僅供參考</p>')+box('細節設定','<p class="ref-direction-note">左右方向皆以他人正面視角為準。</p>'+rows(p.details)+piercingImage(id))+
             '<div class="ref-link-row">'+link(id,'FILES ↗')+(albumLinks?link('album-'+id,'ALBUM ↗'):'')+link('ref-outfits-'+id,'Outfits ↗')+copyButton(commissionRoute(id,[]),'複製人設連結')+'</div></article>';
     }
     // 原創剪影；身高依相同的 cm 刻度等比例呈現，身形僅為參考。
@@ -148,6 +148,7 @@
     function selectPerson(button) {
         if(!button||!people[button.dataset.refPerson])return;
         const docked=refPanel.classList.contains('ref-switch-docked');
+        if(menuOpen&&mobile.matches)setMenu(false);
         activePerson=button.dataset.refPerson;
         syncPersonSwitch(docked);
     }
@@ -159,6 +160,8 @@
     function setMenu(open) {
         menuOpen=open; layout.classList.toggle('menu-open',open); menu.setAttribute('aria-expanded',String(open));
         sidebar.inert=!open; sidebar.setAttribute('aria-hidden',String(!open)); backdrop.hidden=!(open&&mobile.matches);
+        // 手機側欄開啟時，不讓點擊或鍵盤操作穿透至底下的分類按鍵。
+        main.inert=open&&mobile.matches;
     }
     menu.addEventListener('click',()=>setMenu(!menuOpen));
     backdrop.addEventListener('click',()=>{setMenu(false);menu.focus({preventScroll:true});});
