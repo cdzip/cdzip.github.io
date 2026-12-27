@@ -1215,3 +1215,26 @@ a.retro-key:active, button.retro-key:active { transform:translate(1px,1px); box-
     }
     .ref-layout.menu-open>#ref-backdrop {height:100%;margin:0;touch-action:pan-y}
 }
+
+/* V22 */
+.ref-height-picture.is-pending {aspect-ratio:4/3;background:#F2F5F9;pointer-events:none}
+.ref-height-picture.is-pending img {visibility:hidden}
+#content .ref-collapsible>h3 {padding:0;border-bottom:0}
+.ref-collapse {display:flex;align-items:center;justify-content:space-between;width:100%;padding:10px 13px;border:0;background:#E7EDF3;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ref-collapse[aria-expanded=true] {border-bottom:1px solid #D2DDE6}
+.ref-collapse span {color:#536779;font-size:18px}
+#hidden-desktop[hidden] {display:none!important}
+#hidden-desktop {position:fixed;inset:0;z-index:9999;background:#fff;display:flex;flex-direction:column;overflow:hidden;color:#3B3B3F;animation:desktop-in .28s ease both}
+.desktop-active {overflow:hidden}
+.desktop-file {position:absolute;top:calc(18px + env(safe-area-inset-top));left:18px;z-index:1;display:grid;justify-items:center;gap:5px;background:transparent;border:0;color:inherit;font:inherit;cursor:pointer}
+.desktop-wallpaper {flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 20px 20px;gap:12px}
+.desktop-wallpaper img {max-width:min(85vw,650px);max-height:65%;object-fit:contain}
+.desktop-wallpaper p {color:#536779;margin:0}
+.desktop-taskbar {display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#E7EDF3;border-top:1px solid #718399;padding:10px 12px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -2px 0 #B1C7D6;font-size:12px}
+.desktop-return {border:1px solid #718399;border-radius:4px;background:#F2F5F9;color:inherit;box-shadow:2px 2px #B1C7D6;padding:6px 10px;cursor:pointer;font:inherit}
+.desktop-clocks {display:flex;gap:14px;margin-left:auto;text-align:center;font-variant-numeric:tabular-nums}
+.desktop-clocks div {display:grid;gap:3px}.desktop-clocks time {font-size:11px}
+.desktop-closing {animation:desktop-out .28s ease both;pointer-events:none}.desktop-reopening {animation:desktop-in .28s ease both}.desktop-leaving {animation:desktop-out .28s ease both}
+@keyframes desktop-out {to{opacity:0;transform:scale(.85)}}@keyframes desktop-in {from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+@media(max-width:600px){.desktop-clocks{width:100%;justify-content:space-between;margin:0}.desktop-wallpaper img{max-height:60%}}
+@media(prefers-reduced-motion:reduce){#hidden-desktop,.desktop-closing,.desktop-reopening,.desktop-leaving{animation:none}}
