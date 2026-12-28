@@ -39,7 +39,7 @@
 .st-event:before{content:"";position:absolute;width:9px;height:9px;background:var(--st-category);border:1px solid #778897;border-radius:50%;left:-18px;top:13px}
 .st-event-meta{display:flex;align-items:center;gap:8px;font-size:11px;color:#66788a}
 .st-chip{font-weight:700;font-size:10px;display:inline-flex;align-items:center;gap:4px}
-.st-chip:before{content:"";background:var(--st-category);width:7px;height:7px;border-radius:50%;border:1px solid #778897}
+
 #story-panel .st-title-link{display:block;text-align:left;padding:4px 0;border:0;background:none;font-weight:700;font-size:14px;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:#a1b5c5;text-underline-offset:3px}
 .st-event-title{display:block;font-size:14px;font-weight:700;margin-top:3px}
 .st-event p{font-size:12px;margin:4px 0 0;color:#65798b;line-height:1.6}
@@ -196,9 +196,21 @@
 #story-panel .st-volume>summary small{margin-left:auto;font-size:var(--st-small);font-weight:400;color:#718399}
 #story-panel .st-reader[data-font=sans] .st-prose{font-family:'Noto Sans TC','Noto Sans KR',sans-serif}
 #story-panel .st-reader[data-font=serif] .st-prose{font-family:'Noto Serif TC','Songti TC','Noto Sans KR',serif}
-#story-panel .st-reader[data-font=round] .st-prose,#story-panel .st-reader .st-chat{font-family:'M PLUS Rounded 1c','Noto Sans TC','Jua',sans-serif}
+#story-panel .st-reader[data-font=round] .st-prose{font-family:'M PLUS Rounded 1c','Noto Sans TC','Jua',sans-serif}
 #story-panel .st-reader-title h2{font-family:'Noto Serif TC','Songti TC',serif}
 html[lang=zh-CN] #story-panel .st-reader[data-font=sans] .st-prose{font-family:'Noto Sans SC','Noto Sans KR',sans-serif}
 html[lang=zh-CN] #story-panel .st-reader[data-font=serif] .st-prose,html[lang=zh-CN] #story-panel .st-reader-title h2{font-family:'Noto Serif SC','Songti SC',serif}
-html[lang=zh-CN] #story-panel .st-reader .st-chat,html[lang=zh-CN] #story-panel .st-reader[data-font=round] .st-prose{font-family:'M PLUS Rounded 1c','Noto Sans SC','Jua',sans-serif}
+html[lang=zh-CN] #story-panel .st-reader[data-font=round] .st-prose{font-family:'M PLUS Rounded 1c','Noto Sans SC','Jua',sans-serif}
 @media(max-width:650px){#content #story-panel{--st-body:12px;--st-small:10px;--st-sub:14px;--st-section:16px}#content #story-panel .st-heading h2{font-size:20px}}
+
+/* V29.3 — 訊息內文跟隨 Aa；標題、帳號及時間保留原介面字型。 */
+#story-panel .st-reader .st-chat { font-family:inherit; font-weight:inherit; }
+#story-panel .st-reader .st-chat .st-bubble,
+#story-panel .st-reader .st-chat .st-original,
+#story-panel .st-reader .st-chat .st-translation { font-family:inherit; font-weight:inherit; }
+#story-panel .st-reader .st-chat header,
+#story-panel .st-reader .st-chat .st-account,
+#story-panel .st-reader .st-chat time { font-family:'M PLUS Rounded 1c','Noto Sans TC','Jua',sans-serif; }
+html[lang=zh-CN] #story-panel .st-reader .st-chat header,
+html[lang=zh-CN] #story-panel .st-reader .st-chat .st-account,
+html[lang=zh-CN] #story-panel .st-reader .st-chat time { font-family:'M PLUS Rounded 1c','Noto Sans SC','Jua',sans-serif; }
