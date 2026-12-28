@@ -145,3 +145,36 @@
 @media(max-width:650px){#content #story-panel .st-reader .st-prose{--st-base:12px}.st-sidebar{width:0;transition:width .3s ease,opacity .22s,visibility .3s}.st-open .st-sidebar{width:var(--st-side)}}
 @keyframes st-open-reader{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:no-preference){.st-reader{animation:st-open-reader .24s ease-out}}
 .address-bar #script-toggle{font-size:12px;min-width:25px;flex:0 0 25px;height:27px;padding:0;border:1px solid #718399;border-radius:4px;background:#e7edf3;color:#53677d}.archive-chrome.compact .address-bar #script-toggle{font-size:12px}html[lang=zh-CN] body{font-family:'M PLUS Rounded 1c','Noto Sans SC','Jua',sans-serif}
+
+/* V28.1: compact timeline and reader; override shared paragraph styles. */
+#content #story-panel .st-event p{font-size:13px;line-height:1.6;margin:4px 0 0;color:#718399;font-weight:400;text-align:left}
+#content #story-panel .st-event-title{font-size:15px;line-height:1.4;margin-top:3px}
+#story-panel .st-year{margin-bottom:8px}
+#story-panel .st-year-tab{font-size:18px;padding:3px 12px}
+#story-panel .st-month{margin-top:6px;margin-bottom:0}
+#story-panel .st-month>summary{font-size:14px;padding:4px 8px}
+#story-panel .st-days{padding:5px 0 0 4px}
+#story-panel .st-day-items{padding-bottom:0}
+#story-panel .st-event{padding:4px 0 12px}
+#story-panel .st-event:before{top:10px}
+#story-panel .st-chip{font-size:11px}
+#story-panel .st-file-bar{padding:3px 7px}
+#story-panel .st-file-body{padding:5px 9px;line-height:1.4}
+#story-panel .st-file-body strong,#story-panel .st-chapter strong{font-size:15px}
+#story-panel .st-chapter{padding:7px 10px;gap:7px}
+#story-panel .st-volume{margin-bottom:12px}
+#content #story-panel .st-reader .st-prose{line-height:1.75}
+#content #story-panel .st-reader .st-paragraph{margin:0 0 8px;line-height:1.75}
+#story-panel .st-reader-title{margin-bottom:16px}
+#story-panel .st-scene{margin:12px 0}
+#story-panel .st-chat-body{gap:10px}
+#story-panel .st-chat{margin:10px auto 12px}
+@media(max-width:650px){
+ #content #story-panel .st-event p{font-size:12px}
+ #content #story-panel .st-event-title,#story-panel .st-file-body strong,#story-panel .st-chapter strong{font-size:14px}
+ #story-panel .st-year-tab{font-size:16px}
+ #story-panel .st-month>summary{font-size:13px}
+ #story-panel .st-chip{font-size:10px}
+ #story-panel .st-date{font-size:11px}
+ #story-panel .st-tree button{font-size:12px!important}
+}
