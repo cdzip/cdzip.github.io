@@ -1,68 +1,21 @@
-/* CD.zip — ALBUM
-   新增稿件：在下方資料表加入一行。
-   category: couple / animal / caio / dohwan
-   image: 檔名（包含副檔名，大小寫需相同）
-   artist: 繪師名字；note: 選填備註
-   pair: 同一組單人稿使用相同編號；variants: 同稿其他版本的檔名
-   所有圖片放在 images/album/分類名稱/ 裡。
-*/
+/* CD.zip — ALBUM：瀏覽、篩選、瀑布流與預覽。作品資料位於 album-data.js。 */
 (() => {
     'use strict';
 
-    const works = [
-        {category:'couple', image:'couple-001.JPG', artist:'白昼花火'},
-        {category:'couple', image:'couple-002.JPG', artist:'Boom'},
-        {category:'couple', image:'couple-003.JPG', artist:'Boom'},
-        {category:'couple', image:'couple-004.JPG', artist:'Anorak'},
-        {category:'couple', image:'couple-005.JPG', artist:'在学心眼子', variants:['couple-005-v2.JPG']},
-        {category:'couple', image:'couple-006.JPG', artist:'孙笑川_12139'},
-        {category:'couple', image:'couple-007.JPG', artist:'定海神针针', variants:['couple-007-v2.JPG']},
-        {category:'couple', image:'couple-008.PNG', artist:'環たまき'},
-        {category:'couple', image:'couple-009.PNG', artist:'双面小猫'},
-        {category:'couple', image:'couple-010.JPG', artist:'change-', aliases:{'couple-010.JPG':['couple-0010.JPG']}},
-        {category:'couple', image:'couple-011.JPG', artist:'盆子'},
-        {category:'couple', image:'couple-012.JPG', artist:'气泡水加冰'},
-        {category:'couple', image:'couple-013.JPG', artist:'', variants:['couple-013-v2.JPG']},
-        {category:'animal', image:'animal-001.PNG', artist:'阿启启', variants:['animal-001-v2.PNG']},
-        {category:'animal', image:'animal-002.PNG', artist:'阿启启'},
-        {category:'animal', image:'animal-003.JPG', artist:'美乃滋芥末大勞贖'},
-        {category:'caio', image:'caio-001.JPG', artist:'丁戰', pair:'001'},
-        {category:'dohwan', image:'dohwan-001.JPG', artist:'丁戰', pair:'001'},
-        {category:'caio', image:'caio-002.JPG', artist:'馒头就咸菜', pair:'002'},
-        {category:'dohwan', image:'dohwan-002.JPG', artist:'馒头就咸菜', pair:'002'},
-        {category:'caio', image:'caio-003.JPG', artist:'馒头就咸菜', pair:'003'},
-        {category:'dohwan', image:'dohwan-003.JPG', artist:'馒头就咸菜', pair:'003'},
-        {category:'caio', image:'caio-004.JPG', artist:'', pair:'004'},
-        {category:'dohwan', image:'dohwan-004.PNG', artist:'', pair:'004'},
-        {category:'caio', image:'caio-005.JPG', artist:'change-', pair:'005'},
-        {category:'dohwan', image:'dohwan-005.jpg', artist:'change-', pair:'005'},
-        {category:'caio', image:'caio-006.WEBP', artist:'私人請柬', pair:'006'},
-        {category:'dohwan', image:'dohwan-006.WEBP', artist:'私人請柬', pair:'006'},
-        {category:'caio', image:'caio-007.PNG', artist:'白日青', pair:'007'},
-        {category:'dohwan', image:'dohwan-007.PNG', artist:'白日青', pair:'007'},
-        {category:'caio', image:'caio-008.PNG', artist:'十円', pair:'008'},
-        {category:'dohwan', image:'dohwan-008.PNG', artist:'十円', pair:'008'},
-        {category:'caio', image:'caio-009.JPG', artist:'環たまき', pair:'009'},
-        {category:'dohwan', image:'dohwan-009.JPG', artist:'環たまき', pair:'009'},
-        {category:'caio', image:'caio-010.JPG', artist:'赵老川', pair:'010'},
-        {category:'dohwan', image:'dohwan-010.JPG', artist:'赵老川', pair:'010'},
-        {category:'caio', image:'caio-011.JPG', artist:'气泡水加冰'},
-        {category:'caio', image:'caio-012.jpg', artist:'样样困大告'},
-        {category:'caio', image:'caio-013.JPG', artist:'三次方W'},
-        {category:'dohwan', image:'dohwan-011.JPG', artist:'斯克福特'},
-        // 範例：{category:'couple', image:'couple-014.JPG', artist:'繪師', note:'備註'},
-    ];
+    const works = window.CDAlbumData;
+    if (!Array.isArray(works)) return;
 
-    const panel = document.querySelector('.album-panel');
+    const panel = document.querySelector('[data-panel="album"]');
     const layout = document.querySelector('#album-layout');
     const sidebar = document.querySelector('#album-sidebar');
     const menu = document.querySelector('#album-menu');
     const backdrop = document.querySelector('#album-backdrop');
     const grid = document.querySelector('#album-grid');
     const empty = document.querySelector('#album-empty');
+    const artistSelect = document.querySelector('#album-artist-filter');
     const categories = [...panel.querySelectorAll('[data-album-category]')];
     const mobile = matchMedia('(max-width:650px)');
-    let category = 'all', visibleWorks = [], groups = [], frame = 0;
+    let category = 'all', artistFilter = 'all', visibleWorks = [], groups = [], frame = 0;
     let menuOpen = !mobile.matches;
     const viewer = document.querySelector('#album-viewer');
     const viewerImg = document.querySelector('#album-viewer-image');
@@ -90,6 +43,30 @@
         if (action) b.addEventListener('click', action);
         return b;
     }
+
+    // 選項從全相簿取得，不因分類或繁簡切換而改變原始署名。
+    const artistOf = work => String(work.artist || '').trim();
+    const artistKey = work => artistOf(work) ? 'artist:' + artistOf(work) : 'unknown';
+    const artistNames = [...new Set(works.map(artistOf).filter(Boolean))]
+        .sort((a,b) => a.localeCompare(b,'zh-Hant',{numeric:true,sensitivity:'base'}));
+    for (const name of artistNames) {
+        const option = element('option', '', name);
+        option.value = 'artist:' + name;
+        option.setAttribute('data-album-artist-name','');
+        artistSelect.append(option);
+    }
+    if (works.some(work => !artistOf(work))) {
+        const option = element('option', '', '未標記繪師');
+        option.value = 'unknown';
+        artistSelect.append(option);
+    }
+    artistSelect.value = artistFilter;
+    artistSelect.addEventListener('change', () => {
+        artistFilter = artistSelect.value;
+        if (mobile.matches && menuOpen) setMenu(false);
+        render();
+        scrollToAlbumTop();
+    });
 
     // 只在 ALBUM 加上顯示用水印；原始圖片檔不修改。
     function addWatermark(target) {
@@ -175,10 +152,10 @@
     // 整次網頁瀏覽維持同一份順序，切換分類只篩選、不重新洗牌。
     const shuffledUnits = buildShuffledUnits();
     function groupWorks() {
-        if (category === 'all') return shuffledUnits;
-        return shuffledUnits
-            .map(unit => unit.filter(work => work.category === category))
-            .filter(unit => unit.length > 0);
+        return shuffledUnits.map(unit => unit.filter(work =>
+            (category === 'all' || work.category === category) &&
+            (artistFilter === 'all' || artistKey(work) === artistFilter)
+        )).filter(unit => unit.length > 0);
     }
 
     function makeDots(container, count, current) {
@@ -235,14 +212,16 @@
         for (const unit of groups) {
             const cards=[...unit.children];
             let first=heights.indexOf(Math.min(...heights));
+            if(cards.length===2) {
+                // 優先選目前較短的相鄰兩欄，固定 CAIO 左、DO HWAN 右。
+                first=0;
+                for(let c=1;c<cols-1;c++) {
+                    if(heights[c]+heights[c+1]<heights[first]+heights[first+1]) first=c;
+                }
+            }
             for(let i=0;i<cards.length;i++) {
                 const card=cards[i];
-                let c=heights.indexOf(Math.min(...heights));
-                if(i===1){
-                    const neighbors=[first-1,first+1].filter(n=>n>=0&&n<cols);
-                    c=neighbors.sort((a,b)=>heights[a]-heights[b])[0];
-                } else if(cards.length===2 && first<cols-1 && heights[first+1]===heights[first]) c=first;
-                if(i===0) first=c;
+                const c=cards.length===2?first+i:heights.indexOf(Math.min(...heights));
                 card.style.width=colWidth+'px';
                 card.style.transform=`translate(${c*(colWidth+gap)}px,${heights[c]}px)`;
                 heights[c]+=card.offsetHeight+gap;
@@ -266,6 +245,7 @@
         grid.replaceChildren(...groups);
         if(observer) groups.forEach(el=>[...el.children].forEach(c=>observer.observe(c)));
         empty.hidden=groups.length>0;
+        empty.textContent=artistFilter==='all'?'這個分類還沒有稿件。':'此分類沒有符合的稿件。';
         if (!groups.length) grid.style.height='0px';
         scheduleLayout();
     }
@@ -276,6 +256,9 @@
         if(mobile.matches) setMenu(false);
         render();
     }
+    function scrollToAlbumTop() {
+        requestAnimationFrame(()=>document.querySelector('.archive').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+    }
     categories.forEach(b=>b.addEventListener('click',()=>{
         const cat=b.dataset.albumCategory;
         if(mobile.matches) { setMenu(false); menu.focus({preventScroll:true}); }
@@ -283,7 +266,7 @@
             if(window.CDAlbum.onNavigate) window.CDAlbum.onNavigate(cat);
             else show(cat);
         }
-        requestAnimationFrame(()=>document.querySelector('.archive').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));
+        scrollToAlbumTop();
     }));
 
     // 放大後依照目前分類與排序逐張瀏覽，包含同稿的其他版本。
@@ -353,7 +336,14 @@
         touchStart=null;
     },{passive:true});
     window.CDAlbum={show,onNavigate:null,openWork(name) {
-        const work=visibleWorks.find(w=>filesOf(w).some(f=>f.toLowerCase()===String(name).toLowerCase())||w.image.split('.')[0]===name);
+        const matches = w => filesOf(w).some(f=>f.toLowerCase()===String(name).toLowerCase())||w.image.split('.')[0]===name;
+        let work=visibleWorks.find(matches);
+        if(!work && artistFilter!=='all' && works.some(w=>matches(w)&&(category==='all'||w.category===category))) {
+            artistFilter='all';
+            artistSelect.value='all';
+            render();
+            work=visibleWorks.find(matches);
+        }
         if(work&&!viewer.open) {openViewer(work,0); const idx=filesOf(work).findIndex(f=>f.toLowerCase()===String(name).toLowerCase()); if(idx>0){viewerItems[viewerIndex].variant=idx;updateViewer();}}
     }};
 })();

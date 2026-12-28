@@ -18,9 +18,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Jua&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
 
     <!-- 網站樣式 -->
-    <link rel="stylesheet" href="css/style.css?v=29.2">
+    <link rel="stylesheet" href="css/style.css?v=29.3">
     <link rel="stylesheet" href="css/refinement.css?v=26.1">
-    <link rel="stylesheet" href="css/story.css?v=29.2">
+    <link rel="stylesheet" href="css/story.css?v=29.3">
     <link rel="stylesheet" href="css/desktop.css?v=29.2">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&amp;family=Noto+Serif+SC:wght@400;700&amp;family=Noto+Sans+KR:wght@400;700&amp;display=swap" rel="stylesheet">
 </head>
@@ -153,6 +153,11 @@
                         <button id="album-menu" type="button" class="album-menu-button" aria-label="開啟或收合稿件分類" aria-controls="album-sidebar" aria-expanded="false">
                             <span></span><span></span><span></span>
                         </button>
+                        <div class="album-artist-control">
+                            <select id="album-artist-filter" aria-label="篩選繪師">
+                                <option value="all">所有繪師</option>
+                            </select>
+                        </div>
                     </div>
                     <div class="album-layout" id="album-layout">
                         <aside id="album-sidebar" class="album-sidebar" aria-label="稿件分類">
@@ -232,7 +237,8 @@
             <div class="ref-viewer-stage"><img id="ref-viewer-image" alt=""></div><div id="ref-viewer-dots" class="album-viewer-dots"></div>
         </div>
     </dialog>
-    <script src="album.js?v=23"></script>
+    <script src="album-data.js?v=29.3"></script>
+    <script src="album.js?v=29.3"></script>
     <script src="ref.js?v=29"></script>
     <script src="schedule.js?v=29"></script>
     <script src="residence.js?v=26"></script>
@@ -674,7 +680,7 @@
 <dialog class="desktop-app-dialog" id="desktop-app-dialog"><div class="desktop-app-shell"><header><b tabindex="-1" autofocus></b><button type="button" data-desktop-app-close aria-label="關閉視窗" class="retro-key"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg></button></header><div class="desktop-app-content"></div></div></dialog>
 <dialog class="desktop-pet-dialog" id="desktop-pet-dialog"><div class="desktop-pet-mobile"></div></dialog>
 <script src="desktop.js?v=29.2"></script>
-<script src="script-language.js?v=29"></script>
+<script src="script-language.js?v=29.3"></script>
 </body>
 
 </html>
