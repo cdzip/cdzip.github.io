@@ -17,6 +17,7 @@
     <!-- 網站樣式 -->
     <link rel="stylesheet" href="css/style.css?v=25">
     <link rel="stylesheet" href="css/refinement.css?v=26.1">
+    <link rel="stylesheet" href="css/story.css?v=27">
 </head>
 
 <body>
@@ -140,7 +141,7 @@
                 <footer class="profile-footer"><div class="end-file"><span aria-hidden="true">🐾</span> END OF FILE <span aria-hidden="true">🐾</span></div><div class="person-nav"><button class="person-switch prev-person" data-page="caio">‹ CAIO</button></div></footer></section>
                 <section data-panel="training" class="schedule-panel schedule-training" hidden><div class="profile-top"><button class="profile-back" data-page="files">← FILES</button></div><div id="training-schedule"></div></section>
                 <section data-panel="timetable" class="schedule-panel schedule-timetable" hidden><div class="profile-top"><button class="profile-back" data-page="files">← FILES</button></div><div id="timetable-schedule"></div></section>
-                <section data-panel="story" hidden><h2>STORY</h2><p>故事準備中...</p></section>
+                <section id="story-panel" data-panel="story" hidden></section>
                 <section data-panel="album" class="album-panel" hidden>
                     <div class="album-toolbar">
                         <button id="album-menu" type="button" class="album-menu-button" aria-label="開啟或收合稿件分類" aria-controls="album-sidebar" aria-expanded="false">
@@ -229,6 +230,8 @@
     <script src="ref.js?v=26"></script>
     <script src="schedule.js?v=24"></script>
     <script src="residence.js?v=26"></script>
+    <script src="story-data.js?v=27"></script>
+    <script src="story.js?v=27"></script>
     <!-- 開場關閉動畫 -->
     <script>
         const closeButton = document.querySelector('.window-close');
@@ -408,7 +411,7 @@
         }
         function updateProfileTop() {
             const key=pageKey(historyPages[cursor]);
-            const isProfile=['caio','dohwan','training','timetable'].includes(key)||key.startsWith('ref');
+            const isProfile=['caio','dohwan','training','timetable'].includes(key)||key.startsWith('ref')||key==='story';
             profileTopButton.hidden = !isProfile || document.querySelector('.archive').getBoundingClientRect().top > -240;
         }
         profileTopButton.addEventListener('click',scrollToProfileTop);
@@ -419,19 +422,22 @@
             const albumPage = page === 'album' || page.startsWith('album-');
             const refPage = page === 'ref' || page.startsWith('ref-');
             const panelName = albumPage ? 'album' : refPage ? 'ref' : page;
+            if(page!=='story') window.CDStory?.leave();
             document.querySelectorAll('[data-panel]').forEach(panel => { panel.hidden = panel.dataset.panel !== panelName; });
             document.querySelectorAll('.tabs button').forEach(button => {
                 button.setAttribute('aria-pressed', String(button.dataset.page === (['caio','dohwan','training','timetable'].includes(page) ? 'files' : panelName)));
             });
             document.querySelector('.archive').classList.toggle('showing-album', albumPage||refPage);
             document.querySelector('.archive').classList.toggle('showing-ref', refPage);
+            document.querySelector('.archive').classList.toggle('showing-story',page==='story');
+            if(page==='story') window.CDStory?.show(query);
             if (albumPage && window.CDAlbum) {
                 window.CDAlbum.show(page === 'album' ? 'all' : page.slice(6));
                 if(query.has('work')) requestAnimationFrame(()=>window.CDAlbum.openWork(query.get('work')));
             }
             if(refPage && window.CDRef) window.CDRef.show(page,query);
             if(window.CDSchedule) window.CDSchedule.show(page);
-            document.querySelector('#address').textContent = 'cd.zip/' + paths[page];
+            document.querySelector('#address').textContent = 'cd.zip/' + (page==='story' && window.CDStory ? window.CDStory.address(query):paths[page]);
             if(sync) syncRoute(route);
             back.disabled = cursor === 0;
             forward.disabled = cursor === historyPages.length - 1;
@@ -441,14 +447,16 @@
         }
         function navigatePage(route) {
             if (!Object.hasOwn(paths,pageKey(route))) return;
-            if(historyPages[cursor] === route) {syncRoute(route);return;}
+            if(historyPages[cursor] === route) {syncRoute(route);if(pageKey(route)==='story'&&!pageQuery(route).has('id'))scrollToProfileTop(true);return;}
             historyPages.splice(cursor + 1);
             historyPages.push(route);
             cursor++;
             showPage(route);
         }
         if (window.CDAlbum) window.CDAlbum.onNavigate = category => navigatePage(category === 'all' ? 'album' : 'album-' + category);
-        if (window.CDRef) window.CDRef.onNavigate = route => {navigatePage(route); if(!pageQuery(route).has('outfit')) requestAnimationFrame(()=>scrollToProfileTop(true));};
+        if (window.CDRef) window.CDRef.onNavigate = route => {navigatePage(route); if(pageKey(route)!=='story'&&!pageQuery(route).has('outfit')) requestAnimationFrame(()=>scrollToProfileTop(true));};
+        window.CDStory.onNavigate = route => {navigatePage(route); if(pageKey(route)!=='story')requestAnimationFrame(()=>scrollToProfileTop(true));};
+        window.CDStory.onHome = who => {navigatePage(who);requestAnimationFrame(()=>{const d=document.querySelector('.residence-section[data-residence='+who+']');if(d){d.open=true;d.scrollIntoView({block:'start',behavior:'instant'});}});};
         function updateAges() {
             const now=new Date();
             document.querySelectorAll('[data-age]').forEach(el=>{
@@ -482,9 +490,9 @@
         forward.addEventListener('click', () => { if (cursor < historyPages.length - 1) { const wasSchedule=['training','timetable'].includes(pageKey(historyPages[cursor])); showPage(historyPages[++cursor]); if(wasSchedule||['training','timetable'].includes(pageKey(historyPages[cursor]))) scrollToProfileTop(true); } });
         document.querySelector(".scroll-link").addEventListener("click",event=>{event.preventDefault();navigatePage("files");scrollToProfileTop();});
         const initialRoute=routeFromHash(location.hash);
-        if(initialRoute) {historyPages[0]=initialRoute; showPage(initialRoute,false); if(!pageQuery(initialRoute).has('outfit')) requestAnimationFrame(()=>scrollToProfileTop(true));}
+        if(initialRoute) {historyPages[0]=initialRoute; showPage(initialRoute,false); if(pageKey(initialRoute)!=='story'&&!pageQuery(initialRoute).has('outfit')) requestAnimationFrame(()=>scrollToProfileTop(true));}
         else showPage('files',false);
-        window.addEventListener('hashchange',()=>{const route=routeFromHash(location.hash);if(route){navigatePage(route);if(!pageQuery(route).has('outfit')) requestAnimationFrame(()=>scrollToProfileTop(true));}});
+        window.addEventListener('hashchange',()=>{const route=routeFromHash(location.hash);if(route){navigatePage(route);if(pageKey(route)!=='story'&&!pageQuery(route).has('outfit')) requestAnimationFrame(()=>scrollToProfileTop(true));}});
         document.querySelectorAll('.character-profile').forEach(panel => {
             panel.querySelector('.expand-all').addEventListener('click', () =>
                 panel.querySelectorAll('.profile-section').forEach(d => d.open = true));
