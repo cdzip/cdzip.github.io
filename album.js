@@ -29,7 +29,12 @@
     const label = {couple:'雙人',animal:'動物塑',caio:'CAIO',dohwan:'DO HWAN'};
     const filesOf = work => [work.image, ...(work.variants || [])];
     const creditOf = work => work.artist ? '© ' + work.artist : '© —';
-    const imagePath = (work, name) => 'images/album/' + work.category + '/' + encodeURIComponent(name);
+    const imagePath = (work, name) => {
+        const remote = work.sources?.[name];
+        if (typeof remote === 'string' && /^https:\/\/ik\.imagekit\.io\/cdzip\/cdzip\/[A-Za-z0-9_.-]+$/.test(remote)) return remote;
+        const local = Object.hasOwn(label, work.localCategory) ? work.localCategory : work.category;
+        return 'images/album/' + local + '/' + encodeURIComponent(name);
+    };
     function element(tag, className, text) {
         const el = document.createElement(tag);
         if (className) el.className = className;
@@ -87,7 +92,7 @@
     function loadImage(img, work, index) {
         const name = filesOf(work)[index];
         const alternatives = [name, ...(work.aliases?.[name] || [])];
-        const candidates = [...new Set(alternatives.flatMap(n => [n, n.replace(/\.[^.]+$/, x => x.toLowerCase()), n.replace(/\.[^.]+$/, x => x.toUpperCase())]))];
+        const candidates = work.sources?.[name] ? [name] : [...new Set(alternatives.flatMap(n => [n, n.replace(/\.[^.]+$/, x => x.toLowerCase()), n.replace(/\.[^.]+$/, x => x.toUpperCase())]))];
         let i = 0;
         img.classList.remove('is-missing');
         img.classList.add('is-loading');
