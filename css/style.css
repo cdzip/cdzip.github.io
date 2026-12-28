@@ -1413,23 +1413,44 @@ a.retro-key:active, button.retro-key:active { transform:translate(1px,1px); box-
 /* V29.2 – a single text autosizing policy. Native page/pinch zoom remains enabled. */
 html {-webkit-text-size-adjust:100%;text-size-adjust:100%}
 
-/* V29.3 — ALBUM 繪師篩選；獨立於 REF／STORY 選單。 */
-[data-panel="album"] > .album-toolbar {
-    width:auto;
-    margin-right:9px;
-    justify-content:space-between;
-    gap:8px;
+/* V29.4 — ALBUM 篩選移至側欄，吸頂只保留右側陰影。 */
+.archive.showing-album .archive-chrome.is-pinned {
+    box-shadow:6px 0 0 var(--secondary);
 }
-[data-panel="album"] > .album-toolbar .album-menu-button { flex:none; }
-.album-artist-control { min-width:0; display:flex; align-items:center; max-width:calc(100% - 44px); }
+#album-sidebar .album-artist-control {
+    min-width:0;
+    display:grid;
+    gap:6px;
+    margin:12px 4px 0;
+    padding-top:10px;
+    border-top:1px solid #A6B9C8;
+}
+#album-sidebar .album-artist-control label {
+    color:#536E84; font-size:var(--profile-copy,13px); font-weight:700;
+}
 #album-artist-filter {
+    display:block; min-width:0; width:100%; max-width:100%;
     font-family:inherit; font-size:var(--profile-copy,13px); line-height:1.4;
-    color:#3B3B3F; background:#E7EDF3;
+    color:#3B3B3F; background:#fff;
     border:1px solid #718399; border-radius:5px;
-    padding:4px 8px; min-height:32px; width:180px; max-width:100%;
-    box-shadow:2px 2px 0 #B1C7D6; cursor:pointer;
+    padding:4px 6px; min-height:32px;
+    text-overflow:ellipsis; cursor:pointer;
 }
 #album-artist-filter:focus-visible { outline:2px solid #536E84; outline-offset:2px; }
-@media(min-width:651px) {
-    #album-layout.menu-open .album-main { padding-top:50px; }
+@media(max-width:650px) {
+    /* 即使交叉篩選結果為空，側欄仍可撐開版面、完整操作。 */
+    #album-layout.menu-open {display:grid;grid-template-columns:minmax(0,1fr)}
+    #album-layout.menu-open>#album-sidebar,
+    #album-layout.menu-open>.album-main,
+    #album-layout.menu-open>#album-backdrop {grid-area:1 / 1}
+    #album-layout.menu-open>#album-sidebar {
+        position:relative;inset:auto;justify-self:start;align-self:stretch;
+        width:var(--sidebar-width);max-width:70%;opacity:1;
+        transition:none;pointer-events:auto;
+    }
+    #album-layout:not(.menu-open)>#album-sidebar {pointer-events:none;transition:none}
+    #album-layout.menu-open>#album-sidebar .album-sidebar-inner {
+        overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    }
+    #album-layout.menu-open>#album-backdrop {height:100%;margin:0;touch-action:pan-y pinch-zoom}
 }
