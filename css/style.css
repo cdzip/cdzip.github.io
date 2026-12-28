@@ -1213,7 +1213,7 @@ a.retro-key:active, button.retro-key:active { transform:translate(1px,1px); box-
         overscroll-behavior:contain;
         -webkit-overflow-scrolling:touch;
     }
-    .ref-layout.menu-open>#ref-backdrop {height:100%;margin:0;touch-action:pan-y}
+    .ref-layout.menu-open>#ref-backdrop {height:100%;margin:0;touch-action:pan-y pinch-zoom}
 }
 
 /* V22 */
@@ -1409,3 +1409,6 @@ a.retro-key:active, button.retro-key:active { transform:translate(1px,1px); box-
  .residence-room-picker button {font-size:11px;padding:5px 7px;}
 }
 @media(prefers-reduced-motion:reduce){.residence-room-fill {transition:none;}}
+
+/* V29.2 – a single text autosizing policy. Native page/pinch zoom remains enabled. */
+html {-webkit-text-size-adjust:100%;text-size-adjust:100%}

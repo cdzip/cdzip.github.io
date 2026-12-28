@@ -52,19 +52,11 @@
 .dp-dogs{display:flex;justify-content:center;align-items:flex-end;gap:4px}
 .dp-dog{display:grid;justify-items:center;min-width:0;max-width:100px;width:50%;padding:0;border:0;background:transparent;cursor:pointer;color:#4d6150;font:inherit;gap:1px}
 .dp-dog span{font-size:9px;font-weight:700;white-space:nowrap}
-.dp-dog-svg{width:100%;height:auto;max-height:95px;image-rendering:pixelated;overflow:visible;transform-origin:bottom center}
-.dp-dohwan .dp-dog-svg{width:85%}
 .dp-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
 .dp-actions button{display:flex;align-items:center;flex-direction:column;gap:3px;background:transparent;border:0;color:#536779;cursor:pointer;padding:0;min-width:0}
 .dp-actions button>span{display:grid;place-items:center;width:28px;height:28px;border:1px solid #7b8fa2;background:#f6f8fa;border-radius:50%;box-shadow:1px 2px #b1c7d6;font-size:15px;line-height:1}
 .dp-actions button:active>span,.dp-actions button[aria-pressed=true]>span{transform:translateY(1px);box-shadow:none;background:#c4d5df}
 .dp-actions small{white-space:nowrap;font-size:9px;line-height:1.2}
-.dp-panel[data-action=pat] .dp-dog-svg,.dp-panel[data-action=feed] .dp-dog-svg,.dp-panel[data-action=play] .dp-dog-svg{animation:dp-hop .48s ease-in-out 3}
-.dp-panel[data-action=feed] .dp-dohwan .dp-dog-svg{animation-delay:.13s}
-.dp-panel[data-action=hug] .dp-caio .dp-dog-svg{transform:translateX(7px) rotate(7deg)}
-.dp-panel[data-action=hug] .dp-dohwan .dp-dog-svg{transform:translateX(-7px) rotate(-7deg)}
-.dp-panel[data-action=sleep] .dp-dog-svg{transform:rotate(-9deg) scale(.90);opacity:.78}
-.dp-panel[data-action=wag] .dp-dog-svg{animation:dp-wag .45s ease-in-out 3}
 @keyframes dp-hop{50%{transform:translateY(-8px)}}@keyframes dp-wag{25%{transform:rotate(6deg)}75%{transform:rotate(-5deg)}}
 .desktop-app-dialog,.desktop-pet-dialog{padding:0;border:0;background:transparent;max-width:calc(100vw - 28px);max-height:calc(100dvh - 28px);overflow:auto;color:#3b3b3f}
 .desktop-app-dialog::backdrop,.desktop-pet-dialog::backdrop{background:rgba(44,56,66,.36)}
@@ -80,7 +72,6 @@
 .desktop-pet-dialog .dp-close{display:block}
 .desktop-pet-dialog .dp-screen{min-height:160px;padding:8px}
 .desktop-pet-dialog .dp-dog{max-width:122px}
-.desktop-pet-dialog .dp-dog-svg{max-height:120px}
 .desktop-pet-dialog .dp-actions button>span{width:38px;height:38px;font-size:20px}
 .desktop-pet-dialog .dp-actions small{font-size:11px}
 .cn-app{display:grid;grid-template-columns:minmax(155px,35%) minmax(0,1fr);min-height:330px;max-height:min(64vh,500px);color:#514834}
@@ -147,7 +138,6 @@
  #story-panel .st-year-tab{font-size:14px;white-space:normal}
 }
 @media(max-width:360px){.desktop-workspace{padding-left:9px;padding-right:9px;gap:8px}.desktop-clocks time{letter-spacing:-.4px}.desktop-agenda-body{grid-template-columns:1fr}.desktop-shortcuts{gap:7px}}
-@media(prefers-reduced-motion:reduce){.dp-dog-svg{animation:none!important}}
 /* V29.1: aligned widgets, focus handling and LCD sprites */
 #hidden-desktop .desktop-clocks{padding:0;gap:0;grid-template-rows:34px auto;text-align:left;align-self:stretch}
 #hidden-desktop .desktop-clocks::before{margin:0;padding:0 10px;display:flex;align-items:center;font-size:12px;line-height:1.2;box-sizing:border-box}
@@ -156,8 +146,89 @@
 .desktop-agenda-body{padding:0;gap:0}.desk-agenda-person{padding:9px 10px;text-align:left}.desk-agenda-person p{padding:3px 0}.desk-agenda-person>button{padding-top:0}.desk-agenda-event{padding-left:0;padding-right:0}.desk-agenda-event.active{padding-left:4px}
 .desktop-app-shell>header b:focus{outline:none}.desktop-app-shell .retro-key:focus:not(:focus-visible){outline:none}.desktop-app-shell .retro-key{-webkit-tap-highlight-color:transparent}
 .cn-heading{margin-top:12px;border-bottom:1px solid #e0d4b9;font-weight:700}.cn-check{position:relative;padding-left:20px}.cn-check::before{content:'○';position:absolute;left:0;color:#a68e55;font-size:15px}.cn-check.cn-done::before{content:'✓';color:#b69a43}.cn-note-item:focus:not(:focus-visible){outline:none}
-.dp-dog-svg{max-height:110px}.dp-closed-eyes{display:none}.dp-tail{transform-box:fill-box;transform-origin:right bottom}.dp-panel[data-action=wag] .dp-dog-svg{animation:none}.dp-panel[data-action=wag] .dp-tail,.dp-panel[data-action=pat] .dp-tail{animation:dp-tail-wag .25s steps(2,end) 6}.dp-panel[data-action=blink] .dp-eyes,.dp-panel[data-action=sleep] .dp-eyes,.dp-panel[data-action=pat] .dp-eyes{display:none}.dp-panel[data-action=blink] .dp-closed-eyes,.dp-panel[data-action=sleep] .dp-closed-eyes,.dp-panel[data-action=pat] .dp-closed-eyes{display:block}.dp-panel[data-action=nuzzle] .dp-caio .dp-dog-svg{animation:dp-nuzzle 1.8s steps(5,end)}.dp-panel[data-action=feed] .dp-mouth{animation:dp-chew .25s steps(2,end) 8}.dp-panel[data-action=sleep] .dp-dog-svg{transform:translateY(6px) scaleY(.65);opacity:1}.dp-panel[data-action=hug] .dp-caio .dp-dog-svg{transform:translateX(12px)}.dp-panel[data-action=hug] .dp-dohwan .dp-dog-svg{transform:translateX(-12px)}
-@keyframes dp-tail-wag{50%{transform:rotate(15deg)}}@keyframes dp-nuzzle{45%,70%{transform:translateX(13px) rotate(6deg)}}@keyframes dp-chew{50%{opacity:0}}
 #dog{touch-action:manipulation;-webkit-tap-highlight-color:transparent;isolation:isolate;overflow-anchor:none}#dog-emoji{display:grid;place-items:center;width:1.2em;height:1.2em;contain:layout style;transform:translateZ(0);backface-visibility:hidden}#dog-emoji>span{grid-area:1/1;visibility:hidden}#dog:not([data-heart]) .dog-face,#dog[data-heart=blue] .dog-blue,#dog[data-heart=gray] .dog-gray{visibility:visible}#dog .spark{opacity:0;will-change:transform,opacity;backface-visibility:hidden}#dog:focus:not(:focus-visible){outline:none}
 @media(max-width:750px),(max-width:900px) and (orientation:portrait){#hidden-desktop .desktop-clocks{grid-template-rows:30px auto}#hidden-desktop .desktop-clocks::before,.desktop-agenda>header{padding:0 7px;font-size:11px}.desktop-agenda>header{height:30px}#hidden-desktop .desktop-clocks>div,.desk-agenda-person{padding:7px;gap:4px}.desktop-agenda-body{grid-template-columns:repeat(2,minmax(0,1fr))}.desk-agenda-event time{white-space:normal}.desktop-pet-dialog .dp-dog-svg{max-height:125px}}
-@media(prefers-reduced-motion:reduce){.dp-tail,.dp-mouth{animation:none!important}}
+/* V29.2 – B is the original reference artwork, shown at its original proportions. */
+.dp-panel>header{min-height:36px;align-items:center}
+.dp-panel>header b:focus,.desktop-app-shell>header b:focus{outline:none}
+.desktop-app-shell>header{min-height:40px;align-items:center;gap:8px}
+.desktop-app-shell>header b{font-size:15px;line-height:1.3;letter-spacing:0;font-family:Arial,"Noto Sans TC",sans-serif}
+.desktop-app-shell .retro-key,.dp-panel .dp-close.retro-key{
+  position:relative;display:inline-grid;place-items:center;flex:0 0 23px;width:23px;height:23px;min-width:23px;padding:0;margin:0;line-height:1;
+  border:1px solid #3b3b3f;border-radius:4px;background:#e7edf3;color:#3b3b3f;box-shadow:1px 2px 0 #718399;
+  -webkit-tap-highlight-color:transparent;
+}
+.desktop-app-shell .retro-key svg,.dp-panel .dp-close svg{display:block;width:14px;height:14px;pointer-events:none;margin:0;padding:0}
+.dp-panel .dp-close.retro-key{display:none}
+.desktop-pet-dialog .dp-panel .dp-close.retro-key{display:inline-grid}
+.desktop-app-shell .retro-key:focus:not(:focus-visible),.dp-panel .dp-close:focus:not(:focus-visible){outline:none}
+.desktop-app-shell .retro-key:focus-visible,.dp-panel .dp-close:focus-visible{outline:2px solid #3b3b3f;outline-offset:3px}
+.dp-screen{background:#d3dfc5;padding:6px 5px 7px;min-height:0}
+.dp-screen:after{background:none}
+.dp-status{height:24px;line-height:24px;font-size:15px;margin-bottom:2px}
+.dp-dogs{display:grid;grid-template-columns:minmax(0,348fr) minmax(0,275fr);align-items:end;gap:6px;max-width:350px;margin:0 auto}
+.dp-dog{display:grid;justify-items:center;align-content:end;width:100%;max-width:none;gap:4px;min-width:0}
+.dp-dog>span:last-child{font-size:9px;font-weight:700;line-height:1.3}
+.dp-sprite{display:block;position:relative;width:100%;aspect-ratio:348/354;transform-origin:50% 96%;isolation:isolate}
+.dp-dohwan .dp-sprite{aspect-ratio:275/266}
+.dp-art{display:block;position:absolute;inset:0;background-image:url('../pets-b.png?v=29.2');background-repeat:no-repeat;pointer-events:none}
+.dp-caio .dp-art{background-size:441.37931% 289.26554%;background-position:69.69697% 13.13433%}
+.dp-dohwan .dp-art{background-size:558.54545% 384.96241%;background-position:93.97304% 23.218997%}
+.dp-caio .dp-art-tail{clip-path:polygon(0 53%,30% 53%,27% 68%,30% 75%,36% 82%,38% 91%,34% 100%,0 100%);transform-origin:37% 90%}
+.dp-dohwan .dp-art-tail{clip-path:polygon(100% 60%,81% 60%,76% 75%,72% 79%,72% 100%,100% 100%);transform-origin:72% 89%}
+.dp-panel[data-action=pat] .dp-sprite,.dp-panel[data-action=feed] .dp-sprite{animation:dp-sprite-hop .55s ease-in-out 3}
+.dp-panel[data-action=feed] .dp-dohwan .dp-sprite{animation-delay:.13s}
+.dp-panel[data-action=wag] .dp-art-tail,.dp-panel[data-action=pat] .dp-art-tail{animation:dp-b-wag .36s steps(3,end) 5}
+.dp-panel[data-action=hug] .dp-caio .dp-sprite{transform:translateX(12%) rotate(4deg)}
+.dp-panel[data-action=hug] .dp-dohwan .dp-sprite{transform:translateX(-15%) rotate(-4deg)}
+.dp-panel[data-action=nuzzle] .dp-caio .dp-sprite{animation:dp-b-nuzzle 1.8s ease-in-out}
+.dp-panel[data-action=sleep] .dp-sprite{transform:translateY(4%) scaleY(.78) rotate(-3deg)}
+@keyframes dp-sprite-hop{50%{transform:translateY(-5px) rotate(-3deg)}}
+@keyframes dp-b-wag{50%{transform:rotate(9deg)}}
+@keyframes dp-b-nuzzle{45%,70%{transform:translateX(12%) rotate(5deg)}}
+/* Notes: explicit component-local size and compact rhythm (body 13/11; mobile 12/10). */
+.cn-app{--cn-body:13px;--cn-trans:11px;--cn-heading:15px;--cn-heading-trans:12px;--cn-title:22px;--cn-date:11px;font-size:var(--cn-body)}
+.cn-app .cn-detail h2{font-size:var(--cn-title);line-height:1.3;margin:3px 0 12px}
+.cn-app .cn-detail-date{font-size:var(--cn-date);line-height:1.3;margin:10px 0 0}
+.cn-app .cn-line{display:block;padding:0;margin:0 0 8px;line-height:1.5;text-align:left}
+.cn-app .cn-line .cn-original,.cn-app .cn-line .cn-translation{display:block;line-height:1.5;margin:0;letter-spacing:normal;text-align:left}
+.cn-app .cn-line .cn-original{font-size:var(--cn-body)}
+.cn-app .cn-line .cn-translation{font-size:var(--cn-trans);margin-top:2px;color:#8e7f63}
+.cn-app .cn-heading{margin:14px 0 8px;padding:0 0 5px;border-bottom:1px solid #e0d4b9}
+.cn-app .cn-heading .cn-original{font-size:var(--cn-heading);font-weight:700}
+.cn-app .cn-heading .cn-translation{font-size:var(--cn-heading-trans);font-weight:400}
+.cn-app .cn-check{padding-left:20px;margin-bottom:6px}
+.cn-app .cn-check::before{top:0;font-size:var(--cn-body);line-height:1.5}
+.cn-app[data-language=original] .cn-line .cn-translation,.cn-app[data-language=zh] .cn-line:has(.cn-translation) .cn-original{display:none}
+.cn-app[data-language=zh] .cn-line .cn-translation{font-size:var(--cn-body);color:inherit;margin-top:0}
+.cn-app[data-language=zh] .cn-heading .cn-translation{font-size:var(--cn-heading);font-weight:700}
+#story-panel .cn-snapshot .cn-line{padding:0;margin:0 0 8px;line-height:1.5}
+#story-panel .cn-snapshot .cn-translation{margin-top:2px;line-height:1.5}
+#story-panel .cn-snapshot .cn-original{line-height:1.5}
+#story-panel .cn-snapshot .cn-heading{margin:14px 0 8px;padding-bottom:5px}
+#story-panel .cn-snapshot .cn-check{padding-left:20px;margin-bottom:6px}
+@media(max-width:750px),(max-width:900px) and (orientation:portrait){
+ .desktop-app-shell>header b{font-size:14px}
+ .cn-app{--cn-body:12px;--cn-trans:10px;--cn-heading:14px;--cn-heading-trans:11px;--cn-title:20px;--cn-date:10px}
+ .desktop-pet-dialog .dp-dog{max-width:none}
+ .desktop-pet-dialog .dp-screen{min-height:0;padding:7px 8px 12px}
+ .desktop-pet-dialog .dp-status{font-size:18px;height:28px;line-height:28px}
+ .desktop-pet-dialog .dp-dog>span:last-child{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.dp-sprite,.dp-art-tail{animation:none!important;transition:none!important}}
+/* Keep the approved art intact in every resting pose. Only the tail animation
+   separates the tail, using the same original image (no replacement drawing). */
+.dp-art-body{clip-path:none}
+.dp-art-tail{display:none}
+.dp-panel[data-action=wag] .dp-art-tail,.dp-panel[data-action=pat] .dp-art-tail{display:block}
+.dp-panel[data-action=wag] .dp-caio .dp-art-body,.dp-panel[data-action=pat] .dp-caio .dp-art-body{clip-path:polygon(0 0,100% 0,100% 100%,34% 100%,38% 91%,36% 82%,30% 75%,27% 68%,30% 53%,0 53%)}
+.dp-panel[data-action=wag] .dp-dohwan .dp-art-body,.dp-panel[data-action=pat] .dp-dohwan .dp-art-body{clip-path:polygon(0 0,100% 0,100% 60%,81% 60%,76% 75%,72% 79%,72% 100%,0 100%)}
+.dp-screen{background:#d3e0c5}
+.dp-blink-eye{border:0;display:none;position:absolute;background:repeating-linear-gradient(90deg,transparent 0 27%,#dce5cf80 27% 31%),linear-gradient(to bottom,var(--lid) 0 47%,#34443a 47% 63%,var(--lid) 63% 100%);pointer-events:none}
+.dp-caio .eye-one{left:63.7%;top:24%;width:5.2%;height:9%;--lid:#758276}
+.dp-caio .eye-two{left:76.7%;top:23%;width:7.4%;height:6.9%;--lid:#d4dfc6}
+.dp-dohwan .eye-one{left:24.7%;top:19.9%;width:5.1%;height:7.6%;--lid:#e8d398}
+.dp-dohwan .eye-two{left:43.3%;top:22.3%;width:5.8%;height:7.6%;--lid:#e8d398}
+.dp-panel[data-action=sleep] .dp-blink-eye,.dp-panel[data-action=pat] .dp-blink-eye{display:block}
+.dp-panel[data-action=blink] .dp-blink-eye{display:block;animation:dp-lid .55s steps(1,end) 1 both}
+@keyframes dp-lid{0%,100%{opacity:0}25%,55%{opacity:1}56%{opacity:0}}
