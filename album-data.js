@@ -1,4 +1,4 @@
-// CD.zip — ALBUM 作品清單（V29.3）
+// CD.zip — ALBUM 作品清單（V29.4）
 // 新增稿件或調整署名只需更新此清單。
 // 圖片路徑：images/album/<category>/<image>；檔名保留原副檔名大小寫。
 // pair：同組單人稿共用編號；variants：差分檔名；aliases：備用檔名；note：選填。
@@ -15,7 +15,7 @@ window.CDAlbumData = [
     {"category": "couple", "image": "couple-010.JPG", "artist": "change-", "aliases": {"couple-010.JPG": ["couple-0010.JPG"]}},
     {"category": "couple", "image": "couple-011.JPG", "artist": "盆子"},
     {"category": "couple", "image": "couple-012.JPG", "artist": "气泡水加冰"},
-    {"category": "couple", "image": "couple-013.JPG", "artist": "", "variants": ["couple-013-v2.JPG"]},
+    {"category": "couple", "image": "couple-013.JPG", "artist": "紅芛俞", "variants": ["couple-013-v2.JPG"]},
     {"category": "animal", "image": "animal-001.PNG", "artist": "阿启启", "variants": ["animal-001-v2.PNG"]},
     {"category": "animal", "image": "animal-002.PNG", "artist": "阿启启"},
     {"category": "animal", "image": "animal-003.JPG", "artist": "美乃滋芥末大勞贖"},
@@ -25,8 +25,8 @@ window.CDAlbumData = [
     {"category": "dohwan", "image": "dohwan-002.JPG", "artist": "馒头就咸菜", "pair": "002"},
     {"category": "caio", "image": "caio-003.JPG", "artist": "馒头就咸菜", "pair": "003"},
     {"category": "dohwan", "image": "dohwan-003.JPG", "artist": "馒头就咸菜", "pair": "003"},
-    {"category": "caio", "image": "caio-004.JPG", "artist": "", "pair": "004"},
-    {"category": "dohwan", "image": "dohwan-004.PNG", "artist": "", "pair": "004"},
+    {"category": "caio", "image": "caio-004.JPG", "artist": "料很多", "pair": "004"},
+    {"category": "dohwan", "image": "dohwan-004.PNG", "artist": "料很多", "pair": "004"},
     {"category": "caio", "image": "caio-005.JPG", "artist": "change-", "pair": "005"},
     {"category": "dohwan", "image": "dohwan-005.jpg", "artist": "change-", "pair": "005"},
     {"category": "caio", "image": "caio-006.WEBP", "artist": "私人請柬", "pair": "006"},

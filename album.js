@@ -63,7 +63,7 @@
     artistSelect.value = artistFilter;
     artistSelect.addEventListener('change', () => {
         artistFilter = artistSelect.value;
-        if (mobile.matches && menuOpen) setMenu(false);
+        if (mobile.matches && menuOpen) { setMenu(false); menu.focus({preventScroll:true}); }
         render();
         scrollToAlbumTop();
     });

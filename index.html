@@ -18,7 +18,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Jua&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Noto+Sans+SC:wght@400;500;700&amp;display=swap" rel="stylesheet">
 
     <!-- 網站樣式 -->
-    <link rel="stylesheet" href="css/style.css?v=29.3">
+    <link rel="stylesheet" href="css/style.css?v=29.4">
     <link rel="stylesheet" href="css/refinement.css?v=26.1">
     <link rel="stylesheet" href="css/story.css?v=29.3">
     <link rel="stylesheet" href="css/desktop.css?v=29.2">
@@ -153,11 +153,6 @@
                         <button id="album-menu" type="button" class="album-menu-button" aria-label="開啟或收合稿件分類" aria-controls="album-sidebar" aria-expanded="false">
                             <span></span><span></span><span></span>
                         </button>
-                        <div class="album-artist-control">
-                            <select id="album-artist-filter" aria-label="篩選繪師">
-                                <option value="all">所有繪師</option>
-                            </select>
-                        </div>
                     </div>
                     <div class="album-layout" id="album-layout">
                         <aside id="album-sidebar" class="album-sidebar" aria-label="稿件分類">
@@ -173,6 +168,12 @@
                                 <button type="button" data-album-category="caio" aria-pressed="false">CAIO</button>
                                 <button type="button" data-album-category="dohwan" aria-pressed="false">DO HWAN</button>
                             </nav>
+                                <div class="album-artist-control">
+                                    <label for="album-artist-filter">繪師</label>
+                                    <select id="album-artist-filter" aria-label="篩選繪師">
+                                        <option value="all">所有繪師</option>
+                                    </select>
+                                </div>
                             </div>
                         </aside>
                         <button class="album-backdrop" id="album-backdrop" type="button" aria-label="收合分類" hidden></button>
@@ -237,8 +238,8 @@
             <div class="ref-viewer-stage"><img id="ref-viewer-image" alt=""></div><div id="ref-viewer-dots" class="album-viewer-dots"></div>
         </div>
     </dialog>
-    <script src="album-data.js?v=29.3"></script>
-    <script src="album.js?v=29.3"></script>
+    <script src="album-data.js?v=29.4"></script>
+    <script src="album.js?v=29.4"></script>
     <script src="ref.js?v=29"></script>
     <script src="schedule.js?v=29"></script>
     <script src="residence.js?v=26"></script>
