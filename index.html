@@ -17,7 +17,8 @@
     <!-- 網站樣式 -->
     <link rel="stylesheet" href="css/style.css?v=25">
     <link rel="stylesheet" href="css/refinement.css?v=26.1">
-    <link rel="stylesheet" href="css/story.css?v=28.1">
+    <link rel="stylesheet" href="css/story.css?v=28.2">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&amp;family=Noto+Serif+SC:wght@400;700&amp;family=Noto+Sans+KR:wght@400;700&amp;display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -231,8 +232,8 @@
     <script src="ref.js?v=26"></script>
     <script src="schedule.js?v=24"></script>
     <script src="residence.js?v=26"></script>
-    <script src="story-data.js?v=27"></script>
-    <script src="story.js?v=28.1"></script>
+    <script src="story-data.js?v=28.2"></script>
+    <script src="story.js?v=28.2"></script>
     <!-- 開場關閉動畫 -->
     <script>
         const closeButton = document.querySelector('.window-close');
@@ -448,7 +449,7 @@
         }
         function navigatePage(route) {
             if (!Object.hasOwn(paths,pageKey(route))) return;
-            if(historyPages[cursor] === route) {syncRoute(route);if(pageKey(route)==='story'&&!pageQuery(route).has('id'))scrollToProfileTop(true);return;}
+            if(historyPages[cursor] === route) {syncRoute(route);if(pageKey(route)==='story'&&pageQuery(route).get('view')!=='locations'&&!pageQuery(route).has('id'))scrollToProfileTop(true);return;}
             historyPages.splice(cursor + 1);
             historyPages.push(route);
             cursor++;
