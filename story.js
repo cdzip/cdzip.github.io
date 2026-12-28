@@ -10,7 +10,7 @@ const places=[
 {id:'ondo',name:'ONDO｜온도',where:'麻浦區西橋洞',desc:'道煥阿姨經營的虛構咖啡廳。10:00–22:00，奶油白、原木與暖色燈光。靠窗雙人桌是道煥的固定座位。',x:30,y:30},
 {id:'caio-home',name:'凱奧的家',where:'麻浦區合井洞',desc:'獨居的漢江景觀高樓公寓。',x:19,y:42,home:'caio'},
 {id:'dohwan-home',name:'道煥的家',where:'瑞草區盤浦洞',desc:'與父母同住的自家公寓。',x:65,y:68,home:'dohwan'},
-{id:'university',name:'首爾大學',where:'冠岳區 · 冠岳校區',desc:'道煥就讀電機資訊工程學部，2023 級。',x:34,y:88,route:'timetable',routeText:'查看課表'},
+{id:'university',name:'首爾大學',where:'冠岳區 · 冠岳校區',desc:'道煥就讀電機資訊工程學部。',x:34,y:88,route:'timetable',routeText:'查看課表'},
 {id:'training',name:'GS Champions Park',where:'京畿道九里市',desc:'凱奧的球隊訓練基地。',x:86,y:13,route:'training',routeText:'查看訓練表'},
 {id:'stadium',name:'首爾世界盃競技場',where:'麻浦區',desc:'首爾FC主場，兩人第一次相遇的地方。',x:12,y:15}
 ];
@@ -25,7 +25,8 @@ if(!['both','original','zh'].includes(prefs.language))prefs.language='both';
 prefs.size=Math.max(-2,Math.min(8,Number(prefs.size)||0));
 let currentReader=null,restoring=false,returnRoute='story?view=chapters',saved=safeGet('cd-story-progress',{});
 const days=['SUN','MON','TUE','WED','THU','FRI','SAT'];
-const dateText=c=>c.date.replaceAll('-','.')+(c.date.length===10?' '+days[new Date(c.date+'T12:00:00Z').getUTCDay()]+'.':'')+(c.time?' '+c.time+' (KST)':'');
+const dateText=c=>c.date.slice(5).replaceAll('-','.')+(c.date.length===10?' '+days[new Date(c.date+'T12:00:00Z').getUTCDay()]+'.':'')+(c.time?' '+c.time+' (KST)':'');
+const ageLabel=y=>{const yr=Number(y),caio='<span class="st-age-caio">凱奧'+(yr-2000)+'歲</span>',dohwan='<span class="st-age-dohwan">道煥'+(yr-2004)+'歲</span>';return yr===2000?caio:yr===2004?dohwan:caio+'<span class="st-age-sep">｜</span>'+dohwan;};
 const route=(view,params={})=>'story?'+new URLSearchParams({view,...params}).toString();
 const button=(label,r,extra='')=>'<button type="button" data-story-route="'+esc(r)+'" '+extra+'>'+esc(label)+'</button>';
 const chip=cat=>'<span class="st-chip" style="--st-category:'+colors[cat]+'">'+esc(names[cat])+'</span>';
@@ -38,7 +39,7 @@ const renderTimeline=()=>{
  const filtered=events.filter(e=>state.filter==='all'||e.category===state.filter);
  const groups={};
  filtered.forEach(e=>{const [y,m,d]=e.date.split('-');(((groups[y]??={})[m]??={})[d||'']??=[]).push(e)});
- return '<div class="st-heading"><h2>Timeline</h2><span>KST</span></div>'+Object.entries(groups).map(([y,months])=>'<details class="st-year" data-year="'+y+'" '+((yearsOpen.get(y)??(y==='2023'))?'open':'')+'><summary><span class="st-year-tab"><i class="st-folder"></i>'+y+'</span><span class="st-year-count">'+Object.values(months).reduce((n,ds)=>n+Object.values(ds).reduce((a,es)=>a+es.length,0),0)+' records</span></summary>'+Object.entries(months).sort(([a],[b])=>Number(a)-Number(b)).map(([m,dates])=>'<details class="st-month" data-month="'+y+'-'+m+'" '+((monthsOpen.get(y+'-'+m)??true)?'open':'')+'><summary>'+m+' 月</summary><div class="st-days">'+Object.entries(dates).sort(([a],[b])=>a.localeCompare(b)).map(([d,items])=>'<div class="st-day"><span class="st-date">'+(d?m+'.'+d:m+' 月')+'</span><div class="st-day-items">'+items.map(e=>'<div class="st-event" style="--st-category:'+colors[e.category]+'"><div class="st-event-meta" '+(e.id?'hidden':'')+'>'+(!e.id&&e.time?'<time>'+e.time+'</time>':'')+chip(e.category)+'</div>'+(e.id?fileCard(e):'<span class="st-event-title">'+esc(e.title)+'</span>')+(e.note?'<p>'+esc(e.note)+'</p>':'')+'</div>').join('')+'</div></div>').join('')+'</div></details>').join('')+'</details>').join('');
+ return '<div class="st-heading"><h2>Timeline</h2><span>KST</span></div>'+Object.entries(groups).map(([y,months])=>'<details class="st-year" data-year="'+y+'" '+((yearsOpen.get(y)??(y==='2023'))?'open':'')+'><summary><span class="st-year-tab"><i class="st-folder"></i>'+ageLabel(y)+'</span><span class="st-year-count">'+Object.values(months).reduce((n,ds)=>n+Object.values(ds).reduce((a,es)=>a+es.length,0),0)+' records</span></summary>'+Object.entries(months).sort(([a],[b])=>Number(a)-Number(b)).map(([m,dates])=>'<details class="st-month" data-month="'+y+'-'+m+'" '+((monthsOpen.get(y+'-'+m)??true)?'open':'')+'><summary>'+m+' 月</summary><div class="st-days">'+Object.entries(dates).sort(([a],[b])=>a.localeCompare(b)).map(([d,items])=>'<div class="st-day"><span class="st-date">'+(d?m+'.'+d:m+' 月')+'</span><div class="st-day-items">'+items.map(e=>'<div class="st-event" style="--st-category:'+colors[e.category]+'"><div class="st-event-meta" '+(e.id?'hidden':'')+'>'+(!e.id&&e.time?'<time>'+e.time+'</time>':'')+chip(e.category)+'</div>'+(e.id?fileCard(e):'<span class="st-event-title">'+esc(e.title)+'</span>')+(e.note?'<p>'+esc(e.note)+'</p>':'')+'</div>').join('')+'</div></div>').join('')+'</div></details>').join('')+'</details>').join('');
 };
 const renderChapters=()=>'<div class="st-heading"><h2>Chapters</h2></div>'+['han','ao'].map(v=>'<details class="st-volume" data-volume="'+v+'" '+((volumesOpen.get(v)??(v==='ao'))?'open':'')+'><summary>'+names[v]+' <small>'+chapters.filter(c=>c.volume===v).length+' 篇</small></summary>'+chapters.filter(c=>c.volume===v).map(c=>'<button type="button" class="st-chapter" data-story-route="'+route('reader',{id:c.id})+'"><span class="st-num">'+String(c.number).padStart(2,'0')+'</span><span><strong>'+esc(c.title)+'</strong><small>'+esc(dateText(c))+'</small></span><span aria-hidden="true">›</span></button>').join('')+'</details>').join('');
 function renderLocations(){
@@ -85,7 +86,7 @@ function renderBody(c){return parseBody(c).map(b=>{
  if(b.type==='break')return '<div class="st-scene" aria-label="場景分隔">⋆｡˚ 🦴 𓂃 🐾 ˚｡⋆</div>';
  if(b.type==='chat')return '<section class="st-chat"><header>'+esc(b.title)+'</header><div class="st-chat-body">'+b.groups.map(g=>'<div class="st-chat-group '+(g.speaker==='@d0hwanii'?'dohwan':'caio')+'"><div class="st-account">'+esc(g.speaker)+'</div>'+g.bubbles.map(p=>'<div class="st-bubble '+(p.translation?'st-has-translation':'')+'">'+renderPair(p,true)+'</div>').join('')+(g.time?'<time>'+g.time+'</time>':'')+'</div>').join('')+'</div></section>';
  return '<p class="st-paragraph '+(b.translation?'st-has-translation':'')+'">'+renderPair(b)+'</p>';
- }).join('')+(c.images||[]).map(im=>'<figure class="st-illustration"><button data-story-image="'+esc(im.src)+'"><img src="'+esc(im.src)+'" alt="'+esc(im.alt||'故事插圖')+'"></button>'+(im.credit?'<figcaption>© '+esc(im.credit)+'</figcaption>':'')+'</figure>').join('')}
+ }).join('')+(window.CDNotes?.snapshot(c.id)||'')+(c.images||[]).map(im=>'<figure class="st-illustration"><button data-story-image="'+esc(im.src)+'"><img src="'+esc(im.src)+'" alt="'+esc(im.alt||'故事插圖')+'"></button>'+(im.credit?'<figcaption>© '+esc(im.credit)+'</figcaption>':'')+'</figure>').join('')}
 function renderReader(){
  const c=byId[state.id];if(!c)return renderChapters();
  const same=chapters.filter(x=>x.volume===c.volume),i=same.indexOf(c);

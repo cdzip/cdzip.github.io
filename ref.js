@@ -32,7 +32,6 @@
     ];
     const keys=Object.keys(people);
     const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    const age=birth=>{const [y,m,d]=birth.split('-').map(Number),n=new Date();return n.getFullYear()-y-(n.getMonth()+1<m||(n.getMonth()+1===m&&n.getDate()<d)?1:0);};
     const selectedPeople=c=>c==='couple'?keys:keys.includes(c)?[c]:keys;
     const validSelection=(c,ids)=>outfits.filter(o=>selectedPeople(c).includes(o.person)&&ids.includes(o.id)).map(o=>o.id);
     const route=(page,query={})=>{const q=new URLSearchParams(query).toString();return page+(q?'?'+q:'');};
@@ -65,7 +64,7 @@
     function personBox(id,title,body){const key=id+':'+title,open=!collapsed.has(key);return '<section class="ref-box ref-collapsible"><h3><button type="button" class="ref-collapse" data-collapse="'+esc(key)+'" aria-expanded="'+open+'">'+esc(({ '角色印象':'IMPRESSION / 角色印象','外貌特徵':'APPEARANCE / 外貌特徵','色彩設定':'COLOR / 色彩設定','細節設定':'DETAIL / 細節設定'})[title]||title)+'<span aria-hidden="true">'+(open?'⌃':'⌄')+'</span></button></h3><div class="ref-box-body"'+(open?'':' hidden')+'>'+body+'</div></section>';}
     function profileCard(id,albumLinks=true) {
         const p=people[id];
-        return '<article class="ref-person" data-person="'+id+'"><div class="ref-person-hero"><figure><button class="ref-portrait" type="button" data-portrait="'+id+'" aria-label="查看'+name(id)+'證件照"><img src="'+p.portrait+'" alt="'+esc(p.local)+'證件照"></button><figcaption>© 馒头就咸菜</figcaption></figure><div><h2>'+p.full+'</h2><p class="ref-local">'+p.local+'<span lang="ko">'+p.ko+'</span></p><dl><dt>年齡</dt><dd data-age="'+p.birth+'">'+age(p.birth)+' 歲</dd><dt>生日</dt><dd>'+p.birth.replaceAll('-','.')+'</dd><dt>身高</dt><dd>'+p.height+' cm</dd><dt>國籍</dt><dd>'+p.nation+'</dd><dt>MBTI</dt><dd>'+p.mbti+'</dd><dt>屬性</dt><dd>'+p.role+'</dd></dl></div></div>'+
+        return '<article class="ref-person" data-person="'+id+'"><div class="ref-person-hero"><figure><button class="ref-portrait" type="button" data-portrait="'+id+'" aria-label="查看'+name(id)+'證件照"><img src="'+p.portrait+'" alt="'+esc(p.local)+'證件照"></button><figcaption>© 馒头就咸菜</figcaption></figure><div><h2>'+p.full+'</h2><p class="ref-local">'+p.local+'<span lang="ko">'+p.ko+'</span></p><dl><dt>生日</dt><dd>'+p.birth.slice(5).replaceAll('-','.')+'</dd><dt>身高</dt><dd>'+p.height+' cm</dd><dt>國籍</dt><dd>'+p.nation+'</dd><dt>MBTI</dt><dd>'+p.mbti+'</dd><dt>屬性</dt><dd>'+p.role+'</dd></dl></div></div>'+
             personBox(id,'角色印象',rows(p.impression))+personBox(id,'外貌特徵',rows(p.appearance))+personBox(id,'色彩設定',swatches(p)+'<p class="ref-color-note">※ 色票僅供參考</p>')+personBox(id,'細節設定','<p class="ref-direction-note">左右方向皆以他人正面視角為準。</p>'+rows(p.details)+piercingImage(id))+
             '<div class="ref-link-row">'+link(id,'FILES ↗')+(albumLinks?link('album-'+id,'ALBUM ↗'):'')+link('ref-outfits-'+id,'Outfits ↗')+copyButton(commissionRoute(id,[]),'複製人設連結')+'</div></article>';
     }
